@@ -6,22 +6,16 @@ import type { ModuleCard } from "@/lib/data/modules";
 import { cn } from "@/lib/utils";
 import { withBase } from "@/lib/base-path";
 
+/** Every module card uses paper (white) text on its colour. */
 const PAPER = "#efede6";
-const INK = "#0e0e0e";
-
-/** Paper text on dark module colours, ink on light ones. */
-function inkOn(hex: string) {
-  const n = parseInt(hex.replace("#", ""), 16);
-  const [r, g, b] = [(n >> 16) & 255, (n >> 8) & 255, n & 255];
-  return 0.299 * r + 0.587 * g + 0.114 * b > 115 ? INK : PAPER;
-}
 
 const pad = (n: number) => String(n).padStart(2, "0");
 
 /** A module as an editorial panel: flat colour, big number, framed motion graphic, title, progress. */
 export function CourseCard({ m, index = 0, unit = "leçons", progress = true }: { m: ModuleCard; index?: number; unit?: string; progress?: boolean }) {
-  const fg = inkOn(m.color);
-  const accent = fg === PAPER ? "#ffd60a" : m.color === "#2340ff" ? "#ffd60a" : "#2340ff";
+  const fg = PAPER;
+  // yellow accent, except on the yellow card where it would disappear
+  const accent = m.color.toLowerCase() === "#ffd60a" ? "#2340ff" : "#ffd60a";
   const pct = m.total ? Math.round((100 * m.completed) / m.total) : 0;
   const rule = { borderColor: fg } as CSSProperties;
 
