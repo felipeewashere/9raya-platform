@@ -1,0 +1,648 @@
+{
+  "slug": "champ-magnetostatique",
+  "number": 2,
+  "title": "Champ magnétostatique",
+  "description": "Loi de Biot et Savart, champ d'un fil rectiligne infini, invariance (principe de Curie), lignes et tubes de champ, symétries et antisymétries.",
+  "sourcePdf": "Modules/Electromagnetique/Cours/Cours magnétostatique 2026-2027.pdf",
+  "sections": [
+    {
+      "slug": "loi-de-biot-et-savart",
+      "title": "Loi de Biot et Savart",
+      "number": "2.1",
+      "lessons": [
+        {
+          "slug": "loi-de-biot-et-savart",
+          "title": "Loi de Biot et Savart",
+          "number": "2.1",
+          "estimatedMinutes": 7,
+          "summary": "Le champ élémentaire $d\\vec{B}=\\frac{\\mu_0}{4\\pi}\\frac{I\\,d\\vec{l}\\wedge\\vec{r}}{r^3}$ créé par un élément de courant, pour un conducteur filiforme puis non filiforme.",
+          "blocks": [
+            {
+              "type": "heading",
+              "text": "I- Loi de Biot et Savart",
+              "origin": "source"
+            },
+            {
+              "type": "text",
+              "md": "Considérons un fil conducteur (conducteur filiforme) parcouru par un courant électrique continu, d'intensité I.",
+              "origin": "source"
+            },
+            {
+              "type": "figure",
+              "src": "/figures/electromagnetique/pdf-p06-biot-savart.png",
+              "alt": "Fil parcouru par I ; un élément dl au point P crée au point M, à la distance r, le champ B.",
+              "origin": "source"
+            },
+            {
+              "type": "text",
+              "md": "Chaque élément de longueur $\\vec{d\\ell}$ (orienté dans le sens du courant), crée en tout point M de l'espace un champ magnétique élémentaire $\\vec{dB}$ donné par :\n\n$$\nd\\vec{B}=\\frac{\\mu_0}{4\\pi}\\frac{I\\,d\\vec{l}\\wedge\\vec{r}}{r^3}\n$$\n\noù $\\vec{r}=\\overrightarrow{PM}$ et $\\mu_0$ est la perméabilité magnétique du vide.\n\nNB : $I\\,d\\vec{l}$ (souvent noté $d\\vec{C}$) est dit élément de courant. On a donc :\n\n$$\nd\\vec{B}=\\frac{\\mu_0}{4\\pi}\\frac{\\overrightarrow{dC}\\wedge\\vec{r}}{r^3}\n$$\n\nPour un conducteur non filiforme (présentant une grande section)",
+              "origin": "source"
+            },
+            {
+              "type": "figure",
+              "src": "/figures/electromagnetique/pdf-p06-conducteur.png",
+              "alt": "Conducteur de grande section ; un tube élémentaire de section dS et de longueur dl, de volume dτ = dS.dl, est parcouru par dI.",
+              "origin": "source"
+            },
+            {
+              "type": "text",
+              "md": "$$\nd\\vec{B}(M)=\\frac{\\mu_0}{4\\pi}\\frac{I\\,d\\vec{\\ell}\\wedge\\vec{r}}{r^3}=\\frac{\\mu_0}{4\\pi}\\frac{j\\,dS\\,d\\vec{\\ell}\\wedge\\vec{r}}{r^3}\n$$\n\nComme $j\\,dS\\,d\\vec{\\ell}=\\vec{j}\\,dS\\,d\\ell=dS\\,d\\ell\\,\\vec{j}$, on obtient\n\n$$\n\\begin{aligned}\nd\\vec{B}(M)&=\\frac{\\mu_0}{4\\pi}\\frac{dS\\,d\\ell\\;\\vec{j}\\wedge\\vec{r}}{r^3}\\\\\n&=\\frac{\\mu_0}{4\\pi}\\iint_{S}\\frac{\\vec{j}\\wedge\\vec{r}}{r^3}\\,dS\\,d\\ell\\\\\n&=\\frac{\\mu_0}{4\\pi}\\iiint_{V}\\frac{\\vec{j}\\wedge\\vec{r}}{r^3}\\,d\\tau\n\\end{aligned}\n$$\n\n$V$ étant le volume du conducteur.\n\n**Unité :** L'unité du champ magnétique est le Tesla ; Autre unité : le Gauss, avec $1G=10^{-4}T$.",
+              "origin": "source"
+            }
+          ],
+          "quiz": [
+            {
+              "kind": "mcq",
+              "prompt": "Dans la loi de Biot et Savart, le vecteur $\\vec r$ est :",
+              "options": [
+                {
+                  "id": "a",
+                  "md": "$\\overrightarrow{MP}$, du point d'observation vers la source"
+                },
+                {
+                  "id": "b",
+                  "md": "$\\overrightarrow{PM}$, de l'élément de courant vers le point d'observation"
+                },
+                {
+                  "id": "c",
+                  "md": "$\\overrightarrow{OM}$"
+                },
+                {
+                  "id": "d",
+                  "md": "$\\overrightarrow{OP}$"
+                }
+              ],
+              "answer": "b",
+              "explanation": "$\\vec r=\\overrightarrow{PM}$ : il part de l'élément de courant (en $P$) et va au point $M$ où l'on calcule le champ."
+            },
+            {
+              "kind": "true_false",
+              "prompt": "Le champ élémentaire $\\mathrm{d}\\vec B$ est parallèle à l'élément de courant $I\\,\\mathrm{d}\\vec\\ell$.",
+              "answer": false,
+              "explanation": "Faux : $\\mathrm{d}\\vec B\\propto\\mathrm{d}\\vec\\ell\\wedge\\vec r$ est **perpendiculaire** à $\\mathrm{d}\\vec\\ell$ (et à $\\vec r$)."
+            },
+            {
+              "kind": "mcq",
+              "prompt": "Comment varie la norme de $\\mathrm{d}\\vec B$ avec la distance $r$ (à angle fixé) ?",
+              "options": [
+                {
+                  "id": "a",
+                  "md": "En $1/r$"
+                },
+                {
+                  "id": "b",
+                  "md": "En $1/r^2$"
+                },
+                {
+                  "id": "c",
+                  "md": "En $1/r^3$"
+                },
+                {
+                  "id": "d",
+                  "md": "Elle ne dépend pas de $r$"
+                }
+              ],
+              "answer": "b",
+              "explanation": "$\\|\\mathrm{d}\\vec\\ell\\wedge\\vec r\\|/r^3=\\mathrm{d}\\ell\\,\\sin\\alpha\\,r/r^3=\\mathrm{d}\\ell\\sin\\alpha/r^2$."
+            },
+            {
+              "kind": "fill_blank",
+              "prompt": "$1\\ \\text{T}$ vaut ___ gauss.",
+              "answerType": "number",
+              "accepted": [
+                "10000",
+                "10^4",
+                "1e4"
+              ],
+              "explanation": "$1\\ \\text{G}=10^{-4}\\ \\text{T}$ donc $1\\ \\text{T}=10^{4}\\ \\text{G}$."
+            },
+            {
+              "kind": "matching",
+              "prompt": "Associez chaque distribution à la forme de la loi de Biot et Savart.",
+              "pairs": [
+                {
+                  "left": "Fil",
+                  "right": "$\\mathrm{d}\\vec B=\\frac{\\mu_0}{4\\pi}\\frac{I\\mathrm{d}\\vec\\ell\\wedge\\vec r}{r^3}$"
+                },
+                {
+                  "left": "Volume",
+                  "right": "$\\mathrm{d}\\vec B=\\frac{\\mu_0}{4\\pi}\\frac{\\vec j\\wedge\\vec r}{r^3}\\mathrm{d}\\tau$"
+                },
+                {
+                  "left": "Notation compacte",
+                  "right": "$\\mathrm{d}\\vec B=\\frac{\\mu_0}{4\\pi}\\frac{\\mathrm{d}\\vec C\\wedge\\vec r}{r^3}$"
+                }
+              ],
+              "explanation": "On remplace simplement l'élément de courant $I\\mathrm{d}\\vec\\ell$ par $\\vec j\\mathrm{d}\\tau$, ou on le note $\\mathrm{d}\\vec C$."
+            },
+            {
+              "kind": "true_false",
+              "prompt": "Un point $M$ situé sur la droite qui prolonge l'élément $\\mathrm{d}\\vec\\ell$ reçoit un champ $\\mathrm{d}\\vec B$ nul de cet élément.",
+              "answer": true,
+              "explanation": "Vrai : $\\mathrm{d}\\vec\\ell$ et $\\vec r=\\overrightarrow{PM}$ sont colinéaires, donc $\\mathrm{d}\\vec\\ell\\wedge\\vec r=\\vec 0$."
+            },
+            {
+              "kind": "fill_blank",
+              "prompt": "Un champ de $0{,}5\\ \\text{G}$ vaut ___ $\\times10^{-5}\\ \\text{T}$.",
+              "answerType": "number",
+              "accepted": [
+                "5"
+              ],
+              "explanation": "$0{,}5\\ \\text{G}=0{,}5\\times10^{-4}\\ \\text{T}=5\\times10^{-5}\\ \\text{T}$ (l'ordre de grandeur du champ terrestre)."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "champ-d-un-fil-rectiligne-infini",
+      "title": "Champ créé par un fil rectiligne infini",
+      "number": "2.2",
+      "lessons": [
+        {
+          "slug": "champ-d-un-fil-rectiligne-infini",
+          "title": "Champ créé par un fil rectiligne infini",
+          "number": "2.2",
+          "estimatedMinutes": 8,
+          "summary": "Exemple d'application de la loi de Biot et Savart : $\\vec{B}=\\frac{\\mu_0 I}{2\\pi\\rho}\\vec{e}_\\varphi$.",
+          "blocks": [
+            {
+              "type": "heading",
+              "text": "II- Exemple d'application (champ créé par un fil rectiligne infini)",
+              "origin": "source"
+            },
+            {
+              "type": "text",
+              "md": "Considérons un fil rectiligne, infiniment long, porté par l'axe $Z'OZ$ et parcouru par un courant d'intensité I.",
+              "origin": "source"
+            },
+            {
+              "type": "figure",
+              "src": "/figures/electromagnetique/pdf-p07-fil-infini.png",
+              "alt": "Fil rectiligne selon k parcouru par I ; un élément dz au point P, à la distance r du point M ; angles θ et α ; base e_ρ, e_φ en M.",
+              "origin": "source"
+            },
+            {
+              "type": "text",
+              "md": "L'élément de longueur, centré au point $P$, crée au point $M$ un champ élémentaire\n\n$$\nd\\vec{B}=\\frac{\\mu_0}{4\\pi}\\frac{I\\,d\\vec{z}\\wedge\\vec{r}}{r^3}\\qquad\\text{car } d\\vec{\\ell}=d\\vec{z}\n$$\n\noù\n\n$$\n\\begin{aligned}\n\\frac{d\\vec{z}\\wedge\\vec{r}}{r^3}&=\\frac{dz.r.\\sin\\theta}{r^3}\\,\\vec{e}_\\varphi\\\\\n&=\\frac{dz\\sin\\theta}{r^2}\\,\\vec{e}_\\varphi\\\\\n&=\\frac{1}{r^2}\\,d(\\rho\\,tg\\alpha)\\sin\\theta\\,\\vec{e}_\\varphi\\\\\n&=\\frac{\\rho}{r^2}\\frac{1}{\\cos^2\\alpha}\\,d\\alpha\\sin\\theta\\,\\vec{e}_\\varphi\\\\\n&=\\frac{\\rho\\cos^2\\alpha}{\\rho^2}\\frac{1}{\\cos^2\\alpha}\\,d\\alpha\\sin\\theta\\,\\vec{e}_\\varphi\n\\end{aligned}\n$$\n\nD'autre part $\\alpha=\\theta-\\frac{\\pi}{2}$ (c-à-d $d\\alpha=d\\theta$)\n\nDonc\n\n$$\nd\\vec{B}=\\frac{\\mu_0 I}{4\\pi}\\frac{\\sin\\theta}{\\rho}\\,d\\theta\\,\\vec{e}_\\varphi\n$$\n\nCe qui donne\n\n$$\n\\vec{B}=\\frac{\\mu_0 I}{4\\pi\\rho}\\int_0^{\\pi}\\sin\\theta\\,d\\theta\\,\\vec{e}_\\varphi\n$$\n\nFinalement, on trouve :\n\n$$\n\\vec{B}=\\frac{\\mu_0 I}{2\\pi\\rho}\\vec{e}_\\varphi\n$$",
+              "origin": "source"
+            },
+            {
+              "type": "simulation",
+              "scene": "magnetic-field",
+              "params": {
+                "shape": "wire"
+              },
+              "caption": "Fais varier I et la distance ρ : le champ tourne autour du fil et décroît en 1/ρ.",
+              "origin": "added"
+            }
+          ],
+          "quiz": [
+            {
+              "kind": "true_false",
+              "prompt": "Le champ d'un fil rectiligne infini est radial (selon $\\vec e_\\rho$).",
+              "answer": false,
+              "explanation": "Faux : il est **orthoradial**, selon $\\vec e_\\varphi$ ; les lignes de champ sont des cercles centrés sur le fil."
+            },
+            {
+              "kind": "mcq",
+              "prompt": "Le champ d'un fil infini vaut :",
+              "options": [
+                {
+                  "id": "a",
+                  "md": "$\\dfrac{\\mu_0 I}{4\\pi\\rho}$"
+                },
+                {
+                  "id": "b",
+                  "md": "$\\dfrac{\\mu_0 I}{2\\pi\\rho}$"
+                },
+                {
+                  "id": "c",
+                  "md": "$\\dfrac{\\mu_0 I}{2\\pi\\rho^2}$"
+                },
+                {
+                  "id": "d",
+                  "md": "$\\dfrac{\\mu_0 I}{2\\rho}$"
+                }
+              ],
+              "answer": "b",
+              "explanation": "$\\int_0^\\pi\\sin\\theta\\,\\mathrm{d}\\theta=2$ transforme $\\frac{\\mu_0I}{4\\pi\\rho}$ en $\\frac{\\mu_0I}{2\\pi\\rho}$."
+            },
+            {
+              "kind": "fill_blank",
+              "prompt": "Pour un fil infini, on intègre $\\sin\\theta$ entre $0$ et $\\pi$. La valeur de $\\displaystyle\\int_0^\\pi\\sin\\theta\\,\\mathrm{d}\\theta$ est ___.",
+              "answerType": "number",
+              "accepted": [
+                "2"
+              ],
+              "explanation": "$[-\\cos\\theta]_0^\\pi=1+1=2$."
+            },
+            {
+              "kind": "ordering",
+              "prompt": "Remettez dans l'ordre les étapes du calcul du champ d'un fil infini.",
+              "items": [
+                "Écrire $\\mathrm{d}\\vec B$ avec Biot et Savart",
+                "Calculer $\\mathrm{d}\\vec z\\wedge\\vec r$ (direction $\\vec e_\\varphi$)",
+                "Changer de variable : $z=\\rho\\tan\\alpha$",
+                "Intégrer $\\sin\\theta$ de $0$ à $\\pi$"
+              ],
+              "explanation": "On écrit la loi, on trouve la direction, on exprime tout avec un angle, puis on intègre."
+            },
+            {
+              "kind": "mcq",
+              "prompt": "Un fil infini parcouru par $I=20\\ \\text{A}$ crée à $\\rho=4\\ \\text{cm}$ un champ de :",
+              "options": [
+                {
+                  "id": "a",
+                  "md": "$10^{-4}\\ \\text{T}$"
+                },
+                {
+                  "id": "b",
+                  "md": "$5\\times10^{-5}\\ \\text{T}$"
+                },
+                {
+                  "id": "c",
+                  "md": "$10^{-3}\\ \\text{T}$"
+                },
+                {
+                  "id": "d",
+                  "md": "$2\\times10^{-4}\\ \\text{T}$"
+                }
+              ],
+              "answer": "a",
+              "explanation": "$B=2\\times10^{-7}\\times20/0{,}04=10^{-4}\\ \\text{T}$."
+            },
+            {
+              "kind": "mcq",
+              "prompt": "Si l'on double la distance $\\rho$ au fil, la norme de $\\vec B$ est :",
+              "options": [
+                {
+                  "id": "a",
+                  "md": "divisée par 4"
+                },
+                {
+                  "id": "b",
+                  "md": "divisée par 2"
+                },
+                {
+                  "id": "c",
+                  "md": "inchangée"
+                },
+                {
+                  "id": "d",
+                  "md": "multipliée par 2"
+                }
+              ],
+              "answer": "b",
+              "explanation": "$B=\\mu_0I/(2\\pi\\rho)$ est en $1/\\rho$ : doubler $\\rho$ divise $B$ par 2."
+            },
+            {
+              "kind": "fill_blank",
+              "prompt": "Un fil infini porte $I=5\\ \\text{A}$. À $\\rho=10\\ \\text{cm}$, $B=$ ___ $\\times10^{-5}\\ \\text{T}$.",
+              "answerType": "number",
+              "accepted": [
+                "1"
+              ],
+              "explanation": "$B=2\\times10^{-7}\\times5/0{,}1=10^{-5}\\ \\text{T}$."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "invariance-et-topographie-du-champ",
+      "title": "Invariance et topographie du champ magnétique",
+      "number": "2.3",
+      "lessons": [
+        {
+          "slug": "invariance-et-topographie-du-champ",
+          "title": "Invariance et topographie du champ magnétique",
+          "number": "2.3",
+          "estimatedMinutes": 5,
+          "summary": "Le principe de Curie, les lignes de champ et les tubes de champ.",
+          "blocks": [
+            {
+              "type": "heading",
+              "text": "III- Invariance du champ magnétostatique",
+              "origin": "source"
+            },
+            {
+              "type": "text",
+              "md": "**Principe de Curie :** Le champ magnétique possède les mêmes propriétés d'invariance que la distribution qui le crée.\n\n**Exemple :** Pour une distribution cylindrique du courant, si la densité de courant ne dépend pas de z (ou $\\varphi$), alors champ magnétique ne dépend pas de z (ou $\\varphi$) ; c à d : $B=B(\\rho)$.",
+              "origin": "source"
+            },
+            {
+              "type": "heading",
+              "text": "IV- Topographie du champ magnétique",
+              "origin": "source"
+            },
+            {
+              "type": "text",
+              "md": "**1- Lignes du champ**\n\nLa ligne du champ (LC) est une courbe tangente au champ et orienté dans son sens.",
+              "origin": "source"
+            },
+            {
+              "type": "figure",
+              "src": "/figures/electromagnetique/pdf-p09-lignes-de-champ.png",
+              "alt": "Lignes de champ d'un aimant (pôles N et S) et lignes de champ circulaires autour d'un fil parcouru par I.",
+              "origin": "source"
+            },
+            {
+              "type": "text",
+              "md": "**2- Tube de champ**\n\nC'est l'ensemble des LCs s'appuyant sur un contour fermé.",
+              "origin": "source"
+            },
+            {
+              "type": "figure",
+              "src": "/figures/electromagnetique/pdf-p09-tubes-de-champ.png",
+              "alt": "Tube de champ devant le pôle N d'un aimant, avec B1 et B2 ; tube de courant formé par les lignes de courant s'appuyant sur un contour fermé.",
+              "origin": "source"
+            }
+          ],
+          "quiz": [
+            {
+              "kind": "true_false",
+              "prompt": "D'après le principe de Curie, le champ a au moins les invariances de la distribution qui le crée.",
+              "answer": true,
+              "explanation": "Vrai : c'est l'énoncé du principe de Curie appliqué aux invariances."
+            },
+            {
+              "kind": "matching",
+              "prompt": "Associez chaque notion à sa définition.",
+              "pairs": [
+                {
+                  "left": "Ligne de champ",
+                  "right": "Courbe tangente au champ, orientée dans son sens"
+                },
+                {
+                  "left": "Tube de champ",
+                  "right": "Lignes de champ s'appuyant sur un contour fermé"
+                },
+                {
+                  "left": "Principe de Curie",
+                  "right": "Le champ a les invariances de sa source"
+                }
+              ],
+              "explanation": "Définitions du cours (§ invariance et topographie)."
+            },
+            {
+              "kind": "mcq",
+              "prompt": "Les lignes de champ d'un fil rectiligne infini sont :",
+              "options": [
+                {
+                  "id": "a",
+                  "md": "des droites radiales"
+                },
+                {
+                  "id": "b",
+                  "md": "des cercles centrés sur le fil"
+                },
+                {
+                  "id": "c",
+                  "md": "des droites parallèles au fil"
+                },
+                {
+                  "id": "d",
+                  "md": "des hélices"
+                }
+              ],
+              "answer": "b",
+              "explanation": "$\\vec B$ est selon $\\vec e_\\varphi$ : les lignes sont des cercles dans les plans perpendiculaires au fil, centrés sur lui."
+            },
+            {
+              "kind": "true_false",
+              "prompt": "Pour une distribution invariante par rotation autour de $Oz$, le champ peut dépendre de $\\varphi$.",
+              "answer": false,
+              "explanation": "Faux : l'invariance par rotation de la source impose, par le principe de Curie, que $B$ ne dépende pas de $\\varphi$."
+            },
+            {
+              "kind": "mcq",
+              "prompt": "Une distribution de courant est invariante par translation selon $z$ et par rotation autour de $Oz$. Les composantes de $\\vec B$ dépendent :",
+              "options": [
+                {
+                  "id": "a",
+                  "md": "de $\\rho$, $\\varphi$ et $z$"
+                },
+                {
+                  "id": "b",
+                  "md": "de $\\rho$ seulement"
+                },
+                {
+                  "id": "c",
+                  "md": "de $z$ seulement"
+                },
+                {
+                  "id": "d",
+                  "md": "d'aucune variable"
+                }
+              ],
+              "answer": "b",
+              "explanation": "Principe de Curie : les invariances de la source se retrouvent dans le champ, il ne reste que la dépendance en $\\rho$."
+            },
+            {
+              "kind": "true_false",
+              "prompt": "Une ligne de champ est perpendiculaire au champ en chacun de ses points.",
+              "answer": false,
+              "explanation": "Faux : elle est **tangente** au champ et orientée dans son sens."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "symetrie-et-antisymetrie",
+      "title": "Symétrie et antisymétrie",
+      "number": "2.4",
+      "lessons": [
+        {
+          "slug": "symetrie-et-antisymetrie",
+          "title": "Symétrie et antisymétrie",
+          "number": "2.4",
+          "estimatedMinutes": 7,
+          "summary": "Plans de symétrie et d'antisymétrie des courants, direction de $\\vec{B}$, exemples de la spire et du cylindre infini.",
+          "blocks": [
+            {
+              "type": "heading",
+              "text": "V- Symétrie et antisymétrie",
+              "origin": "source"
+            },
+            {
+              "type": "text",
+              "md": "**1- S'il y' a plan de symétrie ($\\pi_s$) de courant**",
+              "origin": "source"
+            },
+            {
+              "type": "figure",
+              "src": "/figures/electromagnetique/pdf-p09-plan-symetrie.png",
+              "alt": "Deux spires symétriques par rapport au plan π_s, parcourues par I ; B(M) entrant et B(M') sortant.",
+              "origin": "source"
+            },
+            {
+              "type": "text",
+              "md": "$$\n\\vec{B}(M')=-sym_{\\pi_s}(\\vec{B}(M))\n$$\n\noù\n\n$$\nM'=sym_{\\pi_s}(M)\n$$\n\nAlors :\n\n- $\\vec{B}(M)$ n'est pas un vrai vecteur.\n- Pour un point M de plan de symétrie, le champ magnétique est perpendiculaire à ce plan.",
+              "origin": "source"
+            },
+            {
+              "type": "text",
+              "md": "**2- S'il y'a un plan ($\\pi_a$) d'anti-symétrie de courant**",
+              "origin": "source"
+            },
+            {
+              "type": "figure",
+              "src": "/figures/electromagnetique/pdf-p10-plan-antisymetrie.png",
+              "alt": "Deux spires antisymétriques par rapport au plan π_a, parcourues par I ; B(M) et B(M') sortants.",
+              "origin": "source"
+            },
+            {
+              "type": "text",
+              "md": "$$\n\\vec{B}(M')=sym_{\\pi_a}(\\vec{B}(M))\n$$\n\nAlors, pour un point $M$ appartenant au plan d'asymétrie, le champ magnétique appartient à ce plan.",
+              "origin": "source"
+            },
+            {
+              "type": "text",
+              "md": "**3- Exemples**\n\n- **Champ d'une spire :**",
+              "origin": "source"
+            },
+            {
+              "type": "figure",
+              "src": "/figures/electromagnetique/pdf-p10-spire.png",
+              "alt": "Spire parcourue par I dans le plan (e_x, e_y) ; au point M de l'axe, B(M) est selon e_z.",
+              "origin": "source"
+            },
+            {
+              "type": "text",
+              "md": "Pour un point M de l'axe de la spire, les plans $(M,\\vec{e}_x,\\vec{e}_z)$ et $(M,\\vec{e}_y,\\vec{e}_z)$ sont des plans d'anti-symétrie. Alors :\n\n$$\n\\vec{B}(M)=B(M)\\vec{e}_z\n$$\n\n- **Champ d'un cylindre de longueur infinie:**",
+              "origin": "source"
+            },
+            {
+              "type": "figure",
+              "src": "/figures/electromagnetique/pdf-p10-cylindre.png",
+              "alt": "Cylindre infini parcouru par des courants selon e_z ; au point M, base e_ρ, e_φ.",
+              "origin": "source"
+            },
+            {
+              "type": "text",
+              "md": "$\\forall M$, le plan $(M,\\vec{e}_\\rho,\\vec{e}_z)$ est un plan de symétrie, alors\n\n$$\n\\vec{B}(M)=B(M)\\vec{e}_\\varphi\n$$\n\n**NB :** Le sens du champ magnétique est déterminé par la règle de la main droite.",
+              "origin": "source"
+            }
+          ],
+          "quiz": [
+            {
+              "kind": "mcq",
+              "prompt": "Pour un plan de symétrie $\\pi_s$ des courants, la relation correcte est :",
+              "options": [
+                {
+                  "id": "a",
+                  "md": "$\\vec B(M')=\\operatorname{sym}(\\vec B(M))$"
+                },
+                {
+                  "id": "b",
+                  "md": "$\\vec B(M')=-\\operatorname{sym}(\\vec B(M))$"
+                },
+                {
+                  "id": "c",
+                  "md": "$\\vec B(M')=\\vec B(M)$"
+                },
+                {
+                  "id": "d",
+                  "md": "$\\vec B(M')=-\\vec B(M)$"
+                }
+              ],
+              "answer": "b",
+              "explanation": "$\\vec B$ est un pseudo-vecteur : par rapport à un plan de symétrie des courants, il se transforme en l'opposé du symétrique."
+            },
+            {
+              "kind": "matching",
+              "prompt": "Associez chaque situation à la direction de $\\vec B$ en $M$.",
+              "pairs": [
+                {
+                  "left": "$M$ sur un plan de symétrie",
+                  "right": "$\\vec B$ perpendiculaire au plan"
+                },
+                {
+                  "left": "$M$ sur un plan d'antisymétrie",
+                  "right": "$\\vec B$ contenu dans le plan"
+                },
+                {
+                  "left": "$M$ sur l'axe d'une spire",
+                  "right": "$\\vec B$ selon $\\vec e_z$"
+                },
+                {
+                  "left": "$M$ près d'un cylindre infini à courants axiaux",
+                  "right": "$\\vec B$ selon $\\vec e_\\varphi$"
+                }
+              ],
+              "explanation": "Ce sont les règles et les deux exemples du cours."
+            },
+            {
+              "kind": "true_false",
+              "prompt": "Le champ magnétique est un vrai vecteur (vecteur polaire), comme le champ électrique.",
+              "answer": false,
+              "explanation": "Faux : $\\vec B$ est un **pseudo-vecteur** (vecteur axial), d'où le signe moins pour les plans de symétrie."
+            },
+            {
+              "kind": "mcq",
+              "prompt": "Pour un cylindre infini parcouru par des courants parallèles à son axe, le plan $(M,\\vec e_\\rho,\\vec e_z)$ est :",
+              "options": [
+                {
+                  "id": "a",
+                  "md": "un plan d'antisymétrie"
+                },
+                {
+                  "id": "b",
+                  "md": "un plan de symétrie"
+                },
+                {
+                  "id": "c",
+                  "md": "ni l'un ni l'autre"
+                },
+                {
+                  "id": "d",
+                  "md": "les deux à la fois"
+                }
+              ],
+              "answer": "b",
+              "explanation": "Il contient l'axe et donc les courants (parallèles à $\\vec e_z$) : c'est un plan de symétrie, et $\\vec B\\perp$ ce plan, soit $\\vec B\\parallel\\vec e_\\varphi$."
+            },
+            {
+              "kind": "mcq",
+              "prompt": "En un point $M$ appartenant à un plan de **symétrie** des courants, $\\vec B(M)$ est :",
+              "options": [
+                {
+                  "id": "a",
+                  "md": "contenu dans ce plan"
+                },
+                {
+                  "id": "b",
+                  "md": "perpendiculaire à ce plan"
+                },
+                {
+                  "id": "c",
+                  "md": "forcément nul"
+                },
+                {
+                  "id": "d",
+                  "md": "quelconque"
+                }
+              ],
+              "answer": "b",
+              "explanation": "Pour $M\\in\\pi_s$, $M'=M$ donc $\\vec B(M)=-\\operatorname{sym}(\\vec B(M))$ : seule la composante normale au plan vérifie cela."
+            },
+            {
+              "kind": "true_false",
+              "prompt": "En un point d'un plan d'antisymétrie des courants, $\\vec B$ appartient à ce plan.",
+              "answer": true,
+              "explanation": "Vrai : pour $M\\in\\pi_a$, $\\vec B(M)=\\operatorname{sym}(\\vec B(M))$, donc $\\vec B$ est contenu dans le plan."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "reviewNotes": [
+    "Chapitre 2 du polycopié de Pr. A. Narjis (p. 6-10), texte et figures repris à l'identique.",
+    "p. 6 : « μ0 et le perméabilité » → « est la perméabilité » ; « dS » final en trop supprimé dans dB(M) = μ0/4π j dS dℓ∧r/r³.",
+    "p. 10 : relation d'antisymétrie écrite avec sym_{π_a} (le PDF répète π_s).",
+    "Quiz de fin de leçon repris de la version précédente (origine : ajouté)."
+  ]
+}

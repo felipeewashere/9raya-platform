@@ -1,0 +1,629 @@
+{
+  "slug": "force-et-energie-magnetique",
+  "number": 6,
+  "title": "Force et énergie magnétique",
+  "description": "Force de Laplace, travail et théorème de Maxwell, coefficients d'induction, phénomène d'induction (lois de Lenz et de Faraday) et énergie magnétique.",
+  "sourcePdf": "Modules/Electromagnetique/Cours/Cours magnétostatique 2026-2027.pdf",
+  "sections": [
+    {
+      "slug": "force-de-laplace",
+      "title": "Force magnétique (force de Laplace)",
+      "number": "6.1",
+      "lessons": [
+        {
+          "slug": "force-de-laplace",
+          "title": "Force magnétique (force de Laplace)",
+          "number": "6.1",
+          "estimatedMinutes": 4,
+          "summary": "La force exercée sur un élément de courant placé dans un champ extérieur : $d\\vec{F}=I\\,d\\vec{l}\\wedge\\vec{B}$.",
+          "blocks": [
+            {
+              "type": "heading",
+              "text": "I- Force magnétique (force de Laplace)",
+              "origin": "source"
+            },
+            {
+              "type": "text",
+              "md": "**1- Définition**\n\nSoit un élément de longueur $dl$ parcouru par un courant d'intensité $I$ et placé dans un champ magnétique $\\vec{B}$ *créé par une source extérieure*.",
+              "origin": "source"
+            },
+            {
+              "type": "figure",
+              "src": "/figures/electromagnetique/pdf-p22-laplace.png",
+              "alt": "Conducteur dont un élément dl est placé dans un champ B sortant ; les charges se déplacent à la vitesse v.",
+              "origin": "source"
+            },
+            {
+              "type": "text",
+              "md": "La force magnétique agissant sur $d\\vec{l}$ est\n\n$$\nd\\vec{F}=dq\\,\\vec{v}\\wedge\\vec{B}\n$$\n\noù $dq$ est la charge portée par dl et $\\vec{v}$ la vitesse de déplacement de $dl$.\n\nOr\n\n$$\n\\begin{aligned}\ndq&=ne\\,d\\tau\\\\\n&=neS\\,dl\n\\end{aligned}\n$$\n\nDonc\n\n$$\n\\begin{aligned}\nd\\vec{F}&=neS\\,dl\\,\\vec{v}\\wedge\\vec{B}\\\\\n&=ne\\vec{v}S\\,d\\vec{l}\\wedge\\vec{B}\\\\\n&=\\vec{j}S\\,d\\vec{l}\\wedge\\vec{B}\n\\end{aligned}\n$$\n\nEt puisque $\\vec{j}S=I$, alors\n\n$$\nd\\vec{F}=I\\,d\\vec{l}\\wedge\\vec{B}\n$$",
+              "origin": "source"
+            }
+          ],
+          "quiz": [
+            {
+              "kind": "mcq",
+              "prompt": "La force de Laplace sur un élément de courant s'écrit :",
+              "options": [
+                {
+                  "id": "a",
+                  "md": "$\\mathrm{d}\\vec F=I\\,\\vec B\\wedge\\mathrm{d}\\vec\\ell$"
+                },
+                {
+                  "id": "b",
+                  "md": "$\\mathrm{d}\\vec F=I\\,\\mathrm{d}\\vec\\ell\\wedge\\vec B$"
+                },
+                {
+                  "id": "c",
+                  "md": "$\\mathrm{d}\\vec F=I\\,\\mathrm{d}\\vec\\ell\\cdot\\vec B$"
+                },
+                {
+                  "id": "d",
+                  "md": "$\\mathrm{d}\\vec F=\\vec B/(I\\mathrm{d}\\ell)$"
+                }
+              ],
+              "answer": "b",
+              "explanation": "$\\mathrm{d}\\vec F=I\\,\\mathrm{d}\\vec\\ell\\wedge\\vec B$ ; l'ordre compte, $\\vec B\\wedge\\mathrm{d}\\vec\\ell$ donnerait la force opposée."
+            },
+            {
+              "kind": "ordering",
+              "prompt": "Remettez dans l'ordre les étapes qui mènent à la force de Laplace.",
+              "items": [
+                "$\\mathrm{d}\\vec F=\\mathrm{d} q\\,\\vec v\\wedge\\vec B$",
+                "$\\mathrm{d} q=neS\\,\\mathrm{d}\\ell$",
+                "$\\mathrm{d}\\vec F=\\vec jS\\,\\mathrm{d}\\ell\\wedge\\vec B$",
+                "$\\mathrm{d}\\vec F=I\\,\\mathrm{d}\\vec\\ell\\wedge\\vec B$"
+              ],
+              "explanation": "Force sur les porteurs, charge de l'élément, densité de courant, puis $jS=I$."
+            },
+            {
+              "kind": "true_false",
+              "prompt": "Dans la force de Laplace, $\\vec B$ inclut le champ créé par le conducteur lui-même.",
+              "answer": false,
+              "explanation": "Faux : le cours précise que $\\vec B$ est créé par une **source extérieure**."
+            },
+            {
+              "kind": "fill_blank",
+              "prompt": "Une barre de $20\\ \\text{cm}$ parcourue par $3\\ \\text{A}$, perpendiculaire à $B=0{,}5\\ \\text{T}$, subit $F=$ ___ N.",
+              "answerType": "number",
+              "accepted": [
+                "0.3",
+                "0,3"
+              ],
+              "explanation": "$F=I\\ell B=3\\times0{,}2\\times0{,}5=0{,}3\\ \\text{N}$."
+            },
+            {
+              "kind": "true_false",
+              "prompt": "Un fil rectiligne parcouru par un courant et placé **parallèlement** à un champ uniforme ne subit aucune force de Laplace.",
+              "answer": true,
+              "explanation": "Vrai : $\\mathrm{d}\\vec\\ell\\parallel\\vec B$ donne $\\mathrm{d}\\vec\\ell\\wedge\\vec B=\\vec 0$."
+            },
+            {
+              "kind": "fill_blank",
+              "prompt": "Un fil de $50\\ \\text{cm}$ parcouru par $2\\ \\text{A}$ est perpendiculaire à un champ uniforme de $0{,}1\\ \\text{T}$. $F=$ ___ N.",
+              "answerType": "number",
+              "accepted": [
+                "0.1",
+                "0,1"
+              ],
+              "explanation": "$F=I\\ell B=2\\times0{,}5\\times0{,}1=0{,}1\\ \\text{N}$."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "travail-de-la-force-de-laplace",
+      "title": "Travail de la force de Laplace : théorème de Maxwell",
+      "number": "6.2",
+      "lessons": [
+        {
+          "slug": "travail-de-la-force-de-laplace",
+          "title": "Travail de la force de Laplace : théorème de Maxwell",
+          "number": "6.2",
+          "estimatedMinutes": 8,
+          "summary": "Le travail de la force de Laplace et le flux coupé : $dW=I\\,d\\phi_C$ puis $W(\\vec{F})=I\\Delta\\phi$.",
+          "blocks": [
+            {
+              "type": "text",
+              "md": "**2- Travail de la force de Laplace**",
+              "origin": "source"
+            },
+            {
+              "type": "heading",
+              "text": "2-1- 1er énoncé du théorème de Maxwell",
+              "origin": "source"
+            },
+            {
+              "type": "text",
+              "md": "Considérons une barre conductrice placée sur un circuit électrique parcouru par un courant d'intensité $I$ et placé dans un champ magnétique $\\vec{B}$.",
+              "origin": "source"
+            },
+            {
+              "type": "figure",
+              "src": "/figures/electromagnetique/pdf-p23-rails.png",
+              "alt": "Barre conductrice posée sur deux rails reliés à un générateur E et une résistance R, dans un champ B entrant ; la barre se déplace de dx sous l'action de la force F.",
+              "origin": "source"
+            },
+            {
+              "type": "text",
+              "md": "Le travail élémentaire de la force magnétique (force de Laplace) s'écrit\n\n$$\n\\begin{aligned}\ndW&=d\\vec{F}\\cdot d\\vec{x}\\\\\n&=I(d\\vec{l}\\wedge\\vec{B})\\,d\\vec{x}\\\\\n&=I(d\\vec{x}\\wedge d\\vec{l})\\,\\vec{B}\\\\\n&=I\\,d\\vec{S}\\,\\vec{B}\\\\\n&=I\\,\\vec{B}\\,d\\vec{S}\n\\end{aligned}\n$$\n\nAlors\n\n$$\ndW=I\\,d\\phi_C\n$$\n\noù $d\\phi_C$ est le flux coupé. C à d le flux de $\\vec{B}$ à travers la surface balayée.",
+              "origin": "source"
+            },
+            {
+              "type": "theorem",
+              "kind": "theoreme",
+              "title": "1er énoncé du Théorème de Maxwell",
+              "md": "Le travail des forces magnétique agissant sur une portion de circuit parcouru par un courant d'intensité $I$ et placée dans un champ magnétique $\\vec{B}$ est égal au produit de $I$ par le flux coupé par la portion\n\n$$\ndW=I\\,d\\phi_C\n$$",
+              "origin": "source"
+            },
+            {
+              "type": "heading",
+              "text": "2-2- 2ème forme du théorème de Maxwell",
+              "origin": "source"
+            },
+            {
+              "type": "text",
+              "md": "Soit un circuit mobile, orienté selon le sens du courant et placé dans un champ $\\vec{B}$.",
+              "origin": "source"
+            },
+            {
+              "type": "figure",
+              "src": "/figures/electromagnetique/pdf-p23-circuit-mobile.png",
+              "alt": "Surface balayée par un circuit mobile, fermée par les surfaces dS1, dS2 et la surface latérale Sb, dans un champ B.",
+              "origin": "source"
+            },
+            {
+              "type": "text",
+              "md": "$\\phi_{(S1+S2+S3)}(\\vec{B})=0$ car (S1+Sb+S2) est fermée\n\nAlors\n\n$$\n\\phi_1-\\phi_2+\\phi_{Sb}=0\n$$\n\nDonc\n\n$$\n\\phi_{Sb}=\\phi_2-\\phi_1=\\Delta\\phi\n$$\n\nOr\n\n$$\n\\phi_{Sb}=\\phi_C\n$$\n\nDonc\n\n$$\n\\phi_C=\\Delta\\phi\n$$\n\nD'autre part $W(\\vec{F})=I\\phi_C$. On en déduit que\n\n$$\nW(\\vec{F})=I\\Delta\\phi\n$$",
+              "origin": "source"
+            },
+            {
+              "type": "theorem",
+              "kind": "theoreme",
+              "title": "2ème énoncé du théorème de Maxwell",
+              "md": "Le travail des forces magnétiques agissant sur un circuit parcouru par un courant d'intensité $I$ et placée dans un champ magnétique $\\vec{B}$ est égal au produit de $I$ par la variation du flux $\\vec{B}$ à travers la surface du circuit entre les états initial et final.",
+              "origin": "source"
+            }
+          ],
+          "quiz": [
+            {
+              "kind": "true_false",
+              "prompt": "Le premier énoncé du théorème de Maxwell relie le travail au flux à travers la surface balayée par le conducteur.",
+              "answer": true,
+              "explanation": "Vrai : $\\mathrm{d} W=I\\,\\mathrm{d}\\phi_C$, avec $\\phi_C$ le flux coupé."
+            },
+            {
+              "kind": "mcq",
+              "prompt": "Le flux coupé $\\phi_C$ est :",
+              "options": [
+                {
+                  "id": "a",
+                  "md": "le flux de $\\vec B$ à travers le circuit dans sa position finale"
+                },
+                {
+                  "id": "b",
+                  "md": "le flux de $\\vec B$ à travers la surface balayée par la portion mobile"
+                },
+                {
+                  "id": "c",
+                  "md": "le flux de $\\vec j$"
+                },
+                {
+                  "id": "d",
+                  "md": "toujours nul"
+                }
+              ],
+              "answer": "b",
+              "explanation": "C'est la définition du cours ; il est égal à la variation du flux à travers le circuit."
+            },
+            {
+              "kind": "fill_blank",
+              "prompt": "Un circuit parcouru par $I=4\\ \\text{A}$ passe d'un flux de $0{,}05\\ \\text{Wb}$ à un flux nul. Le travail des forces magnétiques vaut ___ J.",
+              "answerType": "number",
+              "accepted": [
+                "-0.2",
+                "-0,2"
+              ],
+              "explanation": "$W=I\\Delta\\phi=4\\times(0-0{,}05)=-0{,}2\\ \\text{J}$ (travail résistant)."
+            },
+            {
+              "kind": "ordering",
+              "prompt": "Remettez dans l'ordre le raisonnement du deuxième énoncé.",
+              "items": [
+                "La surface $S_1\\cup S_b\\cup S_2$ est fermée",
+                "Son flux est nul",
+                "$\\phi_{S_b}=\\phi_2-\\phi_1$",
+                "$W=I\\,\\Delta\\phi$"
+              ],
+              "explanation": "Conservation du flux sur une surface fermée, puis identification du flux coupé."
+            },
+            {
+              "kind": "fill_blank",
+              "prompt": "Une barre de $20\\ \\text{cm}$ se déplace de $10\\ \\text{cm}$ perpendiculairement à un champ uniforme $B=0{,}5\\ \\text{T}$. Le flux coupé vaut ___ Wb.",
+              "answerType": "number",
+              "accepted": [
+                "0.01",
+                "0,01"
+              ],
+              "explanation": "Surface balayée : $0{,}2\\times0{,}1=0{,}02\\ \\text{m}^2$ ; $\\phi_C=0{,}5\\times0{,}02=0{,}01\\ \\text{Wb}$."
+            },
+            {
+              "kind": "mcq",
+              "prompt": "Un circuit parcouru par $I=2\\ \\text{A}$ voit le flux qui le traverse passer de $0{,}01\\ \\text{Wb}$ à $0{,}04\\ \\text{Wb}$. Le travail des forces de Laplace vaut :",
+              "options": [
+                {
+                  "id": "a",
+                  "md": "$0{,}06\\ \\text{J}$"
+                },
+                {
+                  "id": "b",
+                  "md": "$0{,}08\\ \\text{J}$"
+                },
+                {
+                  "id": "c",
+                  "md": "$0{,}03\\ \\text{J}$"
+                },
+                {
+                  "id": "d",
+                  "md": "$0{,}1\\ \\text{J}$"
+                }
+              ],
+              "answer": "a",
+              "explanation": "$W=I\\Delta\\phi=2\\times(0{,}04-0{,}01)=0{,}06\\ \\text{J}$."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "coefficients-d-induction-magnetique",
+      "title": "Coefficients d'induction magnétique",
+      "number": "6.3",
+      "lessons": [
+        {
+          "slug": "coefficients-d-induction-magnetique",
+          "title": "Coefficients d'induction magnétique",
+          "number": "6.3",
+          "estimatedMinutes": 5,
+          "summary": "Flux propres et flux d'induction mutuelle : $\\phi_1=L_{11}I_1+L_{21}I_2$, $\\phi_2=L_{12}I_1+L_{22}I_2$.",
+          "blocks": [
+            {
+              "type": "heading",
+              "text": "Iii- Coefficients d'induction magnétique",
+              "origin": "source"
+            },
+            {
+              "type": "text",
+              "md": "Considérons deux circuits $C_1$ et $C_2$ parcourus respectivement par des courants d'intensités $I_1$ et $I_2$.\n\nChaque circuit crée un champ $\\vec{B}_i$.\n\nPuisque l'intensité $B_i$ ($i=1$ ou $2$) est proportionnelle à $I_i$ et le flux magnétique est proportionnel à l'intensité du champ, on peut écrire\n\n$$\n\\begin{cases}\n\\phi_1=\\phi_{11}+\\phi_{21}=L_{11}I_1+L_{21}I_2\\\\\n\\phi_2=\\phi_{12}+\\phi_{22}=L_{12}I_1+L_{22}I_2\n\\end{cases}\n$$\n\noù\n\n$$\n\\begin{cases}\n\\phi_{11}:\\ \\text{Flux du champ créé par } C_1 \\text{ à travers } C_1 \\text{ (flux propre de } C_1\\text{)};\\\\\n\\phi_{21}:\\ \\text{Flux du champ créé par } C_2 \\text{ à travers } C_1 \\text{ (flux d'induction mutuelle)};\\\\\n\\phi_{12}:\\ \\text{Flux du champ créé par } C_1 \\text{ à travers } C_2 \\text{ (flux d'induction mutuelle)};\\\\\n\\phi_{22}:\\ \\text{Flux du champ créé par } C_2 \\text{ à travers } C_2 \\text{ (flux propre de } C_2\\text{)}.\n\\end{cases}\n$$\n\nPour $n$ circuits, nous avons\n\n$$\n\\phi_j=\\phi_{jj}+\\sum_{\\substack{i=1\\\\ i\\neq j}}^{n}\\phi_{ji}\n$$\n\nSoit\n\n$$\n\\phi_j=L_{jj}I_j+\\sum_{\\substack{i=1\\\\ i\\neq j}}^{n}L_{ji}I_i\n$$\n\nCe paragraphe sert donc à définir les coefficients d'induction magnétique.",
+              "origin": "source"
+            }
+          ],
+          "quiz": [
+            {
+              "kind": "matching",
+              "prompt": "Associez chaque flux à sa nature.",
+              "pairs": [
+                {
+                  "left": "$\\phi_{11}$",
+                  "right": "Flux propre de $C_1$"
+                },
+                {
+                  "left": "$\\phi_{21}$",
+                  "right": "Flux de $C_2$ à travers $C_1$"
+                },
+                {
+                  "left": "$\\phi_{12}$",
+                  "right": "Flux de $C_1$ à travers $C_2$"
+                },
+                {
+                  "left": "$\\phi_{22}$",
+                  "right": "Flux propre de $C_2$"
+                }
+              ],
+              "explanation": "Premier indice : circuit qui crée le champ ; second indice : circuit traversé."
+            },
+            {
+              "kind": "fill_blank",
+              "prompt": "Un circuit d'inductance propre $L=0{,}5\\ \\text{H}$, seul, est parcouru par $I=4\\ \\text{A}$. Son flux propre vaut ___ Wb.",
+              "answerType": "number",
+              "accepted": [
+                "2"
+              ],
+              "explanation": "$\\phi=LI=0{,}5\\times4=2\\ \\text{Wb}$."
+            },
+            {
+              "kind": "mcq",
+              "prompt": "Le flux $\\phi_{21}$ est :",
+              "options": [
+                {
+                  "id": "a",
+                  "md": "le flux propre de $C_2$"
+                },
+                {
+                  "id": "b",
+                  "md": "le flux du champ créé par $C_2$ à travers $C_1$"
+                },
+                {
+                  "id": "c",
+                  "md": "le flux du champ créé par $C_1$ à travers $C_2$"
+                },
+                {
+                  "id": "d",
+                  "md": "le flux propre de $C_1$"
+                }
+              ],
+              "answer": "b",
+              "explanation": "Notation du cours : $\\phi_{21}$ = flux du champ créé par $C_2$ à travers $C_1$ (flux mutuel)."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "phenomene-d-induction-magnetique",
+      "title": "Phénomène d'induction magnétique",
+      "number": "6.4",
+      "lessons": [
+        {
+          "slug": "phenomene-d-induction-magnetique",
+          "title": "Phénomène d'induction magnétique",
+          "number": "6.4",
+          "estimatedMinutes": 4,
+          "summary": "Le courant induit, la loi de Lenz et la loi de Faraday $e=-\\frac{d\\phi}{dt}$.",
+          "blocks": [
+            {
+              "type": "heading",
+              "text": "II- Phénomène d'induction magnétique",
+              "origin": "source"
+            },
+            {
+              "type": "text",
+              "md": "Considérons deux circuits C1 et C2 parcourus par des courants d'intensités constantes. Le deuxième circuit est relié à un galvanomètre.\n\nSi on approche $C_1$ à $C_2$, un courant apparait dans le galvanomètre. Ce courant s'annule lorsque $C_1$ devient immobile.\n\nSi on éloigne $C_1$ le courant circule encore dans $C_2$ mais dans le sens inverse.\n\nLes mêmes observations sont remarquées si la surface de $C_2$ augmente (ou diminue).\n\nL'interprétation de ces observations est que le changement de flux magnétique à travers la surface de $C_2$ produit un courant électrique. Ce courant s'appelle courant induit.",
+              "origin": "source"
+            },
+            {
+              "type": "theorem",
+              "kind": "theoreme",
+              "title": "Loi de Lenz",
+              "md": "Le sens du courant induit est tel qu'il s'oppose à la cause qui lui a donné naissance.",
+              "origin": "source"
+            },
+            {
+              "type": "theorem",
+              "kind": "theoreme",
+              "title": "Loi de Faraday",
+              "md": "La force électromotrice induite dans un circuit fermé est donnée par\n\n$$\n{e}=-\\frac{d\\phi}{dt}\n$$\n\noù $\\phi$ est le flux du champ magnétique à travers la surface du circuit.",
+              "origin": "source"
+            },
+            {
+              "type": "text",
+              "md": "Notons que le signe (-) dans la loi de Faraday traduit la loi de Lenz.",
+              "origin": "source"
+            }
+          ],
+          "quiz": [
+            {
+              "kind": "true_false",
+              "prompt": "Un courant induit apparaît dans un circuit dès qu'un aimant immobile se trouve à proximité.",
+              "answer": false,
+              "explanation": "Faux : il faut une **variation** du flux ; le courant s'annule quand tout est immobile."
+            },
+            {
+              "kind": "mcq",
+              "prompt": "Le signe moins dans $e=-\\mathrm{d}\\phi/\\mathrm{d} t$ traduit :",
+              "options": [
+                {
+                  "id": "a",
+                  "md": "la loi de Lenz"
+                },
+                {
+                  "id": "b",
+                  "md": "la conservation de la charge"
+                },
+                {
+                  "id": "c",
+                  "md": "le théorème d'Ampère"
+                },
+                {
+                  "id": "d",
+                  "md": "la jauge de Coulomb"
+                }
+              ],
+              "answer": "a",
+              "explanation": "Le courant induit s'oppose à la variation de flux qui le crée : c'est la loi de Lenz."
+            },
+            {
+              "kind": "mcq",
+              "prompt": "On éloigne $C_1$ de $C_2$ au lieu de l'approcher. Le courant induit dans $C_2$ :",
+              "options": [
+                {
+                  "id": "a",
+                  "md": "est nul"
+                },
+                {
+                  "id": "b",
+                  "md": "circule en sens inverse"
+                },
+                {
+                  "id": "c",
+                  "md": "circule dans le même sens"
+                },
+                {
+                  "id": "d",
+                  "md": "devient continu"
+                }
+              ],
+              "answer": "b",
+              "explanation": "Observation du cours : en éloignant $C_1$, le courant induit change de sens."
+            },
+            {
+              "kind": "fill_blank",
+              "prompt": "Le flux à travers un circuit passe uniformément de $0{,}02\\ \\text{Wb}$ à $0$ en $0{,}1\\ \\text{s}$. La f.é.m. induite vaut ___ V.",
+              "answerType": "number",
+              "accepted": [
+                "0.2",
+                "0,2"
+              ],
+              "explanation": "$e=-\\dfrac{\\Delta\\phi}{\\Delta t}=-\\dfrac{0-0{,}02}{0{,}1}=0{,}2\\ \\text{V}$."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "energie-magnetique",
+      "title": "Énergie magnétique",
+      "number": "6.5",
+      "lessons": [
+        {
+          "slug": "energie-magnetique",
+          "title": "Énergie magnétique",
+          "number": "6.5",
+          "estimatedMinutes": 10,
+          "summary": "$W=\\frac12 LI^2=\\frac12 I\\phi$, puis $W=\\frac{1}{2\\mu_0}\\iiint B^2dv$ et la densité d'énergie $w=\\frac{1}{2\\mu_0}B^2$.",
+          "blocks": [
+            {
+              "type": "heading",
+              "text": "III- Energie magnétique",
+              "origin": "source"
+            },
+            {
+              "type": "text",
+              "md": "Pour un circuit filiforme, limitant une surface S, parcouru par un courant d'intensité $I$. A l'intérieur de $S$, on considère une surface d'un circuit non filiforme de section $s$.",
+              "origin": "source"
+            },
+            {
+              "type": "figure",
+              "src": "/figures/electromagnetique/pdf-p26-tore.png",
+              "alt": "Circuit non filiforme en forme de tore, découpé en tubes de section ds et d'élément dl ; S est une section du tore.",
+              "origin": "source"
+            },
+            {
+              "type": "text",
+              "md": "L'énergie magnétique $W$ est donnée par\n\n$$\nW=\\int dW=\\int i(t)\\,d\\phi(t)=\\int i(t)L\\,di(t)=\\int_0^I Li\\,di(t)=\\frac12 LI^2=\\frac12 I\\phi=\\frac12 I\\int_S\\vec{B}\\,d\\vec{s}=\\frac12 I\\oint_C\\vec{A}\\,d\\vec{\\ell}\n$$\n\nEn effet\n\n$$\nI=\\iint_s\\vec{j}\\,d\\vec{s}\\quad\\text{et}\\quad\\phi=\\iint_S\\vec{B}\\,d\\vec{S}=\\iint_S\\overrightarrow{rot}\\vec{A}\\,d\\vec{S}=\\oint_C\\vec{A}\\,d\\vec{l}\n$$\n\noù $C$ est le contour fermé limitant la surface du circuit filiforme de section $ds$.\n\nD'où\n\n$$\nW=\\frac12\\iint_s\\vec{j}\\,d\\vec{s}\\Big(\\oint_C\\vec{A}\\,d\\vec{l}\\Big)=\\frac12\\iiint_V\\vec{j}\\vec{A}\\,dv=\\frac12\\iiint_{espace}\\vec{j}\\vec{A}\\,dv\n$$\n\nCette expression est aussi valable pour un ensemble de circuits non filiformes.\n\nD'après le théorème D'Ampère et le théorème de Stokes on a\n\n$$\n\\oint_\\Gamma\\vec{B}\\,d\\vec{l}=\\mu_0 I\n$$\n\nAlors\n\n$$\n\\iint_\\Sigma\\overrightarrow{rot}\\vec{B}\\,d\\vec{s}=\\mu_0\\iint_\\Sigma\\vec{j}\\,d\\vec{s}\n$$\n\nCe qui donne\n\n$$\n\\overrightarrow{rot}\\vec{B}=\\mu_0\\vec{j}\n$$\n\noù $\\Gamma$ est le contour fermé qui enlace le courant $I$ est $\\Sigma$ une surface fermée limité par.\n\nOr\n\n$$\ndiv(\\vec{A}\\wedge\\vec{B})=\\vec{B}\\,\\overrightarrow{rot}\\vec{A}-\\vec{A}\\,\\overrightarrow{rot}\\vec{B}\n$$\n\nDonc, l'énergie magnétique $W$ peut s'écrire\n\n$$\nW=\\frac12\\iiint_{espace}\\frac{\\overrightarrow{rot}\\vec{B}}{\\mu_0}\\vec{A}\\,dv=\\frac{1}{2\\mu_0}\\iiint_{espace}\\vec{B}\\,\\overrightarrow{rot}\\vec{A}-\\frac{1}{2\\mu_0}\\iiint_{espace}div(\\vec{A}\\wedge\\vec{B})\\,dv\n$$\n\nD'autre part,\n\n$$\n\\iiint_{espace}div(\\vec{A}\\wedge\\vec{B})\\,dv=\\oiint_S(\\vec{A}\\wedge\\vec{B})\\,d\\vec{s}\n$$\n\noù S est la surface limitant tous l'espace qui peut être considéré comme une surface sphérique de rayon R infini.\n\nSur cette surface S, $\\vec{A}$ est en $\\frac{1}{R^2}$ et $\\vec{B}$ est en $\\frac{1}{R^3}$ car le circuit de dimension finie se comporte comme un dipôle magnétique. Ce qui fait que $\\vec{A}\\wedge\\vec{B}$ soit en $\\frac{1}{R^5}$.\n\nD'autre part\n\n$$\n\\oiint_S ds=S=4\\pi R^2\n$$\n\nDonc\n\n$$\n\\iiint_{espace}div(\\vec{A}\\wedge\\vec{B})\\,dv=\\oiint_S(\\vec{A}\\wedge\\vec{B})\\,d\\vec{s}=\\lim_{R\\to\\infty}\\Big(\\frac{cR^2}{R^5}\\Big)=0\n$$\n\nOù c est une constante de proportionnalité.\n\nAlors\n\n$$\nW=\\frac{1}{2\\mu_0}\\iiint_{espace}B^2\\,dv\n$$\n\nCe qui donne\n\n$$\ndW=\\frac{1}{2\\mu_0}B^2\\,dv\n$$\n\nFinalement, on peut définir la densité volumique d'énergie magnétique comme suivant\n\n$$\nw=\\frac{1}{2\\mu_0}B^2\n$$\n\nCette expression est bien analogue à celle de la densité volumique d'énergie électrostatique : $w_e=\\frac12\\varepsilon_0E^2$.",
+              "origin": "source"
+            }
+          ],
+          "quiz": [
+            {
+              "kind": "mcq",
+              "prompt": "L'énergie magnétique d'un circuit d'inductance $L$ parcouru par $I$ vaut :",
+              "options": [
+                {
+                  "id": "a",
+                  "md": "$LI^2$"
+                },
+                {
+                  "id": "b",
+                  "md": "$\\frac12LI^2$"
+                },
+                {
+                  "id": "c",
+                  "md": "$\\frac12LI$"
+                },
+                {
+                  "id": "d",
+                  "md": "$\\frac12L^2I$"
+                }
+              ],
+              "answer": "b",
+              "explanation": "$W=\\int_0^I Li\\,\\mathrm{d} i=\\frac12LI^2$."
+            },
+            {
+              "kind": "matching",
+              "prompt": "Associez chaque expression de l'énergie magnétique à sa forme.",
+              "pairs": [
+                {
+                  "left": "Circuit (inductance)",
+                  "right": "$\\frac12LI^2$"
+                },
+                {
+                  "left": "Circuit (flux)",
+                  "right": "$\\frac12I\\phi$"
+                },
+                {
+                  "left": "Distribution volumique",
+                  "right": "$\\frac12\\iiint\\vec j\\cdot\\vec A\\,\\mathrm{d} v$"
+                },
+                {
+                  "left": "Champ",
+                  "right": "$\\frac{1}{2\\mu_0}\\iiint B^2\\mathrm{d} v$"
+                }
+              ],
+              "explanation": "Ce sont les étapes successives du cours."
+            },
+            {
+              "kind": "true_false",
+              "prompt": "Dans le calcul de $W$, l'intégrale de surface de $\\vec A\\wedge\\vec B$ à l'infini tend vers zéro.",
+              "answer": true,
+              "explanation": "Vrai : $\\vec A\\wedge\\vec B$ décroît en $1/R^5$ et la surface ne croît qu'en $R^2$."
+            },
+            {
+              "kind": "fill_blank",
+              "prompt": "Densité d'énergie électrostatique : $w_e=\\frac12\\varepsilon_0E^2$. Densité d'énergie magnétique : $w=\\dfrac{B^2}{2\\,\\square}$ avec $\\square=$ ___ (écrire mu0).",
+              "answerType": "text",
+              "accepted": [
+                "mu0",
+                "μ0",
+                "mu_0",
+                "µ0"
+              ],
+              "explanation": "$w=\\dfrac{B^2}{2\\mu_0}$."
+            },
+            {
+              "kind": "fill_blank",
+              "prompt": "Dans un champ uniforme $B=0{,}1\\ \\text{T}$, l'énergie contenue dans $1\\ \\text{m}^3$ vaut environ ___ $\\times10^{3}\\ \\text{J}$ (arrondi à l'unité).",
+              "answerType": "number",
+              "accepted": [
+                "4"
+              ],
+              "explanation": "$w=\\dfrac{0{,}01}{2\\times4\\pi\\times10^{-7}}\\approx3{,}98\\times10^{3}\\ \\text{J}\\cdot\\text{m}^{-3}\\approx4\\times10^3\\ \\text{J}$."
+            },
+            {
+              "kind": "fill_blank",
+              "prompt": "Une bobine d'inductance $L=10\\ \\text{mH}$ est parcourue par $I=2\\ \\text{A}$. Son énergie magnétique vaut ___ J.",
+              "answerType": "number",
+              "accepted": [
+                "0.02",
+                "0,02"
+              ],
+              "explanation": "$W=\\tfrac12LI^2=\\tfrac12\\times0{,}01\\times4=0{,}02\\ \\text{J}$."
+            },
+            {
+              "kind": "mcq",
+              "prompt": "Si le champ magnétique double, la densité d'énergie magnétique est :",
+              "options": [
+                {
+                  "id": "a",
+                  "md": "inchangée"
+                },
+                {
+                  "id": "b",
+                  "md": "multipliée par 2"
+                },
+                {
+                  "id": "c",
+                  "md": "multipliée par 4"
+                },
+                {
+                  "id": "d",
+                  "md": "divisée par 2"
+                }
+              ],
+              "answer": "c",
+              "explanation": "$w=B^2/(2\\mu_0)$ est proportionnelle à $B^2$."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "reviewNotes": [
+    "Chapitre 6 du polycopié de Pr. A. Narjis (p. 22-27), texte et figures repris à l'identique.",
+    "p. 23 : dW = dF·dx (produit scalaire ; le PDF écrit ∧) ; « orant » → « courant » (p. 23-24).",
+    "p. 24 : φ1 = L11 I1 + L21 I2 et φ2 = L12 I1 + L22 I2 (le PDF écrit L21 I1 et L12 I2) ; φj = Ljj Ij + Σ Lji Ii ; « propore » → « propre ».",
+    "p. 25 : « Farady » → « Faraday » ; p. 26 : « dv » → div, « Stockes » → Stokes, φ ajouté devant ∬ B ds, facteur 1/2 dans W = 1/2 ∬ j ds (∮ A dl).",
+    "p. 27 : densité d'énergie électrostatique notée w_e (le PDF écrit ρ).",
+    "Quiz de fin de leçon repris de la version précédente (origine : ajouté)."
+  ]
+}

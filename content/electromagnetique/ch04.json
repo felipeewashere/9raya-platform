@@ -1,0 +1,521 @@
+{
+  "slug": "formulation-locale",
+  "number": 4,
+  "title": "Formulation locale de la magnétostatique",
+  "description": "div B = 0, conservation du flux magnétique, potentiel vecteur et jauge de Coulomb, rot B = μ0 j, relations de passage et bilan comparatif électrostatique/magnétostatique.",
+  "sourcePdf": "Modules/Electromagnetique/Cours/Cours magnétostatique 2026-2027.pdf",
+  "sections": [
+    {
+      "slug": "propriete-fondamentale-div-b-nulle",
+      "title": "Propriété fondamentale du champ magnétique : div B = 0",
+      "number": "4.1",
+      "lessons": [
+        {
+          "slug": "propriete-fondamentale-div-b-nulle",
+          "title": "Propriété fondamentale du champ magnétique : div B = 0",
+          "number": "4.1",
+          "estimatedMinutes": 9,
+          "summary": "Démonstration de $div\\vec{B}=0$ à partir de la loi de Biot et Savart, et vérification sur le fil rectiligne infini.",
+          "blocks": [
+            {
+              "type": "heading",
+              "text": "I- Propriété fondamentale du champ magnétique div B = 0",
+              "origin": "source"
+            },
+            {
+              "type": "text",
+              "md": "Considérons un fil, de forme quelconque, parcouru par un courant d'intensité $I$. Le champ élémentaire $d\\vec{B}$ créé au point $M$ par un élément de longueur $d\\vec{l}$ est donné par\n\n$$\nd\\vec{B}=\\frac{\\mu_0}{4\\pi}\\frac{I\\,d\\vec{l}\\wedge\\vec{r}}{r^3}\n$$\n\noù $\\vec{r}=\\overrightarrow{PM}$.\n\nConsidérons un repère cartésien dont l'axe $OZ$ est dirigé suivant $d\\vec{l}$ de sorte que $d\\vec{l}=dl\\,\\vec{e}_z$. Si $x$, $y$ et $z$ sont les composantes de $\\vec{r}$ alors\n\n$$\n\\vec{r}=x\\vec{e}_x+y\\vec{e}_y+z\\vec{e}_z\n$$\n\nD'où\n\n$$\nd\\vec{l}\\wedge\\vec{r}=dl\\,(x\\vec{e}_y-y\\vec{e}_x)\\quad\\text{et}\\quad r^3=(x^2+y^2+z^2)^{3/2}\n$$\n\nDonc\n\n$$\nd\\vec{B}=\\frac{\\mu_0 I}{4\\pi}\\frac{dl\\,(x\\vec{e}_y-y\\vec{e}_x)}{r^3}=dB_x\\vec{e}_x+dB_y\\vec{e}_y\n$$\n\nD'autre part\n\n$$\n\\begin{aligned}\n\\frac{\\partial (dB_x)}{\\partial x}&=\\frac{\\partial}{\\partial x}\\Big(-\\frac{\\mu_0 I\\,dl\\,y}{4\\pi r^3}\\Big)=\\frac{-\\mu_0 I\\,dl\\,y}{4\\pi}\\frac{\\partial}{\\partial x}\\Big(\\frac{1}{r^3}\\Big)=\\frac{-\\mu_0 I\\,dl\\,y}{4\\pi}\\frac{\\partial}{\\partial x}\\big((x^2+y^2+z^2)^{-3/2}\\big)\\\\\n&=\\frac{-\\mu_0 I\\,dl\\,y}{4\\pi}\\Big(\\frac{-3}{2}\\,2x\\,(x^2+y^2+z^2)^{-5/2}\\Big)=\\frac{3\\mu_0 I\\,dl\\,xy}{4\\pi r^5}\n\\end{aligned}\n$$\n\nPar analogie, on peut écrire\n\n$$\n\\frac{\\partial (dB_y)}{\\partial y}=-\\frac{3\\mu_0 I\\,dl\\,xy}{4\\pi r^5}\n$$\n\net\n\n$\\frac{\\partial (dB_z)}{\\partial z}=0$ car $dB_z=0$ et\n\n$$\ndiv(d\\vec{B})=\\frac{\\partial(dB_x)}{\\partial x}+\\frac{\\partial(dB_y)}{\\partial y}+\\frac{\\partial(dB_z)}{\\partial z}\n$$\n\nOn en déduit que\n\n$$\ndiv(d\\vec{B})=0\n$$\n\nLe champ créé par le fil est la somme des champs élémentaires. *L'opérateur divergence est linéaire* (c à d : la divergence d'une somme est égale la somme des divergences), d'où\n\n$$\ndiv(\\vec{B})=div\\Big(\\int_{fil}d\\vec{B}\\Big)=\\int_{fil}div(d\\vec{B})=0\n$$",
+              "origin": "source"
+            },
+            {
+              "type": "text",
+              "md": "**Vérification**\n\nDans le cas d'un fil rectiligne de longueur infinie, on a vu que\n\n$$\n\\vec{B}=\\frac{\\mu_0 I}{2\\pi\\rho}\\vec{e}_\\varphi\n$$\n\nc à d\n\n$$\nB_\\rho=0\\;;\\;B_z=0\\;\\text{et}\\;B_\\varphi=\\frac{\\mu_0 I}{2\\pi\\rho}\n$$\n\nLa divergence, s'écrit dans les coordonnées cylindriques comme suivant :\n\n$$\ndiv(\\vec{B})=\\frac{1}{\\rho}\\frac{\\partial(\\rho B_\\rho)}{\\partial\\rho}+\\frac{1}{\\rho}\\frac{\\partial(B_\\varphi)}{\\partial\\varphi}+\\frac{\\partial(B_z)}{\\partial z}\n$$\n\nOn, vérifie bien que\n\n$$\ndiv(\\vec{B})=0\n$$",
+              "origin": "source"
+            }
+          ],
+          "quiz": [
+            {
+              "kind": "mcq",
+              "prompt": "Pour $\\mathrm{d}\\vec\\ell=\\mathrm{d}\\ell\\,\\vec e_z$, la composante $\\mathrm{d} B_z$ du champ élémentaire est :",
+              "options": [
+                {
+                  "id": "a",
+                  "md": "nulle"
+                },
+                {
+                  "id": "b",
+                  "md": "égale à $\\mathrm{d} B_x$"
+                },
+                {
+                  "id": "c",
+                  "md": "proportionnelle à $z$"
+                },
+                {
+                  "id": "d",
+                  "md": "infinie"
+                }
+              ],
+              "answer": "a",
+              "explanation": "$\\mathrm{d}\\vec\\ell\\wedge\\vec r=\\mathrm{d}\\ell(x\\vec e_y-y\\vec e_x)$ n'a pas de composante selon $\\vec e_z$."
+            },
+            {
+              "kind": "true_false",
+              "prompt": "$\\operatorname{div}\\vec B=0$ est vrai seulement pour un fil rectiligne.",
+              "answer": false,
+              "explanation": "Faux : la démonstration vaut pour un fil de forme **quelconque**, et donc pour toute distribution de courants. Le fil infini sert seulement de vérification."
+            },
+            {
+              "kind": "true_false",
+              "prompt": "L'opérateur divergence est linéaire : la divergence d'une somme de champs élémentaires est égale à la somme de leurs divergences.",
+              "answer": true,
+              "explanation": "Vrai : c'est ce qui permet de passer de $div(d\\vec{B})=0$ à $div(\\vec{B})=div\\big(\\int_{fil}d\\vec{B}\\big)=\\int_{fil}div(d\\vec{B})=0$."
+            },
+            {
+              "kind": "mcq",
+              "prompt": "Pour le fil rectiligne infini, $\\vec{B}=\\frac{\\mu_0 I}{2\\pi\\rho}\\vec{e}_\\varphi$. Pourquoi a-t-on $div\\vec{B}=0$ ?",
+              "options": [
+                {
+                  "id": "a",
+                  "md": "Parce que $B_\\varphi$ ne dépend pas de $\\varphi$ et que $B_\\rho=B_z=0$"
+                },
+                {
+                  "id": "b",
+                  "md": "Parce que $B_\\varphi$ ne dépend pas de $\\rho$"
+                },
+                {
+                  "id": "c",
+                  "md": "Parce que $I$ est constant"
+                },
+                {
+                  "id": "d",
+                  "md": "Parce que $\\mu_0$ est une constante"
+                }
+              ],
+              "answer": "a",
+              "explanation": "Dans $div\\vec{B}=\\frac{1}{\\rho}\\frac{\\partial(\\rho B_\\rho)}{\\partial\\rho}+\\frac{1}{\\rho}\\frac{\\partial B_\\varphi}{\\partial\\varphi}+\\frac{\\partial B_z}{\\partial z}$, le premier et le dernier terme sont nuls car $B_\\rho=B_z=0$, et le deuxième est nul car $B_\\varphi$ ne dépend que de $\\rho$."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "conservation-du-flux-magnetique",
+      "title": "Conservation du flux magnétique",
+      "number": "4.2",
+      "lessons": [
+        {
+          "slug": "conservation-du-flux-magnetique",
+          "title": "Conservation du flux magnétique",
+          "number": "4.2",
+          "estimatedMinutes": 6,
+          "summary": "Le flux de $\\vec{B}$ à travers toute surface fermée est nul ; il se conserve le long d'un tube de champ.",
+          "blocks": [
+            {
+              "type": "heading",
+              "text": "II- Conservation du flux magnétique",
+              "origin": "source"
+            },
+            {
+              "type": "text",
+              "md": "Considérons une surface fermé $S$ délimitant un volume $V$ ;\n\nComme $div(\\vec{B})=0$, le flux à travers $S$ est :\n\n$$\n\\oiint_{S}\\vec{B}\\,d\\vec{S}=\\iiint_{V}div(\\vec{B})\\,d\\tau=0\n$$\n\nLe flux du champ magnétique à travers toute surface fermée est nul.\n\nConsidérons, en particulier, une surface fermée $\\Sigma$ formée par les lignes de champ",
+              "origin": "source"
+            },
+            {
+              "type": "figure",
+              "src": "/figures/electromagnetique/pdf-p15-tube-flux.png",
+              "alt": "Tube de champ fermé par les sections S1 et S2 et la surface latérale S_L, avec les normales n1, n1', n2 et n_L.",
+              "origin": "source"
+            },
+            {
+              "type": "text",
+              "md": "Le flux du champ magnétique à travers cette surface est\n\n$$\n\\phi_\\Sigma(\\vec{B})=\\iint_{S_1}\\vec{B}_1\\,dS.\\vec{n}_1'+\\iint_{S_L}\\vec{B}\\,d\\vec{S}_L+\\iint_{S_2}\\vec{B}_2\\,dS_2.\\vec{n}_2=0\n$$\n\navec $\\iint_{S_L}\\vec{B}\\,d\\vec{S}_L=0$ car les LC sont perpendiculaires au vecteur surface « latérale ».\n\nDonc\n\n$$\n\\iint_{S_1}\\vec{B}_1\\,dS_1.(-\\vec{n}_1)+\\iint_{S_2}\\vec{B}_2\\,dS_2.\\vec{n}_2=0\n$$\n\nCe qui donne\n\n$$\n-\\iint_{S_1}\\vec{B}_1\\,d\\vec{S}_1+\\iint_{S_2}\\vec{B}_2\\,d\\vec{S}_2=0\n$$\n\nc à d\n\n$$\n-\\phi_1+\\phi_2=0\n$$\n\nFinalement, on déduit que\n\n$$\n\\phi_1=\\phi_2\n$$\n\nLe flux du champ magnétique se conserve le long d'un tube de champ.\n\nD'autre part, comme $S_1>S_2$ (dans l'exemple de la figure), on en déduit que $B_1<B_2$.\n\nAlors, Le champ magnétique est d'autant plus intense que les LCs se serrent et vice-versa.",
+              "origin": "source"
+            }
+          ],
+          "quiz": [
+            {
+              "kind": "mcq",
+              "prompt": "Que vaut le flux de $\\vec B$ à travers une sphère qui entoure complètement un aimant ?",
+              "options": [
+                {
+                  "id": "a",
+                  "md": "Il est positif (pôle nord)"
+                },
+                {
+                  "id": "b",
+                  "md": "Il est négatif"
+                },
+                {
+                  "id": "c",
+                  "md": "Il est nul"
+                },
+                {
+                  "id": "d",
+                  "md": "Il dépend du rayon de la sphère"
+                }
+              ],
+              "answer": "c",
+              "explanation": "$\\operatorname{div}\\vec B=0$ : le flux de $\\vec B$ à travers **toute** surface fermée est nul."
+            },
+            {
+              "kind": "true_false",
+              "prompt": "Les lignes de champ magnétique se resserrent là où le champ est le plus intense.",
+              "answer": true,
+              "explanation": "Vrai : le flux se conserve le long d'un tube, donc une section plus petite impose un champ plus grand."
+            },
+            {
+              "kind": "ordering",
+              "prompt": "Remettez dans l'ordre le raisonnement qui mène à $\\phi_1=\\phi_2$.",
+              "items": [
+                "$\\operatorname{div}\\vec B=0$",
+                "Flux nul à travers toute surface fermée",
+                "Flux latéral nul (lignes tangentes)",
+                "$\\phi_1=\\phi_2$ le long du tube"
+              ],
+              "explanation": "Propriété locale, puis forme intégrale, puis application au tube de champ."
+            },
+            {
+              "kind": "fill_blank",
+              "prompt": "Dans un tube de champ, $B_1=0{,}2\\ \\text{T}$ sur une section $S_1=6\\ \\text{cm}^2$. Sur une section $S_2=2\\ \\text{cm}^2$ (champ uniforme et normal), $B_2=$ ___ T.",
+              "answerType": "number",
+              "accepted": [
+                "0.6",
+                "0,6"
+              ],
+              "explanation": "$\\phi_1=\\phi_2$ : $B_2=B_1S_1/S_2=0{,}2\\times3=0{,}6\\ \\text{T}$."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "potentiel-vecteur",
+      "title": "Potentiel vecteur",
+      "number": "4.3",
+      "lessons": [
+        {
+          "slug": "potentiel-vecteur",
+          "title": "Potentiel vecteur",
+          "number": "4.3",
+          "estimatedMinutes": 7,
+          "summary": "$\\vec{B}=\\overrightarrow{rot}\\vec{A}$, expression de $d\\vec{A}$ pour un fil, définition à un gradient près et jauge de Coulomb.",
+          "blocks": [
+            {
+              "type": "heading",
+              "text": "III- Potentiel vecteur",
+              "origin": "source"
+            },
+            {
+              "type": "text",
+              "md": "Pour tout champ de vecteur $\\vec{A}$, la divergence du rotationnel est nulle :\n\nDonc, puisque $div(\\vec{B})=0$, $\\vec{B}$ est le rotationnel d'un vecteur $\\vec{A}$, soit\n\n$$\n\\vec{B}=\\overrightarrow{rot}\\vec{A}\n$$\n\n$\\vec{A}$ est appelé potentiel vecteur associé au champ d'induction magnétique $\\vec{B}$.\n\nD'autre part,\n\n$$\n\\overrightarrow{rot}\\frac{d\\vec{l}}{r}=\\frac{d\\vec{l}\\wedge\\vec{r}}{r^3}\n$$\n\nLa relation de Biot et Savart s'écrit\n\n$$\nd\\vec{B}=\\frac{\\mu_0 I}{4\\pi}\\frac{d\\vec{l}\\wedge\\vec{r}}{r^3}=\\frac{\\mu_0 I}{4\\pi}\\overrightarrow{rot}\\frac{d\\vec{l}}{r}=\\overrightarrow{rot}\\Big(\\frac{\\mu_0 I}{4\\pi}\\frac{d\\vec{l}}{r}\\Big)=\\overrightarrow{rot}(d\\vec{A})\n$$\n\n$$\n\\text{avec}\\quad d\\vec{A}=\\frac{\\mu_0 I}{4\\pi}\\frac{d\\vec{l}}{r}+\\overrightarrow{grad}f\n$$\n\nEn effet\n\n$$\n\\overrightarrow{rot}(\\vec{A}+\\overrightarrow{grad}f)=\\overrightarrow{rot}(\\vec{A})\\qquad\\forall f\\ (\\textit{fonction scalaire})\n$$\n\nS'il n'y a pas de courants à l'infini (distribution finie), $d\\vec{A}$ doit être nul à l'infini (quant $r\\to\\infty$). Donc, $\\overrightarrow{grad}f$ est nul à l'infini si la distribution de courants est finie.\n\nL'expression générale de $\\vec{A}$, par calcul direct, pour un fil de faible longueur (fil fini) est donc :\n\n$$\nd\\vec{A}=\\frac{\\mu_0 I}{4\\pi}\\int_{fil}\\frac{d\\vec{l}}{r}\n$$\n\nSi $\\vec{A}$ est le potentiel vecteur associé au champ $\\vec{B}$, alors tout vecteur $\\vec{A}'=\\vec{A}+\\overrightarrow{grad}f$ ($\\forall f$) est aussi potentiel vecteur associé à $\\vec{B}$ car $\\overrightarrow{rot}\\vec{A}'=\\overrightarrow{rot}(\\vec{A}+\\overrightarrow{grad}f)=\\overrightarrow{rot}\\vec{A}=\\vec{B}$. On dit que $\\vec{A}$ est défini à un gradient près.",
+              "origin": "source"
+            },
+            {
+              "type": "remark",
+              "md": "**Remarque**\n\nL'unicité du potentiel vecteur n'est assurée que si l'on impose une contrainte particulière. On réalise alors un choix de jauge. En magnétostatique, on utilisera préférentiellement *la jauge de Coulomb*\n\n$$\ndiv\\vec{A}=0\n$$",
+              "origin": "source"
+            }
+          ],
+          "quiz": [
+            {
+              "kind": "mcq",
+              "prompt": "Quelle propriété de $\\vec B$ permet d'introduire un potentiel vecteur ?",
+              "options": [
+                {
+                  "id": "a",
+                  "md": "$\\overrightarrow{\\operatorname{rot}}\\,\\vec B=\\mu_0\\vec j$"
+                },
+                {
+                  "id": "b",
+                  "md": "$\\operatorname{div}\\vec B=0$"
+                },
+                {
+                  "id": "c",
+                  "md": "$\\vec B\\perp\\vec E$"
+                },
+                {
+                  "id": "d",
+                  "md": "$B$ décroît en $1/r^2$"
+                }
+              ],
+              "answer": "b",
+              "explanation": "Un champ de divergence nulle est le rotationnel d'un autre champ : $\\vec B=\\overrightarrow{\\operatorname{rot}}\\,\\vec A$."
+            },
+            {
+              "kind": "true_false",
+              "prompt": "Le potentiel vecteur est unique sans condition supplémentaire.",
+              "answer": false,
+              "explanation": "Faux : il est défini à un gradient près ; il faut un choix de jauge pour le rendre unique."
+            },
+            {
+              "kind": "fill_blank",
+              "prompt": "La jauge de Coulomb impose $\\operatorname{div}\\vec A=$ ___.",
+              "answerType": "number",
+              "accepted": [
+                "0"
+              ],
+              "explanation": "Jauge de Coulomb : $\\operatorname{div}\\vec A=0$."
+            },
+            {
+              "kind": "matching",
+              "prompt": "Complétez l'analogie électrostatique / magnétostatique.",
+              "pairs": [
+                {
+                  "left": "$\\overrightarrow{\\operatorname{rot}}\\,\\vec E=\\vec 0$",
+                  "right": "$\\vec E=-\\overrightarrow{\\operatorname{grad}}\\, V$"
+                },
+                {
+                  "left": "$\\operatorname{div}\\vec B=0$",
+                  "right": "$\\vec B=\\overrightarrow{\\operatorname{rot}}\\,\\vec A$"
+                },
+                {
+                  "left": "$V=\\frac{1}{4\\pi\\varepsilon_0}\\int\\frac{\\mathrm{d} q}{r}$",
+                  "right": "$\\vec A=\\frac{\\mu_0}{4\\pi}\\int\\frac{I\\mathrm{d}\\vec\\ell}{r}$"
+                }
+              ],
+              "explanation": "Le potentiel scalaire et le potentiel vecteur se construisent de la même manière, avec $\\mathrm{d} q\\leftrightarrow I\\mathrm{d}\\vec\\ell$ et $\\frac1{\\varepsilon_0}\\leftrightarrow\\mu_0$."
+            },
+            {
+              "kind": "mcq",
+              "prompt": "Pour une petite portion de fil rectiligne selon $\\vec e_z$, le potentiel vecteur élémentaire $\\mathrm{d}\\vec A$ est dirigé selon :",
+              "options": [
+                {
+                  "id": "a",
+                  "md": "$\\vec e_z$"
+                },
+                {
+                  "id": "b",
+                  "md": "$\\vec e_\\varphi$"
+                },
+                {
+                  "id": "c",
+                  "md": "$\\vec e_\\rho$"
+                },
+                {
+                  "id": "d",
+                  "md": "il est nul"
+                }
+              ],
+              "answer": "a",
+              "explanation": "$\\mathrm{d}\\vec A=\\dfrac{\\mu_0I}{4\\pi}\\dfrac{\\mathrm{d}\\vec\\ell}{r}$ est parallèle à $\\mathrm{d}\\vec\\ell$, donc à $\\vec e_z$."
+            },
+            {
+              "kind": "true_false",
+              "prompt": "Si $\\vec A$ est un potentiel vecteur de $\\vec B$, alors $\\vec A+\\overrightarrow{\\operatorname{grad}}\\, f$ en est un aussi.",
+              "answer": true,
+              "explanation": "Vrai : le rotationnel d'un gradient est nul, donc $\\overrightarrow{\\operatorname{rot}}\\,(\\vec A+\\overrightarrow{\\operatorname{grad}}\\, f)=\\vec B$."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "formulation-locale-du-theoreme-d-ampere",
+      "title": "Formulation locale du théorème d'Ampère",
+      "number": "4.4",
+      "lessons": [
+        {
+          "slug": "formulation-locale-du-theoreme-d-ampere",
+          "title": "Formulation locale du théorème d'Ampère",
+          "number": "4.4",
+          "estimatedMinutes": 4,
+          "summary": "Du théorème d'Ampère et de la relation de Stokes à $\\overrightarrow{rot}\\vec{B}=\\mu_0\\vec{j}$.",
+          "blocks": [
+            {
+              "type": "heading",
+              "text": "IV- Formulation locale du théorème d'Ampère",
+              "origin": "source"
+            },
+            {
+              "type": "text",
+              "md": "Le théorème d'Ampère stipule que\n\n$$\n\\oint_C\\vec{B}\\,d\\vec{l}=\\mu_0 I_{int}\n$$\n\nLe contour fermé $C$ délimite une surface $S$. la relation de Stokes s'écrit\n\n$$\n\\oint_C\\vec{B}\\,d\\vec{l}=\\iint_S\\overrightarrow{rot}\\vec{B}.d\\vec{S}\n$$\n\nAlors\n\n$$\n\\iint_S\\overrightarrow{rot}\\vec{B}.d\\vec{S}=\\mu_0\\Sigma I_{int}\n$$\n\nComme $\\mu_0\\Sigma I_{int}=\\iint\\mu_0\\,\\vec{j}\\,d\\vec{S}$, on en déduit que\n\n$$\n\\overrightarrow{rot}\\vec{B}=\\mu_0\\vec{j}\n$$\n\nCette dernière relation constitue la formulation locale du théorème d'Ampère.",
+              "origin": "source"
+            }
+          ],
+          "quiz": [
+            {
+              "kind": "mcq",
+              "prompt": "La forme locale du théorème d'Ampère est :",
+              "options": [
+                {
+                  "id": "a",
+                  "md": "$\\operatorname{div}\\vec B=\\mu_0\\vec j$"
+                },
+                {
+                  "id": "b",
+                  "md": "$\\overrightarrow{\\operatorname{rot}}\\,\\vec B=\\mu_0\\vec j$"
+                },
+                {
+                  "id": "c",
+                  "md": "$\\overrightarrow{\\operatorname{rot}}\\,\\vec B=\\vec 0$"
+                },
+                {
+                  "id": "d",
+                  "md": "$\\operatorname{div}\\vec B=0$"
+                }
+              ],
+              "answer": "b",
+              "explanation": "Stokes transforme la circulation en flux du rotationnel : $\\overrightarrow{\\operatorname{rot}}\\,\\vec B=\\mu_0\\vec j$."
+            },
+            {
+              "kind": "ordering",
+              "prompt": "Remettez dans l'ordre le passage du théorème d'Ampère intégral à sa forme locale.",
+              "items": [
+                "$\\oint_C\\vec B\\cdot\\mathrm{d}\\vec\\ell=\\mu_0I_{\\text{int}}$",
+                "Stokes : $\\oint_C\\vec B\\cdot\\mathrm{d}\\vec\\ell=\\iint_S\\overrightarrow{\\operatorname{rot}}\\,\\vec B\\cdot\\mathrm{d}\\vec S$",
+                "$I_{\\text{int}}=\\iint_S\\vec j\\cdot\\mathrm{d}\\vec S$",
+                "$\\overrightarrow{\\operatorname{rot}}\\,\\vec B=\\mu_0\\vec j$"
+              ],
+              "explanation": "On transforme les deux membres en intégrales sur la même surface, puis on identifie."
+            },
+            {
+              "kind": "mcq",
+              "prompt": "Dans une région de l'espace **sans courant**, on a :",
+              "options": [
+                {
+                  "id": "a",
+                  "md": "$\\overrightarrow{\\operatorname{rot}}\\,\\vec B=\\vec 0$"
+                },
+                {
+                  "id": "b",
+                  "md": "$\\vec B=\\vec 0$"
+                },
+                {
+                  "id": "c",
+                  "md": "$\\operatorname{div}\\vec B=\\mu_0$"
+                },
+                {
+                  "id": "d",
+                  "md": "$\\vec A=\\vec 0$"
+                }
+              ],
+              "answer": "a",
+              "explanation": "$\\vec j=\\vec 0$ donne $\\overrightarrow{\\operatorname{rot}}\\,\\vec B=\\vec 0$ ; le champ n'est pas forcément nul (exemple : à l'extérieur d'un fil)."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "relations-de-passage-et-bilan",
+      "title": "Relations de passage et bilan électrostatique/magnétostatique",
+      "number": "4.5",
+      "lessons": [
+        {
+          "slug": "relations-de-passage-et-bilan",
+          "title": "Relations de passage et bilan électrostatique/magnétostatique",
+          "number": "4.5",
+          "estimatedMinutes": 5,
+          "summary": "Continuité de $B_N$, discontinuité $\\vec{B}_2-\\vec{B}_1=\\mu_0\\vec{j}_s\\wedge\\vec{n}_{12}$ et tableau comparatif $\\vec{E}$ / $\\vec{B}$.",
+          "blocks": [
+            {
+              "type": "heading",
+              "text": "V- Relations de passage à la traversée d'une nappe de courant (à retenir)",
+              "origin": "source"
+            },
+            {
+              "type": "text",
+              "md": "A la traversé d'un plan ($\\pi$) séparant deux milieux, (1) et (2), et parcouru par un courant de densité surfacique $\\vec{j}_s$ :",
+              "origin": "source"
+            },
+            {
+              "type": "figure",
+              "src": "/figures/electromagnetique/pdf-p17-passage.png",
+              "alt": "Plan π séparant le milieu (1) et le milieu (2) ; B1 et B2 décomposés en composantes normales et tangentielles ; normale n12.",
+              "origin": "source"
+            },
+            {
+              "type": "theorem",
+              "kind": "propriete",
+              "title": "Relations de passage",
+              "md": "La composante normale du champ magnétique est continue. Soit\n\n$$\nB_{1N}=B_{2N}\n$$\n\nLa composante tangentielle est discontinue, avec\n\n$$\n\\vec{B}_2-\\vec{B}_1=\\mu_0\\vec{j}_s\\wedge\\vec{n}_{12}\n$$\n\noù le vecteur unitaire $\\vec{n}_{12}$ de dirige du milieu (1) vers le milieu (2).",
+              "origin": "source"
+            },
+            {
+              "type": "heading",
+              "text": "VI- Bilan comparatif électrostatique/magnétostatique",
+              "origin": "source"
+            },
+            {
+              "type": "text",
+              "md": "| | $\\overrightarrow{E}$ | $\\overrightarrow{B}$ |\n|---|---|---|\n| **Symétries** | vecteur polaire | vecteur axial |\n| **Champ élémentaire** | $d\\overrightarrow{E}(M)=\\dfrac{dq}{4\\pi\\varepsilon_0}\\dfrac{\\overrightarrow{PM}}{\\Vert\\overrightarrow{PM}\\Vert^3}$ | $d\\overrightarrow{B}(M)=\\dfrac{\\mu_0}{4\\pi}\\dfrac{\\overrightarrow{dC}\\wedge\\overrightarrow{PM}}{\\Vert\\overrightarrow{PM}\\Vert^3}$ |\n| **Divergence** | $div\\overrightarrow{E}=\\dfrac{\\rho}{\\varepsilon_0}$ | $div\\overrightarrow{B}=0$ |\n| **Rotationnel** | $\\overrightarrow{rot}\\overrightarrow{E}=\\overrightarrow{0}$ | $\\overrightarrow{rot}\\overrightarrow{B}=\\mu_0\\overrightarrow{j}$ |\n| **Potentiel** | $\\overrightarrow{E}=-\\overrightarrow{grad}V$ | $\\overrightarrow{B}=\\overrightarrow{rot}\\overrightarrow{A}$ |\n| **Relation de passage** | $\\overrightarrow{E}_2-\\overrightarrow{E}_1=\\dfrac{\\sigma}{\\varepsilon_0}\\vec{n}_{12}$ | $\\overrightarrow{B}_2-\\overrightarrow{B}_1=\\mu_0\\overrightarrow{j_s}\\wedge\\vec{n}_{12}$ |",
+              "origin": "source"
+            }
+          ],
+          "quiz": [
+            {
+              "kind": "true_false",
+              "prompt": "À la traversée d'une nappe de courant, la composante normale de $\\vec B$ est discontinue.",
+              "answer": false,
+              "explanation": "Faux : c'est la composante **tangentielle** qui est discontinue ; la composante normale est continue."
+            },
+            {
+              "kind": "matching",
+              "prompt": "Associez chaque propriété de $\\vec B$ à son analogue pour $\\vec E$.",
+              "pairs": [
+                {
+                  "left": "$\\operatorname{div}\\vec B=0$",
+                  "right": "$\\operatorname{div}\\vec E=\\rho/\\varepsilon_0$"
+                },
+                {
+                  "left": "$\\overrightarrow{\\operatorname{rot}}\\,\\vec B=\\mu_0\\vec j$",
+                  "right": "$\\overrightarrow{\\operatorname{rot}}\\,\\vec E=\\vec 0$"
+                },
+                {
+                  "left": "$\\vec B=\\overrightarrow{\\operatorname{rot}}\\,\\vec A$",
+                  "right": "$\\vec E=-\\overrightarrow{\\operatorname{grad}}\\, V$"
+                },
+                {
+                  "left": "Vecteur axial",
+                  "right": "Vecteur polaire"
+                }
+              ],
+              "explanation": "C'est le tableau du bilan comparatif."
+            },
+            {
+              "kind": "mcq",
+              "prompt": "Dans $\\vec B_2-\\vec B_1=\\mu_0\\vec j_s\\wedge\\vec n_{12}$, le vecteur $\\vec n_{12}$ est :",
+              "options": [
+                {
+                  "id": "a",
+                  "md": "tangent à la nappe"
+                },
+                {
+                  "id": "b",
+                  "md": "normal à la nappe, du milieu 1 vers le milieu 2"
+                },
+                {
+                  "id": "c",
+                  "md": "normal à la nappe, du milieu 2 vers le milieu 1"
+                },
+                {
+                  "id": "d",
+                  "md": "parallèle à $\\vec j_s$"
+                }
+              ],
+              "answer": "b",
+              "explanation": "Définition du cours : $\\vec n_{12}$ va du milieu (1) vers le milieu (2)."
+            },
+            {
+              "kind": "fill_blank",
+              "prompt": "Une nappe porte $j_s=10^{3}\\ \\text{A}\\cdot\\text{m}^{-1}$. La norme du saut $\\|\\vec B_2-\\vec B_1\\|$ vaut ___ $\\times10^{-4}\\ \\text{T}$ (prendre $\\mu_0=4\\pi\\times10^{-7}$, arrondi à 0,1 près).",
+              "answerType": "number",
+              "accepted": [
+                "12.6",
+                "12,6",
+                "12.57"
+              ],
+              "explanation": "$\\mu_0j_s=4\\pi\\times10^{-7}\\times10^3\\approx1{,}26\\times10^{-3}\\ \\text{T}=12{,}6\\times10^{-4}\\ \\text{T}$."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "reviewNotes": [
+    "Chapitre 4 du polycopié de Pr. A. Narjis (p. 14-18), texte et figures repris à l'identique.",
+    "p. 14 : ∂(dB_x)/∂x, ∂(dB_y)/∂y (le PDF écrit ∂B_y/∂x) et dénominateur 4π r⁵ (le PDF écrit 4π^5).",
+    "p. 15 : facteur 1/ρ devant ∂B_φ/∂φ dans la divergence cylindrique.",
+    "Quiz de fin de leçon repris de la version précédente (origine : ajouté)."
+  ]
+}

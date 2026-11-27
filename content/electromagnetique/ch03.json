@@ -1,0 +1,324 @@
+{
+  "slug": "theoreme-d-ampere",
+  "number": 3,
+  "title": "Théorème d'Ampère",
+  "description": "Énoncé du théorème d'Ampère, procédure d'application et champ d'un solénoïde de longueur infinie.",
+  "sourcePdf": "Modules/Electromagnetique/Cours/Cours magnétostatique 2026-2027.pdf",
+  "sections": [
+    {
+      "slug": "enonce-du-theoreme-d-ampere",
+      "title": "Énoncé du théorème d'Ampère",
+      "number": "3.1",
+      "lessons": [
+        {
+          "slug": "enonce-du-theoreme-d-ampere",
+          "title": "Énoncé du théorème d'Ampère",
+          "number": "3.1",
+          "estimatedMinutes": 4,
+          "summary": "$\\oint_C\\vec{B}\\,d\\vec{l}=\\mu_0 I_{int}$ et la procédure d'application.",
+          "blocks": [
+            {
+              "type": "heading",
+              "text": "I- Enoncé du théorème d'Ampère",
+              "origin": "source"
+            },
+            {
+              "type": "theorem",
+              "kind": "theoreme",
+              "title": "Théorème d'Ampère",
+              "md": "La circulation de champ d'induction magnétique le long d'une courbe fermée quelconque $C$ est égale au produit de $\\mu_0$ par l'intensité du courant enlacé par $C$.\n\n$$\n\\oint_C\\vec{B}\\,d\\vec{l}=\\mu_0 I_{int}\n$$",
+              "origin": "source"
+            },
+            {
+              "type": "text",
+              "md": "**Procédure d'application**\n\n- ✓ Détermination du sens de $\\vec{B}$ ;\n- ✓ Etude de l'invariance ;\n- ✓ Choix du contour d'Ampère ;\n- ✓ Expression mathématique du champ magnétique .",
+              "origin": "source"
+            }
+          ],
+          "quiz": [
+            {
+              "kind": "true_false",
+              "prompt": "Le théorème d'Ampère fait intervenir tous les courants de l'espace, même ceux que le contour n'enlace pas.",
+              "answer": false,
+              "explanation": "Faux : seul le courant **enlacé** $I_{\\text{int}}$ intervient dans la circulation (même si tous les courants contribuent au champ $\\vec B$ lui-même)."
+            },
+            {
+              "kind": "ordering",
+              "prompt": "Remettez dans l'ordre la procédure d'application du théorème d'Ampère.",
+              "items": [
+                "Déterminer la direction de $\\vec B$",
+                "Étudier les invariances",
+                "Choisir le contour d'Ampère",
+                "Exprimer le champ"
+              ],
+              "explanation": "C'est la procédure du cours."
+            },
+            {
+              "kind": "mcq",
+              "prompt": "Le théorème d'Ampère s'écrit :",
+              "options": [
+                {
+                  "id": "a",
+                  "md": "$\\oint_C\\vec B\\cdot\\mathrm{d}\\vec\\ell=\\mu_0 I_{\\text{int}}$"
+                },
+                {
+                  "id": "b",
+                  "md": "$\\oint\\!\\!\\oint_S\\vec B\\cdot\\mathrm{d}\\vec S=\\mu_0 I_{\\text{int}}$"
+                },
+                {
+                  "id": "c",
+                  "md": "$\\oint_C\\vec B\\cdot\\mathrm{d}\\vec\\ell=I_{\\text{int}}/\\mu_0$"
+                },
+                {
+                  "id": "d",
+                  "md": "$\\oint_C\\vec B\\cdot\\mathrm{d}\\vec\\ell=0$"
+                }
+              ],
+              "answer": "a",
+              "explanation": "C'est une **circulation** sur un contour fermé, égale à $\\mu_0$ fois le courant enlacé."
+            },
+            {
+              "kind": "fill_blank",
+              "prompt": "Un contour enlace 10 spires d'un bobinage parcouru par $I=0{,}5\\ \\text{A}$, toutes dans le même sens. La circulation de $\\vec B$ vaut ___ $\\mu_0$ (en SI).",
+              "answerType": "number",
+              "accepted": [
+                "5"
+              ],
+              "explanation": "$I_{\\text{int}}=10\\times0{,}5=5\\ \\text{A}$, donc $\\oint\\vec B\\cdot\\mathrm{d}\\vec\\ell=5\\mu_0$."
+            },
+            {
+              "kind": "mcq",
+              "prompt": "Un contour fermé enlace un fil parcouru par $3\\ \\text{A}$ dans le sens positif et un fil parcouru par $1\\ \\text{A}$ dans le sens négatif. $\\oint\\vec B\\cdot\\mathrm{d}\\vec\\ell$ vaut :",
+              "options": [
+                {
+                  "id": "a",
+                  "md": "$4\\mu_0$"
+                },
+                {
+                  "id": "b",
+                  "md": "$2\\mu_0$"
+                },
+                {
+                  "id": "c",
+                  "md": "$3\\mu_0$"
+                },
+                {
+                  "id": "d",
+                  "md": "$0$"
+                }
+              ],
+              "answer": "b",
+              "explanation": "$I_{\\text{int}}=3-1=2\\ \\text{A}$ (courants comptés algébriquement), donc la circulation vaut $2\\mu_0$."
+            },
+            {
+              "kind": "mcq",
+              "prompt": "Sur un cercle de rayon $\\rho$ centré sur un fil, $\\oint\\vec B\\cdot\\mathrm{d}\\vec\\ell$ vaut :",
+              "options": [
+                {
+                  "id": "a",
+                  "md": "$B\\,\\pi\\rho^2$"
+                },
+                {
+                  "id": "b",
+                  "md": "$B\\,2\\pi\\rho$"
+                },
+                {
+                  "id": "c",
+                  "md": "$B\\,\\rho$"
+                },
+                {
+                  "id": "d",
+                  "md": "$0$"
+                }
+              ],
+              "answer": "b",
+              "explanation": "$\\vec B$ est tangent et de norme constante sur le cercle : la circulation vaut $B$ fois la longueur $2\\pi\\rho$."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "champ-d-un-solenoide-infini",
+      "title": "Champ d'un solénoïde de longueur infinie",
+      "number": "3.2",
+      "lessons": [
+        {
+          "slug": "champ-d-un-solenoide-infini",
+          "title": "Champ d'un solénoïde de longueur infinie",
+          "number": "3.2",
+          "estimatedMinutes": 9,
+          "summary": "Application du théorème d'Ampère : $\\vec{B}_{ext}=\\vec{0}$ et $\\vec{B}_{int}=\\mu_0 nI\\,\\vec{e}_z$.",
+          "blocks": [
+            {
+              "type": "heading",
+              "text": "II- Exemple d'application",
+              "origin": "source"
+            },
+            {
+              "type": "text",
+              "md": "**(Champ d'un solénoïde de longueur infinie)**",
+              "origin": "source"
+            },
+            {
+              "type": "figure",
+              "src": "/figures/electromagnetique/pdf-p11-solenoide.png",
+              "alt": "Solénoïde d'axe Oz formé de spires parcourues par le courant.",
+              "origin": "source"
+            },
+            {
+              "type": "figure",
+              "src": "/figures/electromagnetique/pdf-p11-solenoide-coupe.png",
+              "alt": "Coupe du solénoïde : deux rangées de spires de part et d'autre de l'axe e_z, et un point M avec sa base.",
+              "origin": "source"
+            },
+            {
+              "type": "text",
+              "md": "- *Détermination du sens de $\\vec{B}$*\n\n$\\forall$ M, le plan $(M,\\vec{e}_r,\\vec{e}_\\varphi)$ est un plan de symétrie, alors\n\n$$\n\\vec{B}(M)=B(M)\\vec{e}_z\n$$\n\n- *Etude de l'invariance* :\n\nLa distribution du courant ne dépend que de $r$, alors $\\vec{B}=\\vec{B}(r)\\vec{e}_z$ (principe de Curie).\n\n- *Choix du contour d'Ampère*\n\nCe sont des rectangles",
+              "origin": "source"
+            },
+            {
+              "type": "figure",
+              "src": "/figures/electromagnetique/pdf-p12-contours.png",
+              "alt": "Trois contours rectangulaires : Cont1 (ABCD) à l'extérieur, Cont2 (A'B'C'D') à l'intérieur, Cont3 (A''B''C''D'') à cheval sur une rangée de spires.",
+              "origin": "source"
+            },
+            {
+              "type": "text",
+              "md": "✓ *Expression mathématique du champ magnétique*\n\n*Sur le contour Cont1 :*\n\n$\\oint_{Cont1}\\vec{B}(M)\\,d\\vec{l}=0$ (pas de courant à l'intérieur du contour Cont1)\n\nAlors :\n\n$$\nB_1 AB+0-B_2 CD+0=0\n$$\n\nOr\n\n$$\nAB=CD\n$$\n\nAlors\n\n$$\n\\vec{B}_1=\\vec{B}_2=\\ldots\\ldots=\\vec{B}(r\\to\\infty)=\\vec{0}\n$$\n\nDonc pour un point M à l'extérieur du solénoïde\n\n$$\n\\vec{B}_{ext}=\\vec{0}\n$$\n\n*Sur le contour Cont2 :*\n\n$\\oint_{Cont2}\\vec{B}(M)\\,d\\vec{l}=0$ (pas de courant à l'intérieur du contour Cont2)\n\nAlors\n\n$$\n\\vec{B}_1=\\vec{B}_2\n$$\n\nc-à-d que *le champ est uniforme à l'intérieur du solénoïde*.\n\n*Sur le contour Cont3 :*\n\n$\\oint_{Cont3}\\vec{B}_{int}\\,d\\vec{l}=\\mu_0 N_3 I$ où $N_3$ est le nombre de spire traversant le contour Cont3. Soit $N_3=nA''B''$ où $n$ est la densité de spires par unité de longueur.\n\nOn en déduit que\n\n$$\nB_{int}A''B''+0-B_{ext}C''D''+0=\\mu_0 nI.A''B''\n$$\n\nEtant donné que $\\vec{B}_{ext}=\\vec{0}$, on en retire que\n\n$$\n\\vec{B}_{int}=\\mu_0 nI\\,\\vec{e}_z\n$$",
+              "origin": "source"
+            },
+            {
+              "type": "remark",
+              "md": "**Remarque**\n\nCe résultat est valable pout tout point à l'intérieur du solénoïde. Il est en accord avec l'expression trouvée par calcul direct (en appliquant la loi de Biot et Savart) mais ce dernier ne donne que l'expression sur l'axe.",
+              "origin": "source"
+            },
+            {
+              "type": "heading",
+              "text": "III- Autres exemples",
+              "origin": "source"
+            },
+            {
+              "type": "text",
+              "md": "Voir d'autres exemples dans les TDs.",
+              "origin": "source"
+            },
+            {
+              "type": "simulation",
+              "scene": "magnetic-field",
+              "params": {
+                "shape": "solenoid"
+              },
+              "caption": "Change I et le nombre de spires par mètre : le champ intérieur reste uniforme et vaut μ0 n I.",
+              "origin": "added"
+            }
+          ],
+          "quiz": [
+            {
+              "kind": "mcq",
+              "prompt": "À l'extérieur d'un solénoïde infini, le champ magnétique est :",
+              "options": [
+                {
+                  "id": "a",
+                  "md": "$\\mu_0nI$"
+                },
+                {
+                  "id": "b",
+                  "md": "$\\mu_0nI/2$"
+                },
+                {
+                  "id": "c",
+                  "md": "nul"
+                },
+                {
+                  "id": "d",
+                  "md": "en $1/r$"
+                }
+              ],
+              "answer": "c",
+              "explanation": "Le contour 1 montre que $B$ extérieur est constant ; il vaut donc sa limite à l'infini, nulle."
+            },
+            {
+              "kind": "matching",
+              "prompt": "Associez chaque contour d'Ampère à ce qu'il permet de montrer.",
+              "pairs": [
+                {
+                  "left": "Contour entièrement extérieur",
+                  "right": "$\\vec B_{\\text{ext}}=\\vec 0$"
+                },
+                {
+                  "left": "Contour entièrement intérieur",
+                  "right": "$\\vec B$ uniforme à l'intérieur"
+                },
+                {
+                  "left": "Contour à cheval sur l'enroulement",
+                  "right": "$B_{\\text{int}}=\\mu_0nI$"
+                }
+              ],
+              "explanation": "C'est la démarche du cours, contour par contour."
+            },
+            {
+              "kind": "true_false",
+              "prompt": "Le champ d'un solénoïde infini est dirigé selon son axe.",
+              "answer": true,
+              "explanation": "Vrai : les plans perpendiculaires à l'axe sont des plans de symétrie, donc $\\vec B=B\\vec e_z$."
+            },
+            {
+              "kind": "fill_blank",
+              "prompt": "On double le nombre de spires par mètre d'un solénoïde sans changer $I$. Le champ intérieur est multiplié par ___.",
+              "answerType": "number",
+              "accepted": [
+                "2"
+              ],
+              "explanation": "$B_{\\text{int}}=\\mu_0nI$ est proportionnel à $n$."
+            },
+            {
+              "kind": "mcq",
+              "prompt": "Pourquoi les côtés radiaux des contours rectangulaires ne contribuent-ils pas à la circulation ?",
+              "options": [
+                {
+                  "id": "a",
+                  "md": "Parce que $\\vec B$ y est nul"
+                },
+                {
+                  "id": "b",
+                  "md": "Parce que $\\vec B$ (selon $\\vec e_z$) est perpendiculaire à $\\mathrm{d}\\vec\\ell$"
+                },
+                {
+                  "id": "c",
+                  "md": "Parce qu'ils sont très courts"
+                },
+                {
+                  "id": "d",
+                  "md": "Parce qu'ils sont à l'infini"
+                }
+              ],
+              "answer": "b",
+              "explanation": "$\\vec B=B\\vec e_z$ et ces côtés sont radiaux : $\\vec B\\cdot\\mathrm{d}\\vec\\ell=0$."
+            },
+            {
+              "kind": "true_false",
+              "prompt": "Le champ à l'intérieur d'un solénoïde infini est plus intense près des spires que sur l'axe.",
+              "answer": false,
+              "explanation": "Faux : le contour 2 montre que le champ est **uniforme** à l'intérieur : il a la même valeur $\\mu_0nI$ partout."
+            },
+            {
+              "kind": "fill_blank",
+              "prompt": "Un solénoïde a $n=500$ spires/m. Pour obtenir $B_{\\text{int}}=2\\pi\\times10^{-4}\\ \\text{T}$, il faut $I=$ ___ A.",
+              "answerType": "number",
+              "accepted": [
+                "1"
+              ],
+              "explanation": "$I=\\dfrac{B}{\\mu_0 n}=\\dfrac{2\\pi\\times10^{-4}}{4\\pi\\times10^{-7}\\times500}=\\dfrac{2\\times10^{-4}}{2\\times10^{-4}}=1\\ \\text{A}$."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "reviewNotes": [
+    "Chapitre 3 du polycopié de Pr. A. Narjis (p. 11-13), texte et figures repris à l'identique.",
+    "p. 12 : intégrale sur Cont2 (le PDF écrit Cont1) ; p. 13 : A''B'' (et non A''B'''), B_ext (et non B_est), « calcul direct », « Biot et Savart ».",
+    "Quiz de fin de leçon repris de la version précédente (origine : ajouté)."
+  ]
+}

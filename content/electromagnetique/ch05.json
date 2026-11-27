@@ -1,0 +1,294 @@
+{
+  "slug": "dipoles-magnetiques",
+  "number": 5,
+  "title": "Dipôles magnétiques",
+  "description": "Dipôle et moment magnétique, potentiel vecteur et champ magnétique créés par un dipôle.",
+  "sourcePdf": "Modules/Electromagnetique/Cours/Cours magnétostatique 2026-2027.pdf",
+  "sections": [
+    {
+      "slug": "dipole-et-moment-magnetique",
+      "title": "Dipôle magnétique et moment magnétique",
+      "number": "5.1",
+      "lessons": [
+        {
+          "slug": "dipole-et-moment-magnetique",
+          "title": "Dipôle magnétique et moment magnétique",
+          "number": "5.1",
+          "estimatedMinutes": 3,
+          "summary": "Définition du dipôle magnétique et de son moment $\\vec{m}=I\\,s\\,\\vec{n}$.",
+          "blocks": [
+            {
+              "type": "heading",
+              "text": "I- Définitions",
+              "origin": "source"
+            },
+            {
+              "type": "definition",
+              "title": "Dipôle magnétique",
+              "md": "On appelle dipôle magnétique tout circuit, parcouru par une courant d'intensité I, dont la taille est très petit devant les distances considérées.",
+              "origin": "source"
+            },
+            {
+              "type": "definition",
+              "title": "Moment magnétique",
+              "md": "On appelle moment magnétique du dipôle, le vecteur\n\n$$\n\\vec{m}=I\\,s\\,\\vec{n}\n$$\n\noù s est la surface du dipôle et $\\vec{n}$ est le vecteur unitaire perpendiculaire à s et dont le sens est lié à celui du courant par la règle du tournevis.",
+              "origin": "source"
+            },
+            {
+              "type": "figure",
+              "src": "/figures/electromagnetique/pdf-p19-dipole.png",
+              "alt": "Spire plane de surface S parcourue par I ; la normale n et le moment magnétique m lui sont perpendiculaires.",
+              "origin": "source"
+            }
+          ],
+          "quiz": [
+            {
+              "kind": "mcq",
+              "prompt": "Le moment magnétique d'un circuit plan de surface $S$ parcouru par $I$ est :",
+              "options": [
+                {
+                  "id": "a",
+                  "md": "$\\vec m=I\\vec n/S$"
+                },
+                {
+                  "id": "b",
+                  "md": "$\\vec m=IS\\vec n$"
+                },
+                {
+                  "id": "c",
+                  "md": "$\\vec m=I^2S\\vec n$"
+                },
+                {
+                  "id": "d",
+                  "md": "$\\vec m=S\\vec n/I$"
+                }
+              ],
+              "answer": "b",
+              "explanation": "Définition : $\\vec m=IS\\vec n$, avec $\\vec n$ orienté par la règle du tire-bouchon."
+            },
+            {
+              "kind": "true_false",
+              "prompt": "Un circuit peut être traité comme un dipôle magnétique seulement si on l'observe à des distances grandes devant sa taille.",
+              "answer": true,
+              "explanation": "Vrai : c'est la définition du dipôle ; elle justifie le développement limité en $R/r$."
+            },
+            {
+              "kind": "fill_blank",
+              "prompt": "Une spire carrée de côté $2\\ \\text{cm}$ est parcourue par $I=5\\ \\text{A}$. Son moment magnétique vaut ___ $\\times10^{-3}\\ \\text{A}\\cdot\\text{m}^2$.",
+              "answerType": "number",
+              "accepted": [
+                "2"
+              ],
+              "explanation": "$m=IS=5\\times(0{,}02)^2=5\\times4\\times10^{-4}=2\\times10^{-3}\\ \\text{A}\\cdot\\text{m}^2$."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "potentiel-vecteur-d-un-dipole",
+      "title": "Potentiel vecteur créé par un dipôle magnétique",
+      "number": "5.2",
+      "lessons": [
+        {
+          "slug": "potentiel-vecteur-d-un-dipole",
+          "title": "Potentiel vecteur créé par un dipôle magnétique",
+          "number": "5.2",
+          "estimatedMinutes": 10,
+          "summary": "Calcul de $\\vec{A}$ pour une spire circulaire de petite taille : $\\vec{A}=\\frac{\\mu_0\\vec{m}\\wedge\\vec{r}}{4\\pi r^3}$.",
+          "blocks": [
+            {
+              "type": "heading",
+              "text": "II- Potentiel vecteur créé par un dipôle magnétique",
+              "origin": "source"
+            },
+            {
+              "type": "text",
+              "md": "Considérons un dipôle circulaire, de centre O est de moment $\\vec{m}$ contenu dans le plan $XOY$, tel que $\\vec{m}=m\\vec{k}$.\n\nLe vecteur potentiel créé l'élément de longueur (de centre P) le dipôle en un point $M$ de l'espace s'écrit:",
+              "origin": "source"
+            },
+            {
+              "type": "figure",
+              "src": "/figures/electromagnetique/pdf-p20-spire-dipole.png",
+              "alt": "Spire de centre O et de rayon R parcourue par I ; point P de la spire repéré par ψ ; point M repéré par r, θ, φ avec la base e_r, e_θ.",
+              "origin": "source"
+            },
+            {
+              "type": "text",
+              "md": "$$\nd\\vec{A}=\\frac{\\mu_0 I}{4\\pi}\\frac{d\\vec{l}}{PM}=\\frac{\\mu_0 I}{4\\pi}\\frac{R\\,d\\psi\\,\\vec{e}_\\psi}{PM}\n$$\n\nSoit $r$, $\\theta$ et $\\varphi$ les coordonnées sphériques du point M, alors :\n\n$$\n\\overrightarrow{OM}=r(\\sin\\theta\\cos\\varphi\\,\\vec{i}+\\sin\\theta\\sin\\varphi\\,\\vec{j}+\\cos\\theta\\,\\vec{k})\n$$\n\nDe même, on peut écrire\n\n$$\n\\overrightarrow{OP}=R\\vec{e}_R=R(\\cos\\psi\\,\\vec{i}+\\sin\\psi\\,\\vec{j})\n$$\n\nD'où\n\n$$\n\\begin{aligned}\nPM&=\\big\\Vert\\overrightarrow{PO}-\\overrightarrow{OM}\\big\\Vert\\\\\n&=\\big\\Vert r(\\sin\\theta\\cos\\varphi\\,\\vec{i}+\\sin\\theta\\sin\\varphi\\,\\vec{j}+\\cos\\theta\\,\\vec{k})-R(\\cos\\psi\\,\\vec{i}+\\sin\\psi\\,\\vec{j})\\big\\Vert\\\\\n&=\\Big[(r\\sin\\theta\\cos\\varphi-R\\cos\\psi)^2+(r\\sin\\theta\\sin\\varphi-R\\sin\\psi)^2+r^2\\cos^2\\theta\\Big]^{1/2}\\\\\n&=r\\Big[1+\\Big(\\frac{R}{r}\\Big)^2-2\\frac{R}{r}\\sin\\theta(\\cos\\varphi\\cos\\psi+\\sin\\varphi\\sin\\psi)\\Big]^{1/2}\\\\\n&\\approx r\\Big[1-2\\frac{R}{r}\\sin\\theta(\\cos\\varphi\\cos\\psi+\\sin\\varphi\\sin\\psi)\\Big]^{1/2}\n\\end{aligned}\n$$\n\nLe terme $\\left(\\frac{R}{r}\\right)^2$ est infiniment petit d'ordre 2 car $\\frac{R}{r}$ est infiniment petit devant 1, d'après la définition du dipôle. Ensuite, on fait un dévelopement limité à l'ordre 1 en $\\frac{R}{r}$, on obtient\n\n$$\n\\frac{1}{PM}=\\frac{1}{r}\\Big[1+\\frac{R}{r}\\sin\\theta(\\cos\\varphi\\cos\\psi+\\sin\\varphi\\sin\\psi)\\Big]\n$$\n\nOr\n\n$$\nd\\vec{l}=R\\,d\\psi\\,\\vec{e}_\\psi=R(-\\sin\\psi\\,\\vec{i}+\\cos\\psi\\,\\vec{j})\\,d\\psi\n$$\n\nD'où\n\n$$\n\\begin{aligned}\n\\vec{A}&=\\frac{\\mu_0 IR}{4\\pi r}\\int_0^{2\\pi}\\Big(1+\\frac{R}{r}\\sin\\theta(\\cos\\varphi\\cos\\psi+\\sin\\varphi\\sin\\psi)\\Big)(-\\sin\\psi\\,\\vec{i}+\\cos\\psi\\,\\vec{j})\\,d\\psi\\\\\n&=\\frac{\\mu_0 IR^2}{4\\pi r^2}\\,\\pi\\sin\\theta(\\cos\\varphi\\,\\vec{j}-\\sin\\varphi\\,\\vec{i})\\\\\n&=\\frac{\\mu_0 I\\pi R^2}{4\\pi r^2}\\sin\\theta\\,\\vec{e}_\\varphi\\\\\n&=\\frac{\\mu_0 m}{4\\pi r^2}\\sin\\theta\\,\\vec{e}_\\varphi\n\\end{aligned}\n$$\n\nCette expression peut être écrite\n\n$$\n\\vec{A}=\\frac{\\mu_0\\vec{m}\\wedge\\vec{r}}{4\\pi r^3}\n$$\n\nCe résultat obtenu pour une spire circulaire est valable pour un dipôle de forme quelconque.",
+              "origin": "source"
+            }
+          ],
+          "quiz": [
+            {
+              "kind": "fill_blank",
+              "prompt": "Pour un dipôle de moment $\\vec m=m\\vec k$, $\\vec A$ est dirigé selon $\\vec e_{\\square}$ : l'indice manquant est ___ (une lettre grecque, écrire phi).",
+              "answerType": "text",
+              "accepted": [
+                "phi",
+                "φ",
+                "varphi"
+              ],
+              "explanation": "$\\vec m\\wedge\\vec r=mr\\sin\\theta\\,\\vec e_\\varphi$ : le potentiel vecteur est orthoradial, comme les courants de la spire."
+            },
+            {
+              "kind": "mcq",
+              "prompt": "Dans le calcul, pourquoi néglige-t-on le terme $(R/r)^2$ ?",
+              "options": [
+                {
+                  "id": "a",
+                  "md": "Parce que $R=r$"
+                },
+                {
+                  "id": "b",
+                  "md": "Parce que $R/r\\ll1$ (dipôle)"
+                },
+                {
+                  "id": "c",
+                  "md": "Parce qu'il est négatif"
+                },
+                {
+                  "id": "d",
+                  "md": "Parce que $\\theta$ est petit"
+                }
+              ],
+              "answer": "b",
+              "explanation": "Le dipôle est petit devant la distance d'observation : $(R/r)^2$ est un infiniment petit d'ordre 2."
+            },
+            {
+              "kind": "true_false",
+              "prompt": "Le potentiel vecteur d'un dipôle magnétique décroît en $1/r^2$.",
+              "answer": true,
+              "explanation": "Vrai : $A_\\varphi=\\dfrac{\\mu_0m\\sin\\theta}{4\\pi r^2}$ (le terme d'ordre 0, en $1/r$, a une intégrale nulle sur la spire fermée)."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "champ-d-un-dipole-magnetique",
+      "title": "Champ magnétique créé par un dipôle magnétique",
+      "number": "5.3",
+      "lessons": [
+        {
+          "slug": "champ-d-un-dipole-magnetique",
+          "title": "Champ magnétique créé par un dipôle magnétique",
+          "number": "5.3",
+          "estimatedMinutes": 5,
+          "summary": "$\\vec{B}=\\overrightarrow{rot}\\vec{A}$ en coordonnées sphériques : $\\vec{B}=\\frac{\\mu_0 m\\cos\\theta}{2\\pi r^3}\\vec{e}_r+\\frac{\\mu_0 m\\sin\\theta}{4\\pi r^3}\\vec{e}_\\theta$.",
+          "blocks": [
+            {
+              "type": "heading",
+              "text": "III- Champ magnétique créé par un dipôle magnétique",
+              "origin": "source"
+            },
+            {
+              "type": "text",
+              "md": "Dans les coordonnées sphériques, on a $\\vec{B}=\\overrightarrow{rot}\\vec{A}=\\overrightarrow{rot}(A_r\\vec{e}_r+A_\\theta\\vec{e}_\\theta+A_\\varphi\\vec{e}_\\varphi)$, où\n\n$$\n\\begin{cases}\nA_r=0\\\\\nA_\\theta=0\\\\\nA_\\varphi=\\dfrac{\\mu_0 m}{4\\pi r^2}\\sin\\theta\n\\end{cases}\n$$\n\nD'autre part,\n\n$$\n\\overrightarrow{rot}\\vec{A}=\\frac{1}{r\\sin\\theta}\\Big(\\frac{\\partial A_\\varphi\\sin\\theta}{\\partial\\theta}-\\frac{\\partial A_\\theta}{\\partial\\varphi}\\Big)\\vec{e}_r+\\frac{1}{r\\sin\\theta}\\Big(\\frac{\\partial A_r}{\\partial\\varphi}-\\sin\\theta\\frac{\\partial rA_\\varphi}{\\partial r}\\Big)\\vec{e}_\\theta+\\frac{1}{r}\\Big(\\frac{\\partial rA_\\theta}{\\partial r}-\\frac{\\partial A_r}{\\partial\\theta}\\Big)\\vec{e}_\\varphi\n$$\n\nD'où\n\n$$\n\\vec{B}=\\frac{\\mu_0 m\\cos\\theta}{2\\pi r^3}\\vec{e}_r+\\frac{\\mu_0 m\\sin\\theta}{4\\pi r^3}\\vec{e}_\\theta\n$$",
+              "origin": "source"
+            }
+          ],
+          "quiz": [
+            {
+              "kind": "true_false",
+              "prompt": "Le champ d'un dipôle magnétique a une composante selon $\\vec e_\\varphi$.",
+              "answer": false,
+              "explanation": "Faux : $B_\\varphi=0$ ; le champ est dans le plan méridien $(\\vec e_r,\\vec e_\\theta)$."
+            },
+            {
+              "kind": "mcq",
+              "prompt": "Dans le plan équatorial ($\\theta=\\pi/2$), le champ du dipôle vaut :",
+              "options": [
+                {
+                  "id": "a",
+                  "md": "$\\dfrac{\\mu_0m}{2\\pi r^3}\\vec e_r$"
+                },
+                {
+                  "id": "b",
+                  "md": "$\\dfrac{\\mu_0m}{4\\pi r^3}\\vec e_\\theta$"
+                },
+                {
+                  "id": "c",
+                  "md": "$\\vec 0$"
+                },
+                {
+                  "id": "d",
+                  "md": "$-\\dfrac{\\mu_0m}{4\\pi r^3}\\vec e_r$"
+                }
+              ],
+              "answer": "b",
+              "explanation": "$\\cos(\\pi/2)=0$ et $\\sin(\\pi/2)=1$ : $\\vec B=\\dfrac{\\mu_0m}{4\\pi r^3}\\vec e_\\theta$."
+            },
+            {
+              "kind": "matching",
+              "prompt": "Associez chaque grandeur du dipôle à sa loi de décroissance.",
+              "pairs": [
+                {
+                  "left": "Potentiel vecteur $A$",
+                  "right": "$1/r^2$"
+                },
+                {
+                  "left": "Champ $B$",
+                  "right": "$1/r^3$"
+                },
+                {
+                  "left": "Champ d'un fil infini",
+                  "right": "$1/\\rho$"
+                }
+              ],
+              "explanation": "$A_\\varphi\\propto1/r^2$ et $B=\\overrightarrow{\\operatorname{rot}}\\,\\vec A$ ajoute une dérivation, d'où $1/r^3$ ; le fil infini donne $1/\\rho$."
+            },
+            {
+              "kind": "fill_blank",
+              "prompt": "Sur l'axe d'un dipôle, le rapport $B(\\theta=0)/B(\\theta=\\pi/2)$ à même distance vaut ___.",
+              "answerType": "number",
+              "accepted": [
+                "2"
+              ],
+              "explanation": "$\\dfrac{\\mu_0m/(2\\pi r^3)}{\\mu_0m/(4\\pi r^3)}=2$."
+            },
+            {
+              "kind": "mcq",
+              "prompt": "Sur l'axe du dipôle ($\\theta=0$), le champ vaut :",
+              "options": [
+                {
+                  "id": "a",
+                  "md": "$\\dfrac{\\mu_0m}{2\\pi r^3}\\vec e_r$"
+                },
+                {
+                  "id": "b",
+                  "md": "$\\dfrac{\\mu_0m}{4\\pi r^3}\\vec e_\\theta$"
+                },
+                {
+                  "id": "c",
+                  "md": "$\\vec 0$"
+                },
+                {
+                  "id": "d",
+                  "md": "$\\dfrac{\\mu_0m}{4\\pi r^2}\\vec e_r$"
+                }
+              ],
+              "answer": "a",
+              "explanation": "$\\cos0=1$ et $\\sin0=0$ : seule reste $B_r=\\dfrac{\\mu_0m}{2\\pi r^3}$."
+            },
+            {
+              "kind": "fill_blank",
+              "prompt": "Si l'on triple la distance $r$ au dipôle, la norme de $\\vec B$ est divisée par ___.",
+              "answerType": "number",
+              "accepted": [
+                "27"
+              ],
+              "explanation": "$B\\propto1/r^3$ : $3^3=27$."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "reviewNotes": [
+    "Chapitre 5 du polycopié de Pr. A. Narjis (p. 19-21), texte et figures repris à l'identique.",
+    "p. 20 : (R/r)² et 2(R/r) dans le développement de PM (le PDF écrit (1/R)² et 2R).",
+    "p. 21 : facteur μ0IR/(4πr) devant l'intégrale et r² au dénominateur (le PDF écrit R²/(4πr) et r) ; le résultat intégré est noté A (et non dA). A = μ0 m∧r/(4πr³) inchangé.",
+    "Quiz de fin de leçon repris de la version précédente (origine : ajouté)."
+  ]
+}
