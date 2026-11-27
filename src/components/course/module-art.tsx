@@ -90,6 +90,37 @@ function Electrostatique({ a, b }: ArtProps) {
   );
 }
 
+function Electromagnetique({ a }: ArtProps) {
+  const turns = [0, 1, 2, 3, 4, 5, 6, 7];
+  const x0 = 138;
+  const step = 18;
+  // coil drawn as a helix: back halves faint, front halves in the accent colour, current running along it
+  const helix = turns.map((k) => `M${x0 + k * step} 78 C ${x0 + k * step + 14} 78, ${x0 + k * step + 14} 146, ${x0 + k * step + 9} 146`).join(" ");
+  return (
+    <g>
+      {/* return field lines outside the coil (right to left), flowing */}
+      {[34, 58].map((h, i) => (
+        <g key={h} className="ma-flow" style={{ "--d": `${i * 0.3}s` } as CSSProperties}>
+          <path d={`M300 112 C 330 ${112 - h - 40}, 70 ${112 - h - 40}, 100 112`} fill="none" stroke="currentColor" strokeOpacity={0.45} strokeWidth={1.8} />
+          <path d={`M300 112 C 330 ${112 + h + 40}, 70 ${112 + h + 40}, 100 112`} fill="none" stroke="currentColor" strokeOpacity={0.45} strokeWidth={1.8} />
+        </g>
+      ))}
+      {/* back halves of the turns */}
+      {turns.map((k) => (
+        <path key={k} d={`M${x0 + k * step + 9} 146 C ${x0 + k * step + 4} 146, ${x0 + k * step + 4} 78, ${x0 + k * step + 18} 78`} fill="none" stroke="currentColor" strokeOpacity={0.3} strokeWidth={2.5} />
+      ))}
+      {/* uniform field inside: straight lines left to right */}
+      {[96, 112, 128].map((y, i) => (
+        <path key={y} d={`M80 ${y} H320`} fill="none" stroke="currentColor" strokeWidth={y === 112 ? 3 : 2} className="ma-flow" style={{ "--d": `${i * 0.2}s` } as CSSProperties} />
+      ))}
+      <path d="M312 104 L326 112 L312 120" fill="none" stroke="currentColor" strokeWidth={3} strokeLinecap="round" strokeLinejoin="round" />
+      {/* front halves and the current running through them */}
+      <path d={helix} fill="none" stroke={a} strokeWidth={4} strokeLinecap="round" />
+      <path d={helix} fill="none" stroke="currentColor" strokeWidth={4} strokeLinecap="round" className="ma-run" pathLength={1} />
+    </g>
+  );
+}
+
 function Algorithmique({ a }: ArtProps) {
   const boxes = [
     { x: 70, y: 90, w: 70 },
@@ -129,6 +160,7 @@ const ART: Record<string, (p: ArtProps) => ReactNode> = {
   "analyse-1": Analyse,
   "mecanique-du-point": Mecanique,
   electrostatique: Electrostatique,
+  electromagnetique: Electromagnetique,
   algorithmique: Algorithmique,
   entrepreneuriat: Entrepreneuriat,
 };

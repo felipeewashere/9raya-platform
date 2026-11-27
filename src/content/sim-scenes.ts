@@ -17,6 +17,7 @@ export const SIM_SCENES = {
   "charged-distribution": "Champ d'une distribution : fil, anneau, disque (params.shape)",
   "gauss-surface": "Théorème de Gauss : surface de Gauss et flux (params.shape: sphere | cylinder | plane)",
   conductor: "Conducteur en équilibre : charges en surface, E nul dedans, effet de pointe",
+  "magnetic-field": "Champ magnétique : fil, spire, solénoïde (params.shape: wire | loop | solenoid)",
   // ---- maths, 2D (drag / sliders)
   "sequence-limit": "Limite d'une suite : bande ε autour de ℓ et rang N",
   "function-limit": "Limite d'une fonction : ε–δ autour d'un point",

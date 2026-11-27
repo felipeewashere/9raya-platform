@@ -19,6 +19,7 @@ export const SCENE_LOADERS: Record<SimScene, () => Promise<{ default: ComponentT
   "charged-distribution": () => import("./scenes/charged-distribution"),
   "gauss-surface": () => import("./scenes/gauss-surface"),
   "conductor": () => import("./scenes/conductor"),
+  "magnetic-field": () => import("./scenes/magnetic-field"),
   "sequence-limit": () => import("./scenes/sequence-limit"),
   "function-limit": () => import("./scenes/function-limit"),
   "sup-inf": () => import("./scenes/sup-inf"),

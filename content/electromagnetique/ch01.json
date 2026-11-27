@@ -1,0 +1,3284 @@
+{
+  "slug": "magnetostatique",
+  "number": 1,
+  "title": "Magnétostatique",
+  "description": "Distributions de courant et conservation de la charge, loi de Biot et Savart, symétries du champ, théorème d'Ampère, formulation locale (div B = 0, potentiel vecteur, rot B = μ0 j, relations de passage), dipôle magnétique, force de Laplace, théorème de Maxwell, induction et énergie magnétique.",
+  "sourcePdf": "Modules/Electromagnetique/Cours/Cours magnétostatique 2026-2027.pdf",
+  "sections": [
+    {
+      "slug": "distribution-de-courant",
+      "title": "Distribution de courant",
+      "number": "1.1",
+      "lessons": [
+        {
+          "slug": "courant-et-densite-volumique",
+          "title": "Courant électrique et densité volumique de courant",
+          "number": "1.1.1",
+          "estimatedMinutes": 8,
+          "summary": "Les sources du champ magnétostatique, l'intensité $I=\\delta Q/\\mathrm{d} t$, la densité volumique de courant $\\vec j=\\rho\\vec v$ et le flux $I=\\iint\\vec j\\cdot\\mathrm{d}\\vec S$.",
+          "blocks": [
+            {
+              "type": "text",
+              "md": "On appelle **champ magnétostatique** un champ magnétique **indépendant du temps**. Beaucoup d'ouvrages parlent plus généralement de champ magnétique, qu'il soit stationnaire ou variable au cours du temps.\n\nUn champ magnétostatique peut être produit par :\n\n- une **charge électrique en mouvement** dans un référentiel donné ;\n- un **courant électrique continu**, c'est-à-dire un déplacement ordonné de charges dans un conducteur, d'intensité constante ;\n- un **aimant permanent**, dont les propriétés magnétiques viennent du mouvement des électrons à l'échelle microscopique (mouvement orbital autour du noyau et surtout spin).\n\nCe cours présente les méthodes de calcul du champ créé par des distributions de courant simples, puis le flux magnétique, le dipôle magnétique, les forces et l'énergie magnétiques.",
+              "origin": "source"
+            },
+            {
+              "type": "intuition",
+              "md": "En électrostatique, ce sont des charges **immobiles** qui créent $\\vec E$. En magnétostatique, ce sont des charges **en mouvement régulier** qui créent $\\vec B$. La première étape est donc de décrire précisément « combien de charge passe, et dans quelle direction » : c'est le rôle du courant et de la densité de courant.",
+              "origin": "added"
+            },
+            {
+              "type": "heading",
+              "text": "Le courant électrique",
+              "origin": "source"
+            },
+            {
+              "type": "definition",
+              "title": "Courant électrique",
+              "md": "Un **courant électrique** est un mouvement d'ensemble de porteurs de charges (électrons dans les métaux, ions dans les solutions électrolytiques). Si $\\delta Q$ est la charge qui traverse une surface $\\Sigma$ pendant la durée $\\mathrm{d} t$, l'intensité du courant est\n$$\\boxed{I=\\frac{\\delta Q}{\\mathrm{d} t}}\\qquad(\\text{en ampères, A}).$$",
+              "origin": "source"
+            },
+            {
+              "type": "figure",
+              "src": "/figures/electromagnetique/ch01-courant-tube.svg",
+              "alt": "Tube de courant traversant une surface Σ ; un petit cylindre de base dS et de longueur v dt contient la charge δQ = ρ dS v dt.",
+              "caption": "Figure 1 — Les charges contenues dans le cylindre de volume $\\mathrm{d} S\\,v\\,\\mathrm{d} t$ traversent $\\mathrm{d} S$ pendant $\\mathrm{d} t$",
+              "origin": "source"
+            },
+            {
+              "type": "heading",
+              "text": "Distribution volumique de courant",
+              "origin": "source"
+            },
+            {
+              "type": "text",
+              "md": "On parle de **distribution volumique** de courant lorsque les porteurs peuvent se déplacer dans les trois directions de l'espace. Elle est caractérisée par la **densité volumique de courant** :\n$$\\boxed{\\vec j=\\rho\\,\\vec v=\\eta\\,q\\,\\vec v}$$\noù $\\vec v$ est la vitesse moyenne des porteurs, $q$ la charge d'un porteur, $\\eta=N/V$ le nombre de porteurs par unité de volume et $\\rho=\\dfrac{Nq}{V}=\\eta q$ la densité volumique de charge mobile.",
+              "origin": "source"
+            },
+            {
+              "type": "text",
+              "md": "L'intensité du courant élémentaire qui traverse la surface élémentaire $\\mathrm{d}\\vec S$ est le **flux** de $\\vec j$ à travers $\\mathrm{d}\\vec S$ :\n$$\\mathrm{d} I=\\vec j\\cdot\\mathrm{d}\\vec S,$$\net l'intensité totale à travers $\\Sigma$ vaut\n$$\\boxed{I=\\iint_\\Sigma \\vec j\\cdot\\mathrm{d}\\vec S.}$$",
+              "origin": "source"
+            },
+            {
+              "type": "checkpoint",
+              "question": {
+                "kind": "true_false",
+                "prompt": "La densité volumique de courant $\\vec j$ s'exprime en $\\text{A}\\cdot\\text{m}^{-3}$.",
+                "answer": false,
+                "explanation": "Faux : $I=\\iint\\vec j\\cdot\\mathrm{d}\\vec S$, donc $j$ est un courant **par unité de surface** : $\\text{A}\\cdot\\text{m}^{-2}$ (et non $\\text{A}\\cdot\\text{m}^{-3}$), comme le souligne le cours."
+              },
+              "origin": "added"
+            },
+            {
+              "type": "remark",
+              "md": "**Unité.** La densité volumique de courant s'exprime en $\\text{A}\\cdot\\text{m}^{-2}$ (et **non** en $\\text{A}\\cdot\\text{m}^{-3}$) : c'est une intensité par unité de surface traversée.",
+              "origin": "source"
+            },
+            {
+              "type": "example",
+              "title": "Ordre de grandeur dans un fil de cuivre",
+              "md": "Un fil de section $S=1\\ \\text{mm}^2$ transporte $I=2\\ \\text{A}$, réparti uniformément. Que vaut $j$ ?",
+              "origin": "added",
+              "steps": [
+                {
+                  "md": "Le courant est uniforme et perpendiculaire à la section : $I=jS$."
+                },
+                {
+                  "md": "$j=\\dfrac{I}{S}=\\dfrac{2}{10^{-6}}=2\\times10^{6}\\ \\text{A}\\cdot\\text{m}^{-2}.$",
+                  "why": "$1\\ \\text{mm}^2=10^{-6}\\ \\text{m}^2$."
+                }
+              ]
+            },
+            {
+              "type": "checkpoint",
+              "question": {
+                "kind": "fill_blank",
+                "prompt": "Un courant de $3\\ \\text{A}$ traverse uniformément une section de $2\\ \\text{mm}^2$. Alors $j=$ ___ $\\times10^{6}\\ \\text{A}\\cdot\\text{m}^{-2}$.",
+                "answerType": "number",
+                "accepted": [
+                  "1.5",
+                  "1,5",
+                  "3/2"
+                ],
+                "explanation": "$j=I/S=3/(2\\times10^{-6})=1{,}5\\times10^{6}\\ \\text{A}\\cdot\\text{m}^{-2}$."
+              },
+              "origin": "added"
+            }
+          ],
+          "quiz": [
+            {
+              "kind": "mcq",
+              "prompt": "Laquelle de ces sources **ne crée pas** de champ magnétostatique ?",
+              "options": [
+                {
+                  "id": "a",
+                  "md": "Un courant continu dans un fil"
+                },
+                {
+                  "id": "b",
+                  "md": "Un aimant permanent"
+                },
+                {
+                  "id": "c",
+                  "md": "Une charge immobile"
+                },
+                {
+                  "id": "d",
+                  "md": "Une charge en mouvement"
+                }
+              ],
+              "answer": "c",
+              "explanation": "Une charge immobile crée seulement un champ électrostatique. Les trois autres sources (courant continu, aimant, charge en mouvement) sont citées dans l'introduction du cours."
+            },
+            {
+              "kind": "mcq",
+              "prompt": "La densité volumique de courant s'écrit :",
+              "options": [
+                {
+                  "id": "a",
+                  "md": "$\\vec j=\\rho\\vec v$"
+                },
+                {
+                  "id": "b",
+                  "md": "$\\vec j=\\vec v/\\rho$"
+                },
+                {
+                  "id": "c",
+                  "md": "$\\vec j=q\\vec v$"
+                },
+                {
+                  "id": "d",
+                  "md": "$\\vec j=\\rho/\\vec v$"
+                }
+              ],
+              "answer": "a",
+              "explanation": "$\\vec j=\\rho\\vec v=\\eta q\\vec v$ : densité de charge mobile fois vitesse moyenne des porteurs."
+            },
+            {
+              "kind": "true_false",
+              "prompt": "L'intensité traversant une surface $\\Sigma$ est le flux de $\\vec j$ à travers $\\Sigma$.",
+              "answer": true,
+              "explanation": "Vrai : $I=\\iint_\\Sigma\\vec j\\cdot\\mathrm{d}\\vec S$."
+            },
+            {
+              "kind": "matching",
+              "prompt": "Associez chaque grandeur à son unité.",
+              "pairs": [
+                {
+                  "left": "$I$",
+                  "right": "$\\text{A}$"
+                },
+                {
+                  "left": "$\\vec j$",
+                  "right": "$\\text{A}\\cdot\\text{m}^{-2}$"
+                },
+                {
+                  "left": "$\\rho$",
+                  "right": "$\\text{C}\\cdot\\text{m}^{-3}$"
+                },
+                {
+                  "left": "$\\eta$",
+                  "right": "$\\text{m}^{-3}$"
+                }
+              ],
+              "explanation": "$I$ en ampères ; $j$ est un courant par unité de surface ; $\\rho$ une charge par unité de volume ; $\\eta$ un nombre de porteurs par unité de volume."
+            }
+          ]
+        },
+        {
+          "slug": "distributions-surfacique-et-lineique",
+          "title": "Distributions surfacique et linéique",
+          "number": "1.1.2",
+          "estimatedMinutes": 7,
+          "summary": "La nappe de courant et sa densité surfacique $\\vec j_s$ ($\\text{A}\\cdot\\text{m}^{-1}$), puis le modèle du fil : l'élément de courant $I\\,\\mathrm{d}\\vec\\ell$.",
+          "blocks": [
+            {
+              "type": "heading",
+              "text": "Distribution surfacique de courant",
+              "origin": "source"
+            },
+            {
+              "type": "text",
+              "md": "On parle de **distribution surfacique** lorsque les porteurs se déplacent dans une couche très mince, assimilable à une surface : une **nappe de courant**.",
+              "origin": "source"
+            },
+            {
+              "type": "figure",
+              "src": "/figures/electromagnetique/ch01-nappe-courant.svg",
+              "alt": "À gauche, une plaque d'épaisseur e parcourue par j, avec un segment dL de normale n ; à droite, la même plaque modélisée par une surface parcourue par j_s.",
+              "caption": "Figure 2 — Une plaque mince d'épaisseur $e$ devient une nappe de courant de densité $\\vec j_s=e\\,\\vec j$",
+              "origin": "source"
+            },
+            {
+              "type": "text",
+              "md": "L'élément de courant qui traverse un segment de longueur $\\mathrm{d} L$ de la nappe (de normale $\\vec n$ dans le plan de la nappe) s'écrit\n$$\\mathrm{d} I=\\vec j\\cdot(e\\,\\mathrm{d} L\\,\\vec n)=e\\vec j\\cdot(\\mathrm{d} L\\,\\vec n).$$\nEn posant $\\boxed{\\vec j_s=e\\,\\vec j}$, appelée **densité surfacique de courant**, on obtient\n$$\\mathrm{d} I=\\vec j_s\\cdot(\\mathrm{d} L\\,\\vec n),$$\net l'intensité qui traverse une courbe $C$ tracée sur la nappe vaut\n$$\\boxed{I=\\int_C \\vec j_s\\cdot(\\mathrm{d} L\\,\\vec n).}$$",
+              "origin": "source"
+            },
+            {
+              "type": "remark",
+              "md": "**Unité.** La densité surfacique de courant s'exprime en $\\text{A}\\cdot\\text{m}^{-1}$ (et **non** en $\\text{A}\\cdot\\text{m}^{-2}$) : c'est une intensité par unité de **longueur** traversée.",
+              "origin": "source"
+            },
+            {
+              "type": "checkpoint",
+              "question": {
+                "kind": "fill_blank",
+                "prompt": "Une nappe de courant porte $j_s=50\\ \\text{A}\\cdot\\text{m}^{-1}$, uniforme et perpendiculaire à un segment de longueur $4\\ \\text{cm}$ tracé sur la nappe. Le courant qui traverse ce segment vaut ___ A.",
+                "answerType": "number",
+                "accepted": [
+                  "2"
+                ],
+                "explanation": "$I=j_s\\,L=50\\times0{,}04=2\\ \\text{A}$."
+              },
+              "origin": "added"
+            },
+            {
+              "type": "heading",
+              "text": "Distribution linéique de courant",
+              "origin": "source"
+            },
+            {
+              "type": "text",
+              "md": "Lorsque la section d'un conducteur est **négligeable** devant les distances auxquelles on l'observe, on le modélise par une **courbe** : c'est la distribution linéique (le « fil »). Pour un tube de courant de section $\\mathrm{d} S$, un élément de longueur $\\mathrm{d}\\vec\\ell$ contient\n$$\\vec j\\,\\mathrm{d}\\tau=\\vec j\\,\\mathrm{d} S\\,\\mathrm{d}\\ell=(\\vec j\\cdot\\mathrm{d}\\vec S)\\,\\mathrm{d}\\vec\\ell=I\\,\\mathrm{d}\\vec\\ell,$$\npuisque $\\vec j$, $\\mathrm{d}\\vec S$ et $\\mathrm{d}\\vec\\ell$ ont la même direction. La quantité $I\\,\\mathrm{d}\\vec\\ell$ est appelée **élément de courant**.",
+              "origin": "source"
+            },
+            {
+              "type": "figure",
+              "src": "/figures/electromagnetique/ch01-courant-lineique.svg",
+              "alt": "Tube de courant de section dS parcouru par j, puis modélisé par un fil parcouru par I avec un élément dℓ.",
+              "caption": "Figure 3 — Aux grandes distances, un tube de courant se réduit à un fil : $\\vec j\\,\\mathrm{d}\\tau$ devient $I\\,\\mathrm{d}\\vec\\ell$",
+              "origin": "source"
+            },
+            {
+              "type": "theorem",
+              "kind": "propriete",
+              "title": "Trois descriptions d'un élément de courant",
+              "md": "$$\\vec j\\,\\mathrm{d}\\tau\\ \\ (\\text{volume})\\qquad\\longleftrightarrow\\qquad \\vec j_s\\,\\mathrm{d} S\\ \\ (\\text{surface})\\qquad\\longleftrightarrow\\qquad I\\,\\mathrm{d}\\vec\\ell\\ \\ (\\text{fil}).$$\nCes trois écritures ont la même unité ($\\text{A}\\cdot\\text{m}$) ; on choisit celle qui correspond au modèle de la distribution.",
+              "origin": "added"
+            },
+            {
+              "type": "checkpoint",
+              "question": {
+                "kind": "mcq",
+                "prompt": "Quelle quantité représente l'élément de courant d'une distribution **linéique** ?",
+                "options": [
+                  {
+                    "id": "a",
+                    "md": "$\\vec j\\,\\mathrm{d}\\tau$"
+                  },
+                  {
+                    "id": "b",
+                    "md": "$\\vec j_s\\,\\mathrm{d} S$"
+                  },
+                  {
+                    "id": "c",
+                    "md": "$I\\,\\mathrm{d}\\vec\\ell$"
+                  },
+                  {
+                    "id": "d",
+                    "md": "$I\\,\\mathrm{d} S$"
+                  }
+                ],
+                "answer": "c",
+                "explanation": "Pour un fil, l'élément de courant est $I\\,\\mathrm{d}\\vec\\ell$, orienté dans le sens du courant."
+              },
+              "origin": "added"
+            }
+          ],
+          "quiz": [
+            {
+              "kind": "true_false",
+              "prompt": "La densité surfacique de courant $\\vec j_s$ s'exprime en $\\text{A}\\cdot\\text{m}^{-2}$.",
+              "answer": false,
+              "explanation": "Faux : $\\vec j_s=e\\vec j$, produit d'une longueur par des $\\text{A}\\cdot\\text{m}^{-2}$, donc $\\text{A}\\cdot\\text{m}^{-1}$."
+            },
+            {
+              "kind": "mcq",
+              "prompt": "Pour une plaque mince d'épaisseur $e$ parcourue par $\\vec j$ uniforme, la densité surfacique vaut :",
+              "options": [
+                {
+                  "id": "a",
+                  "md": "$\\vec j_s=\\vec j/e$"
+                },
+                {
+                  "id": "b",
+                  "md": "$\\vec j_s=e\\,\\vec j$"
+                },
+                {
+                  "id": "c",
+                  "md": "$\\vec j_s=e^2\\vec j$"
+                },
+                {
+                  "id": "d",
+                  "md": "$\\vec j_s=\\vec j$"
+                }
+              ],
+              "answer": "b",
+              "explanation": "Définition du cours : $\\vec j_s=e\\vec j$."
+            },
+            {
+              "kind": "matching",
+              "prompt": "Associez chaque modèle de distribution à son élément de courant.",
+              "pairs": [
+                {
+                  "left": "Volumique",
+                  "right": "$\\vec j\\,\\mathrm{d}\\tau$"
+                },
+                {
+                  "left": "Surfacique",
+                  "right": "$\\vec j_s\\,\\mathrm{d} S$"
+                },
+                {
+                  "left": "Linéique",
+                  "right": "$I\\,\\mathrm{d}\\vec\\ell$"
+                }
+              ],
+              "explanation": "Ce sont les trois descriptions équivalentes d'un élément de courant."
+            },
+            {
+              "kind": "true_false",
+              "prompt": "On modélise un conducteur par un fil lorsque sa section est négligeable devant les distances d'observation.",
+              "answer": true,
+              "explanation": "Vrai : c'est la modélisation linéique, valable aux échelles grandes devant la section."
+            }
+          ]
+        },
+        {
+          "slug": "conservation-de-la-charge",
+          "title": "Conservation de la charge",
+          "number": "1.1.3",
+          "estimatedMinutes": 8,
+          "summary": "Bilan de charge dans un volume fermé : forme intégrale $\\frac{\\mathrm{d} Q}{\\mathrm{d} t}+\\oint\\!\\!\\oint\\vec j\\cdot\\mathrm{d}\\vec S=0$ et forme locale $\\operatorname{div}\\vec j+\\frac{\\partial\\rho}{\\partial t}=0$.",
+          "blocks": [
+            {
+              "type": "intuition",
+              "md": "Pensez à une salle avec plusieurs portes : le nombre de personnes à l'intérieur ne peut changer que si des personnes entrent ou sortent. La charge électrique se comporte de la même façon : elle ne se crée pas et ne disparaît pas, elle **circule**.",
+              "origin": "added"
+            },
+            {
+              "type": "text",
+              "md": "Considérons le système contenu dans un volume $\\tau$, délimité par une surface fermée $S$. Sa charge à l'instant $t$ est\n$$Q(t)=\\iiint_\\tau \\rho\\,\\mathrm{d}\\tau.$$",
+              "origin": "source"
+            },
+            {
+              "type": "figure",
+              "src": "/figures/electromagnetique/ch01-conservation-charge.svg",
+              "alt": "Surface fermée S délimitant un volume τ, avec la normale sortante n et des vecteurs j qui entrent et sortent.",
+              "caption": "Figure 4 — Surface fermée $S$ délimitant le volume $\\tau$ ; la normale $\\vec n$ est orientée vers l'extérieur",
+              "origin": "source"
+            },
+            {
+              "type": "proof",
+              "title": "Équation de conservation de la charge",
+              "steps": [
+                {
+                  "md": "La variation de charge par unité de temps est $\\dfrac{\\mathrm{d} Q}{\\mathrm{d} t}=\\displaystyle\\iiint_\\tau\\frac{\\partial\\rho}{\\partial t}\\,\\mathrm{d}\\tau$.",
+                  "why": "Le volume $\\tau$ est fixe : on dérive sous l'intégrale."
+                },
+                {
+                  "md": "Cette variation est due au courant **entrant** dans $\\tau$ : $I_{\\text{entrant}}=-\\displaystyle\\oint\\!\\!\\oint_S\\vec j\\cdot\\mathrm{d}\\vec S$.",
+                  "why": "Le signe moins vient de la normale orientée vers l'extérieur, alors qu'on compte le courant qui entre."
+                },
+                {
+                  "md": "Le théorème de Green–Ostrogradski ($S$ fermée) donne $\\displaystyle\\oint\\!\\!\\oint_S\\vec j\\cdot\\mathrm{d}\\vec S=\\iiint_\\tau\\operatorname{div}\\vec j\\,\\mathrm{d}\\tau$."
+                },
+                {
+                  "md": "Donc $\\displaystyle\\iiint_\\tau\\frac{\\partial\\rho}{\\partial t}\\mathrm{d}\\tau=-\\iiint_\\tau\\operatorname{div}\\vec j\\,\\mathrm{d}\\tau$ pour tout volume $\\tau$, d'où $\\operatorname{div}\\vec j=-\\dfrac{\\partial\\rho}{\\partial t}$."
+                }
+              ],
+              "origin": "source"
+            },
+            {
+              "type": "theorem",
+              "kind": "theoreme",
+              "title": "Conservation de la charge",
+              "md": "**Forme locale :**\n$$\\boxed{\\operatorname{div}\\vec j+\\frac{\\partial\\rho}{\\partial t}=0}$$\n**Forme intégrale :**\n$$\\frac{\\mathrm{d} Q}{\\mathrm{d} t}+\\oint\\!\\!\\oint_S\\vec j\\cdot\\mathrm{d}\\vec S=0.$$\nLa charge contenue dans un volume ne peut varier que si des charges entrent ou sortent : il n'y a **pas de création de charges**.",
+              "origin": "source"
+            },
+            {
+              "type": "checkpoint",
+              "question": {
+                "kind": "mcq",
+                "prompt": "Dans $\\dfrac{\\mathrm{d} Q}{\\mathrm{d} t}+\\displaystyle\\oint\\!\\!\\oint_S\\vec j\\cdot\\mathrm{d}\\vec S=0$, si le flux sortant de $\\vec j$ est positif, alors :",
+                "options": [
+                  {
+                    "id": "a",
+                    "md": "la charge intérieure augmente"
+                  },
+                  {
+                    "id": "b",
+                    "md": "la charge intérieure diminue"
+                  },
+                  {
+                    "id": "c",
+                    "md": "la charge intérieure reste constante"
+                  },
+                  {
+                    "id": "d",
+                    "md": "on ne peut rien dire"
+                  }
+                ],
+                "answer": "b",
+                "explanation": "$\\dfrac{\\mathrm{d} Q}{\\mathrm{d} t}=-\\oint\\!\\!\\oint\\vec j\\cdot\\mathrm{d}\\vec S<0$ : des charges sortent, la charge intérieure diminue."
+              },
+              "origin": "added"
+            },
+            {
+              "type": "remark",
+              "md": "**Régime stationnaire.** En magnétostatique, rien ne dépend du temps : $\\dfrac{\\partial\\rho}{\\partial t}=0$, donc\n$$\\operatorname{div}\\vec j=0.$$\nLe flux de $\\vec j$ à travers toute surface fermée est nul : le courant qui entre dans un volume en ressort intégralement. C'est pourquoi l'intensité est la même en tout point d'un fil (sans dérivation).",
+              "origin": "added"
+            },
+            {
+              "type": "checkpoint",
+              "question": {
+                "kind": "true_false",
+                "prompt": "En régime stationnaire, $\\operatorname{div}\\vec j=0$.",
+                "answer": true,
+                "explanation": "Vrai : $\\partial\\rho/\\partial t=0$ et l'équation locale donne $\\operatorname{div}\\vec j=0$."
+              },
+              "origin": "added"
+            }
+          ],
+          "quiz": [
+            {
+              "kind": "ordering",
+              "prompt": "Remettez dans l'ordre les étapes de la démonstration de l'équation locale.",
+              "items": [
+                "Écrire $Q(t)=\\iiint_\\tau\\rho\\,\\mathrm{d}\\tau$",
+                "Dériver : $\\mathrm{d} Q/\\mathrm{d} t=\\iiint_\\tau\\partial\\rho/\\partial t\\,\\mathrm{d}\\tau$",
+                "Exprimer le courant entrant $-\\oint\\!\\!\\oint_S\\vec j\\cdot\\mathrm{d}\\vec S$",
+                "Appliquer Green–Ostrogradski",
+                "Conclure $\\operatorname{div}\\vec j+\\partial\\rho/\\partial t=0$"
+              ],
+              "explanation": "C'est l'ordre du cours : charge, dérivée, courant entrant, théorème de Green–Ostrogradski, forme locale."
+            },
+            {
+              "kind": "mcq",
+              "prompt": "Pourquoi un signe moins apparaît-il dans le courant entrant $I=-\\oint\\!\\!\\oint_S\\vec j\\cdot\\mathrm{d}\\vec S$ ?",
+              "options": [
+                {
+                  "id": "a",
+                  "md": "Parce que les électrons sont négatifs"
+                },
+                {
+                  "id": "b",
+                  "md": "Parce que la normale de $S$ est orientée vers l'extérieur"
+                },
+                {
+                  "id": "c",
+                  "md": "Parce que $\\vec j$ est toujours entrant"
+                },
+                {
+                  "id": "d",
+                  "md": "C'est une convention sans justification"
+                }
+              ],
+              "answer": "b",
+              "explanation": "Par convention la normale d'une surface fermée est sortante ; le flux de $\\vec j$ est donc un courant **sortant**, et le courant entrant en est l'opposé."
+            },
+            {
+              "kind": "true_false",
+              "prompt": "L'équation $\\operatorname{div}\\vec j+\\partial\\rho/\\partial t=0$ autorise la création de charges dans un volume isolé.",
+              "answer": false,
+              "explanation": "Faux : elle traduit justement qu'il n'y a pas de création de charges ; la charge ne varie que par échange à travers la surface."
+            },
+            {
+              "kind": "fill_blank",
+              "prompt": "Un volume fermé perd de la charge au rythme $\\mathrm{d} Q/\\mathrm{d} t=-0{,}5\\ \\text{C/s}$. Le flux sortant de $\\vec j$ à travers sa surface vaut ___ A.",
+              "answerType": "number",
+              "accepted": [
+                "0.5",
+                "0,5",
+                "1/2"
+              ],
+              "explanation": "$\\oint\\!\\!\\oint\\vec j\\cdot\\mathrm{d}\\vec S=-\\mathrm{d} Q/\\mathrm{d} t=0{,}5\\ \\text{A}$."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "champ-magnetostatique",
+      "title": "Champ magnétostatique",
+      "number": "1.2",
+      "lessons": [
+        {
+          "slug": "loi-de-biot-et-savart",
+          "title": "Loi de Biot et Savart",
+          "number": "1.2.1",
+          "estimatedMinutes": 8,
+          "summary": "Le champ élémentaire $\\mathrm{d}\\vec B=\\frac{\\mu_0}{4\\pi}\\frac{I\\,\\mathrm{d}\\vec\\ell\\wedge\\vec r}{r^3}$ créé par un élément de courant, sa version volumique, et l'unité tesla.",
+          "blocks": [
+            {
+              "type": "text",
+              "md": "Considérons un fil conducteur (conducteur **filiforme**) parcouru par un courant continu d'intensité $I$.",
+              "origin": "source"
+            },
+            {
+              "type": "figure",
+              "src": "/figures/electromagnetique/ch01-biot-savart.svg",
+              "alt": "Fil courbe parcouru par I ; l'élément dℓ au point P crée au point M, à la distance r, un champ dB entrant dans la page.",
+              "caption": "Figure 5 — L'élément de courant $I\\,\\mathrm{d}\\vec\\ell$ placé en $P$ crée en $M$ le champ élémentaire $\\mathrm{d}\\vec B$",
+              "origin": "source"
+            },
+            {
+              "type": "theorem",
+              "kind": "theoreme",
+              "title": "Loi de Biot et Savart",
+              "md": "Chaque élément de longueur $\\mathrm{d}\\vec\\ell$ (orienté dans le sens du courant) crée en tout point $M$ de l'espace un champ magnétique élémentaire\n$$\\boxed{\\mathrm{d}\\vec B=\\frac{\\mu_0}{4\\pi}\\,\\frac{I\\,\\mathrm{d}\\vec\\ell\\wedge\\vec r}{r^3}}\\qquad\\text{avec } \\vec r=\\overrightarrow{PM},$$\noù $\\mu_0$ est la **perméabilité magnétique du vide** ($\\mu_0=4\\pi\\times10^{-7}\\ \\text{H}\\cdot\\text{m}^{-1}$).",
+              "origin": "source"
+            },
+            {
+              "type": "intuition",
+              "md": "Trois choses à lire dans cette formule :\n\n- le champ décroît en $1/r^2$ (car $\\|\\vec r\\|/r^3=1/r^2$), comme en électrostatique ;\n- le produit vectoriel rend $\\mathrm{d}\\vec B$ **perpendiculaire** à la fois au courant et à $\\overrightarrow{PM}$ : le champ « tourne » autour du fil ;\n- un point situé dans le prolongement de $\\mathrm{d}\\vec\\ell$ ne reçoit aucun champ de cet élément ($\\mathrm{d}\\vec\\ell\\parallel\\vec r$).",
+              "origin": "added"
+            },
+            {
+              "type": "text",
+              "md": "La quantité $I\\,\\mathrm{d}\\vec\\ell$, souvent notée $\\mathrm{d}\\vec C$, est l'**élément de courant**. On écrit donc aussi\n$$\\mathrm{d}\\vec B=\\frac{\\mu_0}{4\\pi}\\,\\frac{\\mathrm{d}\\vec C\\wedge\\vec r}{r^3}.$$",
+              "origin": "source"
+            },
+            {
+              "type": "checkpoint",
+              "question": {
+                "kind": "true_false",
+                "prompt": "Un point $M$ situé sur la droite qui prolonge l'élément $\\mathrm{d}\\vec\\ell$ reçoit un champ $\\mathrm{d}\\vec B$ nul de cet élément.",
+                "answer": true,
+                "explanation": "Vrai : $\\mathrm{d}\\vec\\ell$ et $\\vec r=\\overrightarrow{PM}$ sont colinéaires, donc $\\mathrm{d}\\vec\\ell\\wedge\\vec r=\\vec 0$."
+              },
+              "origin": "added"
+            },
+            {
+              "type": "heading",
+              "text": "Conducteur non filiforme",
+              "origin": "source"
+            },
+            {
+              "type": "figure",
+              "src": "/figures/electromagnetique/ch01-conducteur-volumique.svg",
+              "alt": "Conducteur cylindrique épais ; un élément de volume dτ = dS dℓ centré en P crée un champ en M.",
+              "caption": "Figure 6 — Conducteur de grande section : l'élément de volume $\\mathrm{d}\\tau=\\mathrm{d} S\\,\\mathrm{d}\\ell$ joue le rôle de l'élément de courant",
+              "origin": "source"
+            },
+            {
+              "type": "text",
+              "md": "Pour un conducteur de grande section, on découpe le courant en tubes élémentaires de section $\\mathrm{d} S$, parcourus par $\\mathrm{d} I=j\\,\\mathrm{d} S$ :\n$$\\mathrm{d}\\vec B(M)=\\frac{\\mu_0}{4\\pi}\\,\\frac{\\mathrm{d} I\\,\\mathrm{d}\\vec\\ell\\wedge\\vec r}{r^3}=\\frac{\\mu_0}{4\\pi}\\,\\frac{j\\,\\mathrm{d} S\\,\\mathrm{d}\\vec\\ell\\wedge\\vec r}{r^3}.$$\nComme $j\\,\\mathrm{d} S\\,\\mathrm{d}\\vec\\ell=\\vec j\\,\\mathrm{d} S\\,\\mathrm{d}\\ell=\\vec j\\,\\mathrm{d}\\tau$, on obtient\n$$\\boxed{\\vec B(M)=\\frac{\\mu_0}{4\\pi}\\iiint_V\\frac{\\vec j\\wedge\\vec r}{r^3}\\,\\mathrm{d}\\tau}$$\noù $V$ est le volume du conducteur.",
+              "origin": "source"
+            },
+            {
+              "type": "remark",
+              "md": "**Unité.** Le champ magnétique s'exprime en **tesla** (T). Autre unité : le **gauss**, avec $1\\ \\text{G}=10^{-4}\\ \\text{T}$. Ordres de grandeur (ajoutés) : champ terrestre $\\approx 5\\times10^{-5}\\ \\text{T}$, aimant courant $\\approx 10^{-2}$ à $1\\ \\text{T}$, IRM $\\approx 1{,}5$ à $3\\ \\text{T}$.",
+              "origin": "source"
+            },
+            {
+              "type": "checkpoint",
+              "question": {
+                "kind": "fill_blank",
+                "prompt": "Un champ de $0{,}5\\ \\text{G}$ vaut ___ $\\times10^{-5}\\ \\text{T}$.",
+                "answerType": "number",
+                "accepted": [
+                  "5"
+                ],
+                "explanation": "$0{,}5\\ \\text{G}=0{,}5\\times10^{-4}\\ \\text{T}=5\\times10^{-5}\\ \\text{T}$ (l'ordre de grandeur du champ terrestre)."
+              },
+              "origin": "added"
+            }
+          ],
+          "quiz": [
+            {
+              "kind": "mcq",
+              "prompt": "Dans la loi de Biot et Savart, le vecteur $\\vec r$ est :",
+              "options": [
+                {
+                  "id": "a",
+                  "md": "$\\overrightarrow{MP}$, du point d'observation vers la source"
+                },
+                {
+                  "id": "b",
+                  "md": "$\\overrightarrow{PM}$, de l'élément de courant vers le point d'observation"
+                },
+                {
+                  "id": "c",
+                  "md": "$\\overrightarrow{OM}$"
+                },
+                {
+                  "id": "d",
+                  "md": "$\\overrightarrow{OP}$"
+                }
+              ],
+              "answer": "b",
+              "explanation": "$\\vec r=\\overrightarrow{PM}$ : il part de l'élément de courant (en $P$) et va au point $M$ où l'on calcule le champ."
+            },
+            {
+              "kind": "true_false",
+              "prompt": "Le champ élémentaire $\\mathrm{d}\\vec B$ est parallèle à l'élément de courant $I\\,\\mathrm{d}\\vec\\ell$.",
+              "answer": false,
+              "explanation": "Faux : $\\mathrm{d}\\vec B\\propto\\mathrm{d}\\vec\\ell\\wedge\\vec r$ est **perpendiculaire** à $\\mathrm{d}\\vec\\ell$ (et à $\\vec r$)."
+            },
+            {
+              "kind": "mcq",
+              "prompt": "Comment varie la norme de $\\mathrm{d}\\vec B$ avec la distance $r$ (à angle fixé) ?",
+              "options": [
+                {
+                  "id": "a",
+                  "md": "En $1/r$"
+                },
+                {
+                  "id": "b",
+                  "md": "En $1/r^2$"
+                },
+                {
+                  "id": "c",
+                  "md": "En $1/r^3$"
+                },
+                {
+                  "id": "d",
+                  "md": "Elle ne dépend pas de $r$"
+                }
+              ],
+              "answer": "b",
+              "explanation": "$\\|\\mathrm{d}\\vec\\ell\\wedge\\vec r\\|/r^3=\\mathrm{d}\\ell\\,\\sin\\alpha\\,r/r^3=\\mathrm{d}\\ell\\sin\\alpha/r^2$."
+            },
+            {
+              "kind": "fill_blank",
+              "prompt": "$1\\ \\text{T}$ vaut ___ gauss.",
+              "answerType": "number",
+              "accepted": [
+                "10000",
+                "10^4",
+                "1e4"
+              ],
+              "explanation": "$1\\ \\text{G}=10^{-4}\\ \\text{T}$ donc $1\\ \\text{T}=10^{4}\\ \\text{G}$."
+            },
+            {
+              "kind": "matching",
+              "prompt": "Associez chaque distribution à la forme de la loi de Biot et Savart.",
+              "pairs": [
+                {
+                  "left": "Fil",
+                  "right": "$\\mathrm{d}\\vec B=\\frac{\\mu_0}{4\\pi}\\frac{I\\mathrm{d}\\vec\\ell\\wedge\\vec r}{r^3}$"
+                },
+                {
+                  "left": "Volume",
+                  "right": "$\\mathrm{d}\\vec B=\\frac{\\mu_0}{4\\pi}\\frac{\\vec j\\wedge\\vec r}{r^3}\\mathrm{d}\\tau$"
+                },
+                {
+                  "left": "Notation compacte",
+                  "right": "$\\mathrm{d}\\vec B=\\frac{\\mu_0}{4\\pi}\\frac{\\mathrm{d}\\vec C\\wedge\\vec r}{r^3}$"
+                }
+              ],
+              "explanation": "On remplace simplement l'élément de courant $I\\mathrm{d}\\vec\\ell$ par $\\vec j\\mathrm{d}\\tau$, ou on le note $\\mathrm{d}\\vec C$."
+            }
+          ]
+        },
+        {
+          "slug": "champ-d-un-fil-rectiligne-infini",
+          "title": "Champ d'un fil rectiligne infini",
+          "number": "1.2.2",
+          "estimatedMinutes": 10,
+          "summary": "Application de Biot et Savart à un fil infini : on intègre sur l'angle et on obtient $\\vec B=\\frac{\\mu_0I}{2\\pi\\rho}\\vec e_\\varphi$.",
+          "blocks": [
+            {
+              "type": "text",
+              "md": "Considérons un fil rectiligne, infiniment long, porté par l'axe $z'Oz$ et parcouru par un courant d'intensité $I$. On cherche le champ en un point $M$ situé à la distance $\\rho=OM$ du fil.",
+              "origin": "source"
+            },
+            {
+              "type": "figure",
+              "src": "/figures/electromagnetique/ch01-fil-infini.svg",
+              "alt": "Fil vertical sur l'axe z parcouru par I ; élément dz en P, point M à la distance ρ de O, angles θ (entre le fil et PM) et α (en M), base e_ρ, e_φ en M.",
+              "caption": "Figure 7 — Fil rectiligne infini : l'élément $\\mathrm{d} z$ centré en $P$ crée un champ en $M$, selon $\\vec e_\\varphi$",
+              "origin": "source"
+            },
+            {
+              "type": "text",
+              "md": "L'élément de longueur centré au point $P$ crée en $M$ le champ élémentaire\n$$\\mathrm{d}\\vec B=\\frac{\\mu_0}{4\\pi}\\,\\frac{I\\,\\mathrm{d}\\vec z\\wedge\\vec r}{r^3}\\qquad\\text{car } \\mathrm{d}\\vec\\ell=\\mathrm{d}\\vec z=\\mathrm{d} z\\,\\vec k.$$",
+              "origin": "source"
+            },
+            {
+              "type": "proof",
+              "title": "Calcul du champ",
+              "steps": [
+                {
+                  "md": "$\\dfrac{\\mathrm{d}\\vec z\\wedge\\vec r}{r^3}=\\dfrac{\\mathrm{d} z\\;r\\sin\\theta}{r^3}\\,\\vec e_\\varphi=\\dfrac{\\mathrm{d} z\\,\\sin\\theta}{r^2}\\,\\vec e_\\varphi$.",
+                  "why": "$\\theta$ est l'angle entre le fil ($\\vec k$) et $\\overrightarrow{PM}$ ; $\\vec k\\wedge\\overrightarrow{PM}$ est dirigé selon $\\vec e_\\varphi$."
+                },
+                {
+                  "md": "On repère $P$ par l'angle $\\alpha$ vu de $M$ : $z=\\rho\\tan\\alpha$, donc $\\mathrm{d} z=\\dfrac{\\rho}{\\cos^2\\alpha}\\,\\mathrm{d}\\alpha$, et $r=\\dfrac{\\rho}{\\cos\\alpha}$."
+                },
+                {
+                  "md": "Ainsi $\\dfrac{\\mathrm{d} z}{r^2}=\\dfrac{\\rho}{\\cos^2\\alpha}\\cdot\\dfrac{\\cos^2\\alpha}{\\rho^2}\\,\\mathrm{d}\\alpha=\\dfrac{\\mathrm{d}\\alpha}{\\rho}$."
+                },
+                {
+                  "md": "D'autre part $\\alpha=\\theta-\\dfrac{\\pi}{2}$ (c'est-à-dire $\\mathrm{d}\\alpha=\\mathrm{d}\\theta$), d'où $\\mathrm{d}\\vec B=\\dfrac{\\mu_0 I}{4\\pi}\\,\\dfrac{\\sin\\theta}{\\rho}\\,\\mathrm{d}\\theta\\,\\vec e_\\varphi$."
+                },
+                {
+                  "md": "Le fil infini correspond à $\\theta$ allant de $0$ à $\\pi$ : $\\vec B=\\dfrac{\\mu_0 I}{4\\pi\\rho}\\displaystyle\\int_0^\\pi\\sin\\theta\\,\\mathrm{d}\\theta\\;\\vec e_\\varphi=\\dfrac{\\mu_0I}{4\\pi\\rho}\\times2\\,\\vec e_\\varphi$.",
+                  "why": "$\\int_0^\\pi\\sin\\theta\\,\\mathrm{d}\\theta=2$."
+                }
+              ],
+              "origin": "source"
+            },
+            {
+              "type": "theorem",
+              "kind": "propriete",
+              "title": "Champ d'un fil rectiligne infini",
+              "md": "$$\\boxed{\\vec B=\\frac{\\mu_0 I}{2\\pi\\rho}\\,\\vec e_\\varphi}$$\nLe champ est **orthoradial** (selon $\\vec e_\\varphi$), ne dépend que de la distance $\\rho$ au fil et décroît en $1/\\rho$.",
+              "origin": "source"
+            },
+            {
+              "type": "checkpoint",
+              "question": {
+                "kind": "mcq",
+                "prompt": "Si l'on double la distance $\\rho$ au fil, la norme de $\\vec B$ est :",
+                "options": [
+                  {
+                    "id": "a",
+                    "md": "divisée par 4"
+                  },
+                  {
+                    "id": "b",
+                    "md": "divisée par 2"
+                  },
+                  {
+                    "id": "c",
+                    "md": "inchangée"
+                  },
+                  {
+                    "id": "d",
+                    "md": "multipliée par 2"
+                  }
+                ],
+                "answer": "b",
+                "explanation": "$B=\\mu_0I/(2\\pi\\rho)$ est en $1/\\rho$ : doubler $\\rho$ divise $B$ par 2."
+              },
+              "origin": "added"
+            },
+            {
+              "type": "simulation",
+              "scene": "magnetic-field",
+              "params": {
+                "shape": "wire"
+              },
+              "caption": "Fais varier I et la distance ρ : le champ tourne autour du fil et décroît en 1/ρ.",
+              "origin": "added"
+            },
+            {
+              "type": "example",
+              "title": "Application numérique",
+              "md": "Un fil infini est parcouru par $I=10\\ \\text{A}$. Calculer $B$ à $\\rho=2\\ \\text{cm}$.",
+              "origin": "added",
+              "steps": [
+                {
+                  "md": "$B=\\dfrac{\\mu_0 I}{2\\pi\\rho}=\\dfrac{4\\pi\\times10^{-7}\\times10}{2\\pi\\times0{,}02}=\\dfrac{2\\times10^{-7}\\times10}{0{,}02}$.",
+                  "why": "$\\mu_0/(2\\pi)=2\\times10^{-7}$ SI."
+                },
+                {
+                  "md": "$B=10^{-4}\\ \\text{T}=1\\ \\text{G}$, soit environ deux fois le champ terrestre."
+                }
+              ]
+            },
+            {
+              "type": "checkpoint",
+              "question": {
+                "kind": "fill_blank",
+                "prompt": "Un fil infini porte $I=5\\ \\text{A}$. À $\\rho=10\\ \\text{cm}$, $B=$ ___ $\\times10^{-5}\\ \\text{T}$.",
+                "answerType": "number",
+                "accepted": [
+                  "1"
+                ],
+                "explanation": "$B=2\\times10^{-7}\\times5/0{,}1=10^{-5}\\ \\text{T}$."
+              },
+              "origin": "added"
+            }
+          ],
+          "quiz": [
+            {
+              "kind": "true_false",
+              "prompt": "Le champ d'un fil rectiligne infini est radial (selon $\\vec e_\\rho$).",
+              "answer": false,
+              "explanation": "Faux : il est **orthoradial**, selon $\\vec e_\\varphi$ ; les lignes de champ sont des cercles centrés sur le fil."
+            },
+            {
+              "kind": "mcq",
+              "prompt": "Le champ d'un fil infini vaut :",
+              "options": [
+                {
+                  "id": "a",
+                  "md": "$\\dfrac{\\mu_0 I}{4\\pi\\rho}$"
+                },
+                {
+                  "id": "b",
+                  "md": "$\\dfrac{\\mu_0 I}{2\\pi\\rho}$"
+                },
+                {
+                  "id": "c",
+                  "md": "$\\dfrac{\\mu_0 I}{2\\pi\\rho^2}$"
+                },
+                {
+                  "id": "d",
+                  "md": "$\\dfrac{\\mu_0 I}{2\\rho}$"
+                }
+              ],
+              "answer": "b",
+              "explanation": "$\\int_0^\\pi\\sin\\theta\\,\\mathrm{d}\\theta=2$ transforme $\\frac{\\mu_0I}{4\\pi\\rho}$ en $\\frac{\\mu_0I}{2\\pi\\rho}$."
+            },
+            {
+              "kind": "fill_blank",
+              "prompt": "Pour un fil infini, on intègre $\\sin\\theta$ entre $0$ et $\\pi$. La valeur de $\\displaystyle\\int_0^\\pi\\sin\\theta\\,\\mathrm{d}\\theta$ est ___.",
+              "answerType": "number",
+              "accepted": [
+                "2"
+              ],
+              "explanation": "$[-\\cos\\theta]_0^\\pi=1+1=2$."
+            },
+            {
+              "kind": "ordering",
+              "prompt": "Remettez dans l'ordre les étapes du calcul du champ d'un fil infini.",
+              "items": [
+                "Écrire $\\mathrm{d}\\vec B$ avec Biot et Savart",
+                "Calculer $\\mathrm{d}\\vec z\\wedge\\vec r$ (direction $\\vec e_\\varphi$)",
+                "Changer de variable : $z=\\rho\\tan\\alpha$",
+                "Intégrer $\\sin\\theta$ de $0$ à $\\pi$"
+              ],
+              "explanation": "On écrit la loi, on trouve la direction, on exprime tout avec un angle, puis on intègre."
+            },
+            {
+              "kind": "mcq",
+              "prompt": "Un fil infini parcouru par $I=20\\ \\text{A}$ crée à $\\rho=4\\ \\text{cm}$ un champ de :",
+              "options": [
+                {
+                  "id": "a",
+                  "md": "$10^{-4}\\ \\text{T}$"
+                },
+                {
+                  "id": "b",
+                  "md": "$5\\times10^{-5}\\ \\text{T}$"
+                },
+                {
+                  "id": "c",
+                  "md": "$10^{-3}\\ \\text{T}$"
+                },
+                {
+                  "id": "d",
+                  "md": "$2\\times10^{-4}\\ \\text{T}$"
+                }
+              ],
+              "answer": "a",
+              "explanation": "$B=2\\times10^{-7}\\times20/0{,}04=10^{-4}\\ \\text{T}$."
+            }
+          ]
+        },
+        {
+          "slug": "invariances-lignes-et-tubes-de-champ",
+          "title": "Invariances, lignes et tubes de champ",
+          "number": "1.2.3",
+          "estimatedMinutes": 6,
+          "summary": "Le principe de Curie pour les invariances, puis la topographie du champ : lignes de champ et tubes de champ.",
+          "blocks": [
+            {
+              "type": "heading",
+              "text": "Invariance du champ magnétostatique",
+              "origin": "source"
+            },
+            {
+              "type": "theorem",
+              "kind": "theoreme",
+              "title": "Principe de Curie",
+              "md": "Le champ magnétique possède les **mêmes propriétés d'invariance** que la distribution de courants qui le crée.",
+              "origin": "source"
+            },
+            {
+              "type": "example",
+              "title": "Distribution cylindrique",
+              "md": "Pour une distribution de courant à symétrie cylindrique, si la densité de courant ne dépend pas de $z$ (invariance par translation) ni de $\\varphi$ (invariance par rotation), alors le champ ne dépend pas non plus de $z$ ni de $\\varphi$ :\n$$B=B(\\rho).$$",
+              "origin": "source"
+            },
+            {
+              "type": "checkpoint",
+              "question": {
+                "kind": "mcq",
+                "prompt": "Une distribution de courant est invariante par translation selon $z$ et par rotation autour de $Oz$. Les composantes de $\\vec B$ dépendent :",
+                "options": [
+                  {
+                    "id": "a",
+                    "md": "de $\\rho$, $\\varphi$ et $z$"
+                  },
+                  {
+                    "id": "b",
+                    "md": "de $\\rho$ seulement"
+                  },
+                  {
+                    "id": "c",
+                    "md": "de $z$ seulement"
+                  },
+                  {
+                    "id": "d",
+                    "md": "d'aucune variable"
+                  }
+                ],
+                "answer": "b",
+                "explanation": "Principe de Curie : les invariances de la source se retrouvent dans le champ, il ne reste que la dépendance en $\\rho$."
+              },
+              "origin": "added"
+            },
+            {
+              "type": "heading",
+              "text": "Topographie du champ magnétique",
+              "origin": "source"
+            },
+            {
+              "type": "definition",
+              "title": "Ligne de champ",
+              "md": "Une **ligne de champ** est une courbe **tangente** au champ en chacun de ses points et **orientée** dans son sens.",
+              "origin": "source"
+            },
+            {
+              "type": "figure",
+              "src": "/figures/electromagnetique/ch01-lignes-de-champ.svg",
+              "alt": "À gauche, lignes de champ autour d'un aimant droit N–S ; à droite, cercles concentriques autour d'un fil vertical parcouru par I.",
+              "caption": "Figure 8 — Lignes de champ d'un aimant droit et d'un fil rectiligne",
+              "origin": "source"
+            },
+            {
+              "type": "remark",
+              "md": "Autour d'un fil, les lignes de champ sont des **cercles fermés** centrés sur le fil : c'est le résultat $\\vec B\\propto\\vec e_\\varphi$ de la leçon précédente. Les lignes de $\\vec B$ ne partent pas d'un point et n'y aboutissent pas, contrairement à celles de $\\vec E$ qui partent des charges positives.",
+              "origin": "added"
+            },
+            {
+              "type": "definition",
+              "title": "Tube de champ",
+              "md": "Un **tube de champ** est l'ensemble des lignes de champ qui s'appuient sur un **contour fermé**.",
+              "origin": "source"
+            },
+            {
+              "type": "figure",
+              "src": "/figures/electromagnetique/ch01-tube-de-champ.svg",
+              "alt": "Tube de champ délimité par des lignes de champ s'appuyant sur un contour fermé, de sections S1 et S2.",
+              "caption": "Figure 9 — Tube de champ : toutes les lignes de champ s'appuyant sur un contour fermé",
+              "origin": "source"
+            },
+            {
+              "type": "checkpoint",
+              "question": {
+                "kind": "true_false",
+                "prompt": "Une ligne de champ est perpendiculaire au champ en chacun de ses points.",
+                "answer": false,
+                "explanation": "Faux : elle est **tangente** au champ et orientée dans son sens."
+              },
+              "origin": "added"
+            }
+          ],
+          "quiz": [
+            {
+              "kind": "true_false",
+              "prompt": "D'après le principe de Curie, le champ a au moins les invariances de la distribution qui le crée.",
+              "answer": true,
+              "explanation": "Vrai : c'est l'énoncé du principe de Curie appliqué aux invariances."
+            },
+            {
+              "kind": "matching",
+              "prompt": "Associez chaque notion à sa définition.",
+              "pairs": [
+                {
+                  "left": "Ligne de champ",
+                  "right": "Courbe tangente au champ, orientée dans son sens"
+                },
+                {
+                  "left": "Tube de champ",
+                  "right": "Lignes de champ s'appuyant sur un contour fermé"
+                },
+                {
+                  "left": "Principe de Curie",
+                  "right": "Le champ a les invariances de sa source"
+                }
+              ],
+              "explanation": "Définitions du cours (§ invariance et topographie)."
+            },
+            {
+              "kind": "mcq",
+              "prompt": "Les lignes de champ d'un fil rectiligne infini sont :",
+              "options": [
+                {
+                  "id": "a",
+                  "md": "des droites radiales"
+                },
+                {
+                  "id": "b",
+                  "md": "des cercles centrés sur le fil"
+                },
+                {
+                  "id": "c",
+                  "md": "des droites parallèles au fil"
+                },
+                {
+                  "id": "d",
+                  "md": "des hélices"
+                }
+              ],
+              "answer": "b",
+              "explanation": "$\\vec B$ est selon $\\vec e_\\varphi$ : les lignes sont des cercles dans les plans perpendiculaires au fil, centrés sur lui."
+            },
+            {
+              "kind": "true_false",
+              "prompt": "Pour une distribution invariante par rotation autour de $Oz$, le champ peut dépendre de $\\varphi$.",
+              "answer": false,
+              "explanation": "Faux : l'invariance par rotation de la source impose, par le principe de Curie, que $B$ ne dépende pas de $\\varphi$."
+            }
+          ]
+        },
+        {
+          "slug": "symetries-et-antisymetries",
+          "title": "Symétries et antisymétries",
+          "number": "1.2.4",
+          "estimatedMinutes": 9,
+          "summary": "Comportement de $\\vec B$ par rapport aux plans de symétrie et d'antisymétrie des courants : $\\vec B$ est un pseudo-vecteur.",
+          "blocks": [
+            {
+              "type": "heading",
+              "text": "Plan de symétrie des courants",
+              "origin": "source"
+            },
+            {
+              "type": "figure",
+              "src": "/figures/electromagnetique/ch01-plan-symetrie.svg",
+              "alt": "Deux spires images l'une de l'autre dans le plan πs (courants symétriques : l'une tourne dans le sens horaire, l'autre dans le sens trigonométrique) ; B(M) entre dans la page, B(M') en sort.",
+              "caption": "Figure 10 — Plan de symétrie $\\pi_s$ : le champ en $M'$ est l'opposé du symétrique du champ en $M$",
+              "origin": "source"
+            },
+            {
+              "type": "theorem",
+              "kind": "propriete",
+              "title": "Plan de symétrie $\\pi_s$",
+              "md": "Si $\\pi_s$ est un plan de symétrie de la distribution de courants et $M'=\\operatorname{sym}_{\\pi_s}(M)$, alors\n$$\\boxed{\\vec B(M')=-\\operatorname{sym}_{\\pi_s}\\big(\\vec B(M)\\big).}$$\nConséquences :\n\n- $\\vec B$ n'est **pas un vrai vecteur** (c'est un **pseudo-vecteur**, ou vecteur axial) ;\n- en un point $M$ **du** plan de symétrie, le champ magnétique est **perpendiculaire** à ce plan.",
+              "origin": "source"
+            },
+            {
+              "type": "intuition",
+              "md": "Le « moins » vient du produit vectoriel de Biot et Savart : dans un miroir, le sens de rotation de la main droite s'inverse. Le symétrique d'un courant qui tourne dans un sens est un courant qui tourne dans l'autre sens vu du même côté ; le champ qui en résulte doit donc être retourné.",
+              "origin": "added"
+            },
+            {
+              "type": "checkpoint",
+              "question": {
+                "kind": "mcq",
+                "prompt": "En un point $M$ appartenant à un plan de **symétrie** des courants, $\\vec B(M)$ est :",
+                "options": [
+                  {
+                    "id": "a",
+                    "md": "contenu dans ce plan"
+                  },
+                  {
+                    "id": "b",
+                    "md": "perpendiculaire à ce plan"
+                  },
+                  {
+                    "id": "c",
+                    "md": "forcément nul"
+                  },
+                  {
+                    "id": "d",
+                    "md": "quelconque"
+                  }
+                ],
+                "answer": "b",
+                "explanation": "Pour $M\\in\\pi_s$, $M'=M$ donc $\\vec B(M)=-\\operatorname{sym}(\\vec B(M))$ : seule la composante normale au plan vérifie cela."
+              },
+              "origin": "added"
+            },
+            {
+              "type": "heading",
+              "text": "Plan d'antisymétrie des courants",
+              "origin": "source"
+            },
+            {
+              "type": "figure",
+              "src": "/figures/electromagnetique/ch01-plan-antisymetrie.svg",
+              "alt": "Deux spires de part et d'autre du plan πa, toutes deux parcourues dans le sens trigonométrique (courants antisymétriques) ; B(M) et B(M') sortent tous deux de la page.",
+              "caption": "Figure 11 — Plan d'antisymétrie $\\pi_a$ : le champ en $M'$ est le symétrique du champ en $M$",
+              "origin": "source"
+            },
+            {
+              "type": "theorem",
+              "kind": "propriete",
+              "title": "Plan d'antisymétrie $\\pi_a$",
+              "md": "Si $\\pi_a$ est un plan d'antisymétrie des courants (le symétrique de chaque courant est le courant opposé), alors\n$$\\boxed{\\vec B(M')=\\operatorname{sym}_{\\pi_a}\\big(\\vec B(M)\\big).}$$\nEn un point $M$ **du** plan d'antisymétrie, le champ magnétique **appartient** à ce plan.",
+              "origin": "source"
+            },
+            {
+              "type": "checkpoint",
+              "question": {
+                "kind": "true_false",
+                "prompt": "En un point d'un plan d'antisymétrie des courants, $\\vec B$ appartient à ce plan.",
+                "answer": true,
+                "explanation": "Vrai : pour $M\\in\\pi_a$, $\\vec B(M)=\\operatorname{sym}(\\vec B(M))$, donc $\\vec B$ est contenu dans le plan."
+              },
+              "origin": "added"
+            },
+            {
+              "type": "heading",
+              "text": "Exemples",
+              "origin": "source"
+            },
+            {
+              "type": "figure",
+              "src": "/figures/electromagnetique/ch01-spire-axe.svg",
+              "alt": "Spire circulaire parcourue par I dans le plan (e_x, e_y) ; point M sur l'axe z avec B(M) selon e_z.",
+              "caption": "Figure 12 — Spire circulaire : sur l'axe, le champ est porté par e_z",
+              "origin": "source"
+            },
+            {
+              "type": "example",
+              "title": "Champ d'une spire sur son axe",
+              "md": "Pour un point $M$ de l'axe de la spire, les plans $(M,\\vec e_x,\\vec e_z)$ et $(M,\\vec e_y,\\vec e_z)$ sont des plans d'**antisymétrie** des courants. Le champ appartient à ces deux plans, donc à leur intersection, l'axe :\n$$\\vec B(M)=B(M)\\,\\vec e_z.$$",
+              "origin": "source"
+            },
+            {
+              "type": "figure",
+              "src": "/figures/electromagnetique/ch01-cylindre-infini.svg",
+              "alt": "Cylindre infini parcouru par des courants parallèles à l'axe ; point M à l'extérieur avec la base e_ρ, e_φ, e_z.",
+              "caption": "Figure 13 — Cylindre infini parcouru par des courants axiaux",
+              "origin": "source"
+            },
+            {
+              "type": "example",
+              "title": "Champ d'un cylindre de longueur infinie",
+              "md": "Pour tout point $M$, le plan $(M,\\vec e_\\rho,\\vec e_z)$ contient l'axe : c'est un plan de **symétrie** des courants. Le champ lui est perpendiculaire :\n$$\\vec B(M)=B(M)\\,\\vec e_\\varphi.$$",
+              "origin": "source"
+            },
+            {
+              "type": "remark",
+              "md": "Le **sens** du champ magnétique est donné par la **règle de la main droite** : le pouce dans le sens du courant, les doigts s'enroulent dans le sens de $\\vec B$.",
+              "origin": "source"
+            }
+          ],
+          "quiz": [
+            {
+              "kind": "mcq",
+              "prompt": "Pour un plan de symétrie $\\pi_s$ des courants, la relation correcte est :",
+              "options": [
+                {
+                  "id": "a",
+                  "md": "$\\vec B(M')=\\operatorname{sym}(\\vec B(M))$"
+                },
+                {
+                  "id": "b",
+                  "md": "$\\vec B(M')=-\\operatorname{sym}(\\vec B(M))$"
+                },
+                {
+                  "id": "c",
+                  "md": "$\\vec B(M')=\\vec B(M)$"
+                },
+                {
+                  "id": "d",
+                  "md": "$\\vec B(M')=-\\vec B(M)$"
+                }
+              ],
+              "answer": "b",
+              "explanation": "$\\vec B$ est un pseudo-vecteur : par rapport à un plan de symétrie des courants, il se transforme en l'opposé du symétrique."
+            },
+            {
+              "kind": "matching",
+              "prompt": "Associez chaque situation à la direction de $\\vec B$ en $M$.",
+              "pairs": [
+                {
+                  "left": "$M$ sur un plan de symétrie",
+                  "right": "$\\vec B$ perpendiculaire au plan"
+                },
+                {
+                  "left": "$M$ sur un plan d'antisymétrie",
+                  "right": "$\\vec B$ contenu dans le plan"
+                },
+                {
+                  "left": "$M$ sur l'axe d'une spire",
+                  "right": "$\\vec B$ selon $\\vec e_z$"
+                },
+                {
+                  "left": "$M$ près d'un cylindre infini à courants axiaux",
+                  "right": "$\\vec B$ selon $\\vec e_\\varphi$"
+                }
+              ],
+              "explanation": "Ce sont les règles et les deux exemples du cours."
+            },
+            {
+              "kind": "true_false",
+              "prompt": "Le champ magnétique est un vrai vecteur (vecteur polaire), comme le champ électrique.",
+              "answer": false,
+              "explanation": "Faux : $\\vec B$ est un **pseudo-vecteur** (vecteur axial), d'où le signe moins pour les plans de symétrie."
+            },
+            {
+              "kind": "mcq",
+              "prompt": "Pour un cylindre infini parcouru par des courants parallèles à son axe, le plan $(M,\\vec e_\\rho,\\vec e_z)$ est :",
+              "options": [
+                {
+                  "id": "a",
+                  "md": "un plan d'antisymétrie"
+                },
+                {
+                  "id": "b",
+                  "md": "un plan de symétrie"
+                },
+                {
+                  "id": "c",
+                  "md": "ni l'un ni l'autre"
+                },
+                {
+                  "id": "d",
+                  "md": "les deux à la fois"
+                }
+              ],
+              "answer": "b",
+              "explanation": "Il contient l'axe et donc les courants (parallèles à $\\vec e_z$) : c'est un plan de symétrie, et $\\vec B\\perp$ ce plan, soit $\\vec B\\parallel\\vec e_\\varphi$."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "theoreme-d-ampere",
+      "title": "Théorème d'Ampère",
+      "number": "1.3",
+      "lessons": [
+        {
+          "slug": "enonce-du-theoreme-d-ampere",
+          "title": "Énoncé du théorème d'Ampère",
+          "number": "1.3.1",
+          "estimatedMinutes": 7,
+          "summary": "La circulation de $\\vec B$ sur un contour fermé vaut $\\mu_0 I_{\\text{int}}$ ; la méthode en quatre étapes, appliquée au fil infini.",
+          "blocks": [
+            {
+              "type": "theorem",
+              "kind": "theoreme",
+              "title": "Théorème d'Ampère",
+              "md": "La circulation du champ magnétique le long d'une courbe fermée quelconque $C$ est égale au produit de $\\mu_0$ par l'intensité du courant **enlacé** par $C$ :\n$$\\boxed{\\oint_C\\vec B\\cdot\\mathrm{d}\\vec\\ell=\\mu_0\\,I_{\\text{int}}.}$$",
+              "origin": "source"
+            },
+            {
+              "type": "remark",
+              "md": "**Signe des courants enlacés.** On oriente le contour $C$ ; un courant compte positivement s'il traverse la surface qui s'appuie sur $C$ dans le sens donné par la règle de la main droite (doigts selon le sens de parcours de $C$, pouce selon le courant), négativement sinon. Un courant qui n'est pas enlacé ne compte pas.",
+              "origin": "added"
+            },
+            {
+              "type": "intuition",
+              "md": "Le théorème d'Ampère joue pour $\\vec B$ le rôle que le théorème de Gauss joue pour $\\vec E$ : quand la symétrie est forte, on choisit un contour sur lequel $\\vec B$ est constant et tangent (ou perpendiculaire), et l'intégrale devient un simple produit.",
+              "origin": "added"
+            },
+            {
+              "type": "checkpoint",
+              "question": {
+                "kind": "mcq",
+                "prompt": "Un contour fermé enlace un fil parcouru par $3\\ \\text{A}$ dans le sens positif et un fil parcouru par $1\\ \\text{A}$ dans le sens négatif. $\\oint\\vec B\\cdot\\mathrm{d}\\vec\\ell$ vaut :",
+                "options": [
+                  {
+                    "id": "a",
+                    "md": "$4\\mu_0$"
+                  },
+                  {
+                    "id": "b",
+                    "md": "$2\\mu_0$"
+                  },
+                  {
+                    "id": "c",
+                    "md": "$3\\mu_0$"
+                  },
+                  {
+                    "id": "d",
+                    "md": "$0$"
+                  }
+                ],
+                "answer": "b",
+                "explanation": "$I_{\\text{int}}=3-1=2\\ \\text{A}$ (courants comptés algébriquement), donc la circulation vaut $2\\mu_0$."
+              },
+              "origin": "added"
+            },
+            {
+              "type": "theorem",
+              "kind": "propriete",
+              "title": "Procédure d'application",
+              "md": "1. **Déterminer la direction de $\\vec B$** (plans de symétrie / d'antisymétrie) ;\n2. **Étudier les invariances** (principe de Curie) ;\n3. **Choisir le contour d'Ampère** adapté ;\n4. **Exprimer** le champ magnétique.",
+              "origin": "source"
+            },
+            {
+              "type": "example",
+              "title": "Retrouver le champ d'un fil infini",
+              "md": "Appliquer le théorème d'Ampère à un fil rectiligne infini parcouru par $I$.",
+              "origin": "added",
+              "steps": [
+                {
+                  "md": "**Direction :** tout plan contenant le fil et $M$ est un plan de symétrie, donc $\\vec B=B\\,\\vec e_\\varphi$."
+                },
+                {
+                  "md": "**Invariances :** translation selon $z$ et rotation autour du fil, donc $B=B(\\rho)$."
+                },
+                {
+                  "md": "**Contour :** un cercle de rayon $\\rho$ centré sur le fil, orienté selon $\\vec e_\\varphi$ ; $\\vec B$ y est tangent et de norme constante."
+                },
+                {
+                  "md": "**Expression :** $\\oint\\vec B\\cdot\\mathrm{d}\\vec\\ell=B(\\rho)\\,2\\pi\\rho=\\mu_0 I$, d'où $\\vec B=\\dfrac{\\mu_0I}{2\\pi\\rho}\\vec e_\\varphi$ — le même résultat qu'avec Biot et Savart, en trois lignes."
+                }
+              ]
+            },
+            {
+              "type": "checkpoint",
+              "question": {
+                "kind": "mcq",
+                "prompt": "Sur un cercle de rayon $\\rho$ centré sur un fil, $\\oint\\vec B\\cdot\\mathrm{d}\\vec\\ell$ vaut :",
+                "options": [
+                  {
+                    "id": "a",
+                    "md": "$B\\,\\pi\\rho^2$"
+                  },
+                  {
+                    "id": "b",
+                    "md": "$B\\,2\\pi\\rho$"
+                  },
+                  {
+                    "id": "c",
+                    "md": "$B\\,\\rho$"
+                  },
+                  {
+                    "id": "d",
+                    "md": "$0$"
+                  }
+                ],
+                "answer": "b",
+                "explanation": "$\\vec B$ est tangent et de norme constante sur le cercle : la circulation vaut $B$ fois la longueur $2\\pi\\rho$."
+              },
+              "origin": "added"
+            }
+          ],
+          "quiz": [
+            {
+              "kind": "true_false",
+              "prompt": "Le théorème d'Ampère fait intervenir tous les courants de l'espace, même ceux que le contour n'enlace pas.",
+              "answer": false,
+              "explanation": "Faux : seul le courant **enlacé** $I_{\\text{int}}$ intervient dans la circulation (même si tous les courants contribuent au champ $\\vec B$ lui-même)."
+            },
+            {
+              "kind": "ordering",
+              "prompt": "Remettez dans l'ordre la procédure d'application du théorème d'Ampère.",
+              "items": [
+                "Déterminer la direction de $\\vec B$",
+                "Étudier les invariances",
+                "Choisir le contour d'Ampère",
+                "Exprimer le champ"
+              ],
+              "explanation": "C'est la procédure du cours."
+            },
+            {
+              "kind": "mcq",
+              "prompt": "Le théorème d'Ampère s'écrit :",
+              "options": [
+                {
+                  "id": "a",
+                  "md": "$\\oint_C\\vec B\\cdot\\mathrm{d}\\vec\\ell=\\mu_0 I_{\\text{int}}$"
+                },
+                {
+                  "id": "b",
+                  "md": "$\\oint\\!\\!\\oint_S\\vec B\\cdot\\mathrm{d}\\vec S=\\mu_0 I_{\\text{int}}$"
+                },
+                {
+                  "id": "c",
+                  "md": "$\\oint_C\\vec B\\cdot\\mathrm{d}\\vec\\ell=I_{\\text{int}}/\\mu_0$"
+                },
+                {
+                  "id": "d",
+                  "md": "$\\oint_C\\vec B\\cdot\\mathrm{d}\\vec\\ell=0$"
+                }
+              ],
+              "answer": "a",
+              "explanation": "C'est une **circulation** sur un contour fermé, égale à $\\mu_0$ fois le courant enlacé."
+            },
+            {
+              "kind": "fill_blank",
+              "prompt": "Un contour enlace 10 spires d'un bobinage parcouru par $I=0{,}5\\ \\text{A}$, toutes dans le même sens. La circulation de $\\vec B$ vaut ___ $\\mu_0$ (en SI).",
+              "answerType": "number",
+              "accepted": [
+                "5"
+              ],
+              "explanation": "$I_{\\text{int}}=10\\times0{,}5=5\\ \\text{A}$, donc $\\oint\\vec B\\cdot\\mathrm{d}\\vec\\ell=5\\mu_0$."
+            }
+          ]
+        },
+        {
+          "slug": "champ-d-un-solenoide-infini",
+          "title": "Champ d'un solénoïde infini",
+          "number": "1.3.2",
+          "estimatedMinutes": 10,
+          "summary": "Application du théorème d'Ampère : champ nul à l'extérieur, uniforme à l'intérieur, $\\vec B_{\\text{int}}=\\mu_0 nI\\,\\vec e_z$.",
+          "blocks": [
+            {
+              "type": "text",
+              "md": "Un **solénoïde** est un enroulement de spires jointives, régulièrement réparties le long d'un axe $Oz$, toutes parcourues par le même courant $I$. On note $n$ le **nombre de spires par unité de longueur**. On le suppose de longueur infinie.",
+              "origin": "source"
+            },
+            {
+              "type": "figure",
+              "src": "/figures/electromagnetique/ch01-solenoide.svg",
+              "alt": "Solénoïde : spires régulièrement enroulées autour de l'axe Oz, parcourues par le courant I.",
+              "caption": "Figure 14 — Solénoïde de longueur infinie d'axe Oz",
+              "origin": "source"
+            },
+            {
+              "type": "heading",
+              "text": "Direction de B",
+              "origin": "source"
+            },
+            {
+              "type": "text",
+              "md": "Pour tout point $M$, le plan $(M,\\vec e_r,\\vec e_\\varphi)$, perpendiculaire à l'axe, est un plan de **symétrie** des courants (les spires sont dans ces plans). Le champ lui est perpendiculaire :\n$$\\vec B(M)=B(M)\\,\\vec e_z.$$",
+              "origin": "source"
+            },
+            {
+              "type": "heading",
+              "text": "Invariances",
+              "origin": "source"
+            },
+            {
+              "type": "text",
+              "md": "La distribution est invariante par translation selon $z$ et par rotation autour de $Oz$ : elle ne dépend que de $r$. D'après le principe de Curie,\n$$\\vec B=B(r)\\,\\vec e_z.$$",
+              "origin": "source"
+            },
+            {
+              "type": "heading",
+              "text": "Contours d'Ampère",
+              "origin": "source"
+            },
+            {
+              "type": "figure",
+              "src": "/figures/electromagnetique/ch01-contours-ampere.svg",
+              "alt": "Coupe du solénoïde : rangées de spires en haut et en bas de l'axe ; rectangle Cont1 entièrement extérieur, Cont2 entièrement intérieur, Cont3 à cheval sur une rangée de spires.",
+              "caption": "Figure 15 — Les trois contours rectangulaires utilisés : à l'extérieur, à l'intérieur et à cheval sur l'enroulement",
+              "origin": "source"
+            },
+            {
+              "type": "proof",
+              "title": "Champ extérieur, puis intérieur",
+              "steps": [
+                {
+                  "md": "**Contour 1 (extérieur) :** il n'enlace aucun courant, donc $\\oint_{\\text{Cont1}}\\vec B\\cdot\\mathrm{d}\\vec\\ell=0$. Les côtés radiaux ne comptent pas ($\\vec B\\perp\\mathrm{d}\\vec\\ell$) : $B_1\\,AB+0-B_2\\,CD+0=0$."
+                },
+                {
+                  "md": "Comme $AB=CD$, $B_1=B_2$ : le champ extérieur est le même à toute distance. Il est donc égal à sa valeur à l'infini, nulle : $\\vec B_{\\text{ext}}=\\vec 0$.",
+                  "why": "$B_1=B_2=\\dots=B(r\\to\\infty)=0$."
+                },
+                {
+                  "md": "**Contour 2 (intérieur) :** il n'enlace pas non plus de courant, d'où $B_1=B_2$ entre deux distances quelconques à l'axe : **le champ est uniforme à l'intérieur** du solénoïde."
+                },
+                {
+                  "md": "**Contour 3 (à cheval) :** il enlace $N_3=n\\,A''B''$ spires : $\\oint_{\\text{Cont3}}\\vec B\\cdot\\mathrm{d}\\vec\\ell=\\mu_0N_3I=\\mu_0nI\\,A''B''$."
+                },
+                {
+                  "md": "Côté intérieur : $B_{\\text{int}}\\,A''B''$ ; côtés radiaux : $0$ ; côté extérieur : $B_{\\text{ext}}\\,C''D''=0$. Donc $B_{\\text{int}}\\,A''B''=\\mu_0nI\\,A''B''$."
+                }
+              ],
+              "origin": "source"
+            },
+            {
+              "type": "theorem",
+              "kind": "propriete",
+              "title": "Champ d'un solénoïde infini",
+              "md": "$$\\boxed{\\vec B_{\\text{int}}=\\mu_0\\,n\\,I\\,\\vec e_z\\qquad\\vec B_{\\text{ext}}=\\vec 0}$$\nCe résultat est valable en **tout point** de l'intérieur du solénoïde.",
+              "origin": "source"
+            },
+            {
+              "type": "remark",
+              "md": "Ce résultat est en accord avec le calcul direct par la loi de Biot et Savart, mais ce dernier ne donne l'expression que **sur l'axe**. Le théorème d'Ampère donne le champ partout à l'intérieur. D'autres exemples sont traités en TD.",
+              "origin": "source"
+            },
+            {
+              "type": "checkpoint",
+              "question": {
+                "kind": "true_false",
+                "prompt": "Le champ à l'intérieur d'un solénoïde infini est plus intense près des spires que sur l'axe.",
+                "answer": false,
+                "explanation": "Faux : le contour 2 montre que le champ est **uniforme** à l'intérieur : il a la même valeur $\\mu_0nI$ partout."
+              },
+              "origin": "added"
+            },
+            {
+              "type": "simulation",
+              "scene": "magnetic-field",
+              "params": {
+                "shape": "solenoid"
+              },
+              "caption": "Change I et le nombre de spires par mètre : le champ intérieur reste uniforme et vaut μ0 n I.",
+              "origin": "added"
+            },
+            {
+              "type": "example",
+              "title": "Application numérique",
+              "md": "Un solénoïde long comporte $1000$ spires par mètre et est parcouru par $I=2\\ \\text{A}$. Calculer $B_{\\text{int}}$.",
+              "origin": "added",
+              "steps": [
+                {
+                  "md": "$B_{\\text{int}}=\\mu_0nI=4\\pi\\times10^{-7}\\times1000\\times2$."
+                },
+                {
+                  "md": "$B_{\\text{int}}\\approx2{,}5\\times10^{-3}\\ \\text{T}=2{,}5\\ \\text{mT}$."
+                }
+              ]
+            },
+            {
+              "type": "checkpoint",
+              "question": {
+                "kind": "fill_blank",
+                "prompt": "Un solénoïde a $n=500$ spires/m. Pour obtenir $B_{\\text{int}}=2\\pi\\times10^{-4}\\ \\text{T}$, il faut $I=$ ___ A.",
+                "answerType": "number",
+                "accepted": [
+                  "1"
+                ],
+                "explanation": "$I=\\dfrac{B}{\\mu_0 n}=\\dfrac{2\\pi\\times10^{-4}}{4\\pi\\times10^{-7}\\times500}=\\dfrac{2\\times10^{-4}}{2\\times10^{-4}}=1\\ \\text{A}$."
+              },
+              "origin": "added"
+            }
+          ],
+          "quiz": [
+            {
+              "kind": "mcq",
+              "prompt": "À l'extérieur d'un solénoïde infini, le champ magnétique est :",
+              "options": [
+                {
+                  "id": "a",
+                  "md": "$\\mu_0nI$"
+                },
+                {
+                  "id": "b",
+                  "md": "$\\mu_0nI/2$"
+                },
+                {
+                  "id": "c",
+                  "md": "nul"
+                },
+                {
+                  "id": "d",
+                  "md": "en $1/r$"
+                }
+              ],
+              "answer": "c",
+              "explanation": "Le contour 1 montre que $B$ extérieur est constant ; il vaut donc sa limite à l'infini, nulle."
+            },
+            {
+              "kind": "matching",
+              "prompt": "Associez chaque contour d'Ampère à ce qu'il permet de montrer.",
+              "pairs": [
+                {
+                  "left": "Contour entièrement extérieur",
+                  "right": "$\\vec B_{\\text{ext}}=\\vec 0$"
+                },
+                {
+                  "left": "Contour entièrement intérieur",
+                  "right": "$\\vec B$ uniforme à l'intérieur"
+                },
+                {
+                  "left": "Contour à cheval sur l'enroulement",
+                  "right": "$B_{\\text{int}}=\\mu_0nI$"
+                }
+              ],
+              "explanation": "C'est la démarche du cours, contour par contour."
+            },
+            {
+              "kind": "true_false",
+              "prompt": "Le champ d'un solénoïde infini est dirigé selon son axe.",
+              "answer": true,
+              "explanation": "Vrai : les plans perpendiculaires à l'axe sont des plans de symétrie, donc $\\vec B=B\\vec e_z$."
+            },
+            {
+              "kind": "fill_blank",
+              "prompt": "On double le nombre de spires par mètre d'un solénoïde sans changer $I$. Le champ intérieur est multiplié par ___.",
+              "answerType": "number",
+              "accepted": [
+                "2"
+              ],
+              "explanation": "$B_{\\text{int}}=\\mu_0nI$ est proportionnel à $n$."
+            },
+            {
+              "kind": "mcq",
+              "prompt": "Pourquoi les côtés radiaux des contours rectangulaires ne contribuent-ils pas à la circulation ?",
+              "options": [
+                {
+                  "id": "a",
+                  "md": "Parce que $\\vec B$ y est nul"
+                },
+                {
+                  "id": "b",
+                  "md": "Parce que $\\vec B$ (selon $\\vec e_z$) est perpendiculaire à $\\mathrm{d}\\vec\\ell$"
+                },
+                {
+                  "id": "c",
+                  "md": "Parce qu'ils sont très courts"
+                },
+                {
+                  "id": "d",
+                  "md": "Parce qu'ils sont à l'infini"
+                }
+              ],
+              "answer": "b",
+              "explanation": "$\\vec B=B\\vec e_z$ et ces côtés sont radiaux : $\\vec B\\cdot\\mathrm{d}\\vec\\ell=0$."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "formulation-locale",
+      "title": "Formulation locale de la magnétostatique",
+      "number": "1.4",
+      "lessons": [
+        {
+          "slug": "divergence-nulle-et-conservation-du-flux",
+          "title": "Divergence nulle et conservation du flux",
+          "number": "1.4.1",
+          "estimatedMinutes": 10,
+          "summary": "La propriété fondamentale $\\operatorname{div}\\vec B=0$, le flux nul à travers toute surface fermée et la conservation du flux le long d'un tube de champ.",
+          "blocks": [
+            {
+              "type": "heading",
+              "text": "Propriété fondamentale : div B = 0",
+              "origin": "source"
+            },
+            {
+              "type": "text",
+              "md": "Considérons un fil de forme quelconque parcouru par un courant $I$. Le champ élémentaire créé en $M$ par un élément $\\mathrm{d}\\vec\\ell$ est\n$$\\mathrm{d}\\vec B=\\frac{\\mu_0}{4\\pi}\\,\\frac{I\\,\\mathrm{d}\\vec\\ell\\wedge\\vec r}{r^3},\\qquad\\vec r=\\overrightarrow{PM}.$$\nOn montre d'abord que $\\operatorname{div}(\\mathrm{d}\\vec B)=0$, puis on somme sur tout le fil.",
+              "origin": "source"
+            },
+            {
+              "type": "proof",
+              "title": "Démonstration de div(dB) = 0",
+              "steps": [
+                {
+                  "md": "On prend l'axe $Oz$ selon $\\mathrm{d}\\vec\\ell$ : $\\mathrm{d}\\vec\\ell=\\mathrm{d}\\ell\\,\\vec e_z$ et $\\vec r=x\\vec e_x+y\\vec e_y+z\\vec e_z$, $r^3=(x^2+y^2+z^2)^{3/2}$."
+                },
+                {
+                  "md": "$\\mathrm{d}\\vec\\ell\\wedge\\vec r=\\mathrm{d}\\ell\\,(x\\vec e_y-y\\vec e_x)$, donc $\\mathrm{d}\\vec B=\\dfrac{\\mu_0I}{4\\pi}\\,\\dfrac{\\mathrm{d}\\ell\\,(x\\vec e_y-y\\vec e_x)}{r^3}=\\mathrm{d} B_x\\vec e_x+\\mathrm{d} B_y\\vec e_y$ et $\\mathrm{d} B_z=0$."
+                },
+                {
+                  "md": "$\\dfrac{\\partial(\\mathrm{d} B_x)}{\\partial x}=-\\dfrac{\\mu_0I\\,\\mathrm{d}\\ell\\,y}{4\\pi}\\,\\dfrac{\\partial}{\\partial x}\\big((x^2+y^2+z^2)^{-3/2}\\big)=\\dfrac{3\\mu_0I\\,\\mathrm{d}\\ell\\,xy}{4\\pi r^5}$."
+                },
+                {
+                  "md": "Par analogie, $\\dfrac{\\partial(\\mathrm{d} B_y)}{\\partial y}=-\\dfrac{3\\mu_0I\\,\\mathrm{d}\\ell\\,xy}{4\\pi r^5}$, et $\\dfrac{\\partial(\\mathrm{d} B_z)}{\\partial z}=0$.",
+                  "why": "Le cours écrit $\\partial B_y/\\partial x$ : il s'agit bien de la dérivée par rapport à $y$."
+                },
+                {
+                  "md": "$\\operatorname{div}(\\mathrm{d}\\vec B)=\\dfrac{\\partial(\\mathrm{d} B_x)}{\\partial x}+\\dfrac{\\partial(\\mathrm{d} B_y)}{\\partial y}+\\dfrac{\\partial(\\mathrm{d} B_z)}{\\partial z}=0$."
+                },
+                {
+                  "md": "Le champ du fil est la somme des champs élémentaires et la divergence est **linéaire** : $\\operatorname{div}\\vec B=\\operatorname{div}\\!\\displaystyle\\int_{\\text{fil}}\\mathrm{d}\\vec B=\\int_{\\text{fil}}\\operatorname{div}(\\mathrm{d}\\vec B)=0$."
+                }
+              ],
+              "origin": "source"
+            },
+            {
+              "type": "theorem",
+              "kind": "theoreme",
+              "title": "Propriété fondamentale du champ magnétique",
+              "md": "$$\\boxed{\\operatorname{div}\\vec B=0}$$",
+              "origin": "source"
+            },
+            {
+              "type": "example",
+              "title": "Vérification sur le fil infini",
+              "md": "Pour le fil rectiligne infini, $\\vec B=\\dfrac{\\mu_0I}{2\\pi\\rho}\\vec e_\\varphi$ : $B_\\rho=0$, $B_z=0$ et $B_\\varphi=\\dfrac{\\mu_0I}{2\\pi\\rho}$. En coordonnées cylindriques,\n$$\\operatorname{div}\\vec B=\\frac1\\rho\\frac{\\partial(\\rho B_\\rho)}{\\partial\\rho}+\\frac1\\rho\\frac{\\partial B_\\varphi}{\\partial\\varphi}+\\frac{\\partial B_z}{\\partial z}=0,$$\ncar $B_\\varphi$ ne dépend pas de $\\varphi$. On vérifie bien $\\operatorname{div}\\vec B=0$.",
+              "origin": "source"
+            },
+            {
+              "type": "remark",
+              "md": "Le cours écrit le terme central $\\dfrac{\\partial B_\\varphi}{\\partial\\varphi}$ sans le facteur $\\dfrac1\\rho$ ; la formule correcte de la divergence cylindrique comporte ce facteur. Le résultat (nul) ne change pas.",
+              "origin": "added"
+            },
+            {
+              "type": "checkpoint",
+              "question": {
+                "kind": "true_false",
+                "prompt": "$\\operatorname{div}\\vec B=0$ est vrai seulement pour un fil rectiligne.",
+                "answer": false,
+                "explanation": "Faux : la démonstration vaut pour un fil de forme **quelconque**, et donc pour toute distribution de courants. Le fil infini sert seulement de vérification."
+              },
+              "origin": "added"
+            },
+            {
+              "type": "heading",
+              "text": "Conservation du flux magnétique",
+              "origin": "source"
+            },
+            {
+              "type": "text",
+              "md": "Soit une surface fermée $S$ délimitant un volume $V$. Comme $\\operatorname{div}\\vec B=0$, le théorème de Green–Ostrogradski donne\n$$\\oint\\!\\!\\oint_S\\vec B\\cdot\\mathrm{d}\\vec S=\\iiint_V\\operatorname{div}\\vec B\\,\\mathrm{d}\\tau=0.$$",
+              "origin": "source"
+            },
+            {
+              "type": "theorem",
+              "kind": "propriete",
+              "title": "Flux conservatif",
+              "md": "Le flux du champ magnétique à travers **toute surface fermée** est **nul**.",
+              "origin": "source"
+            },
+            {
+              "type": "figure",
+              "src": "/figures/electromagnetique/ch01-tube-de-champ.svg",
+              "alt": "Tube de champ fermé par deux sections S1 et S2, de normales n1 et n2, avec la surface latérale S_L et sa normale n_L.",
+              "caption": "Figure 16 — Surface fermée formée d'un tube de champ et de deux sections $S_1$ et $S_2$",
+              "origin": "source"
+            },
+            {
+              "type": "proof",
+              "title": "Conservation du flux le long d'un tube de champ",
+              "steps": [
+                {
+                  "md": "On ferme un tube de champ par deux sections $S_1$ et $S_2$ ; la surface fermée $\\Sigma=S_1\\cup S_L\\cup S_2$ a un flux nul : $\\displaystyle\\iint_{S_1}\\vec B_1\\cdot\\mathrm{d} S_1\\,\\vec n_1'+\\iint_{S_L}\\vec B\\cdot\\mathrm{d}\\vec S_L+\\iint_{S_2}\\vec B_2\\cdot\\mathrm{d} S_2\\,\\vec n_2=0$.",
+                  "why": "$\\vec n_1'=-\\vec n_1$ est la normale sortante sur $S_1$."
+                },
+                {
+                  "md": "Sur la surface latérale, les lignes de champ sont tangentes : $\\vec B\\perp\\mathrm{d}\\vec S_L$, donc $\\displaystyle\\iint_{S_L}\\vec B\\cdot\\mathrm{d}\\vec S_L=0$."
+                },
+                {
+                  "md": "Il reste $\\displaystyle-\\iint_{S_1}\\vec B_1\\cdot\\mathrm{d}\\vec S_1+\\iint_{S_2}\\vec B_2\\cdot\\mathrm{d}\\vec S_2=0$, soit $-\\phi_1+\\phi_2=0$."
+                }
+              ],
+              "origin": "source"
+            },
+            {
+              "type": "theorem",
+              "kind": "propriete",
+              "title": "Conservation du flux",
+              "md": "$$\\boxed{\\phi_1=\\phi_2}$$\nLe flux du champ magnétique **se conserve le long d'un tube de champ**. Comme $S_1>S_2$ sur la figure, on en déduit $B_1<B_2$ : le champ est d'autant plus intense que les lignes de champ se resserrent, et inversement.",
+              "origin": "source"
+            },
+            {
+              "type": "checkpoint",
+              "question": {
+                "kind": "fill_blank",
+                "prompt": "Dans un tube de champ, $B_1=0{,}2\\ \\text{T}$ sur une section $S_1=6\\ \\text{cm}^2$. Sur une section $S_2=2\\ \\text{cm}^2$ (champ uniforme et normal), $B_2=$ ___ T.",
+                "answerType": "number",
+                "accepted": [
+                  "0.6",
+                  "0,6"
+                ],
+                "explanation": "$\\phi_1=\\phi_2$ : $B_2=B_1S_1/S_2=0{,}2\\times3=0{,}6\\ \\text{T}$."
+              },
+              "origin": "added"
+            }
+          ],
+          "quiz": [
+            {
+              "kind": "mcq",
+              "prompt": "Que vaut le flux de $\\vec B$ à travers une sphère qui entoure complètement un aimant ?",
+              "options": [
+                {
+                  "id": "a",
+                  "md": "Il est positif (pôle nord)"
+                },
+                {
+                  "id": "b",
+                  "md": "Il est négatif"
+                },
+                {
+                  "id": "c",
+                  "md": "Il est nul"
+                },
+                {
+                  "id": "d",
+                  "md": "Il dépend du rayon de la sphère"
+                }
+              ],
+              "answer": "c",
+              "explanation": "$\\operatorname{div}\\vec B=0$ : le flux de $\\vec B$ à travers **toute** surface fermée est nul."
+            },
+            {
+              "kind": "true_false",
+              "prompt": "Les lignes de champ magnétique se resserrent là où le champ est le plus intense.",
+              "answer": true,
+              "explanation": "Vrai : le flux se conserve le long d'un tube, donc une section plus petite impose un champ plus grand."
+            },
+            {
+              "kind": "ordering",
+              "prompt": "Remettez dans l'ordre le raisonnement qui mène à $\\phi_1=\\phi_2$.",
+              "items": [
+                "$\\operatorname{div}\\vec B=0$",
+                "Flux nul à travers toute surface fermée",
+                "Flux latéral nul (lignes tangentes)",
+                "$\\phi_1=\\phi_2$ le long du tube"
+              ],
+              "explanation": "Propriété locale, puis forme intégrale, puis application au tube de champ."
+            },
+            {
+              "kind": "mcq",
+              "prompt": "Pour $\\mathrm{d}\\vec\\ell=\\mathrm{d}\\ell\\,\\vec e_z$, la composante $\\mathrm{d} B_z$ du champ élémentaire est :",
+              "options": [
+                {
+                  "id": "a",
+                  "md": "nulle"
+                },
+                {
+                  "id": "b",
+                  "md": "égale à $\\mathrm{d} B_x$"
+                },
+                {
+                  "id": "c",
+                  "md": "proportionnelle à $z$"
+                },
+                {
+                  "id": "d",
+                  "md": "infinie"
+                }
+              ],
+              "answer": "a",
+              "explanation": "$\\mathrm{d}\\vec\\ell\\wedge\\vec r=\\mathrm{d}\\ell(x\\vec e_y-y\\vec e_x)$ n'a pas de composante selon $\\vec e_z$."
+            }
+          ]
+        },
+        {
+          "slug": "potentiel-vecteur",
+          "title": "Potentiel vecteur",
+          "number": "1.4.2",
+          "estimatedMinutes": 8,
+          "summary": "Puisque $\\operatorname{div}\\vec B=0$, on écrit $\\vec B=\\overrightarrow{\\operatorname{rot}}\\,\\vec A$ ; expression de $\\vec A$ pour un fil et liberté de jauge (jauge de Coulomb).",
+          "blocks": [
+            {
+              "type": "intuition",
+              "md": "En électrostatique, $\\overrightarrow{\\operatorname{rot}}\\,\\vec E=\\vec 0$ permet d'écrire $\\vec E=-\\overrightarrow{\\operatorname{grad}}\\, V$ avec un potentiel **scalaire**. En magnétostatique, c'est $\\operatorname{div}\\vec B=0$ qui permet d'écrire $\\vec B$ comme le rotationnel d'un potentiel **vecteur**.",
+              "origin": "added"
+            },
+            {
+              "type": "text",
+              "md": "Pour tout champ de vecteurs $\\vec A$, la divergence du rotationnel est nulle : $\\operatorname{div}(\\overrightarrow{\\operatorname{rot}}\\,\\vec A)=0$. Réciproquement, puisque $\\operatorname{div}\\vec B=0$, $\\vec B$ est le rotationnel d'un vecteur $\\vec A$ :\n$$\\boxed{\\vec B=\\overrightarrow{\\operatorname{rot}}\\,\\vec A.}$$",
+              "origin": "source"
+            },
+            {
+              "type": "definition",
+              "title": "Potentiel vecteur",
+              "md": "Le vecteur $\\vec A$ tel que $\\vec B=\\overrightarrow{\\operatorname{rot}}\\,\\vec A$ est appelé **potentiel vecteur** associé au champ magnétique $\\vec B$.",
+              "origin": "source"
+            },
+            {
+              "type": "proof",
+              "title": "Expression de A pour un fil",
+              "steps": [
+                {
+                  "md": "On utilise $\\overrightarrow{\\operatorname{rot}}\\,\\!\\Big(\\dfrac{\\mathrm{d}\\vec\\ell}{r}\\Big)=\\dfrac{\\mathrm{d}\\vec\\ell\\wedge\\vec r}{r^3}$, où le rotationnel porte sur les coordonnées de $M$ ($\\mathrm{d}\\vec\\ell$ est fixe)."
+                },
+                {
+                  "md": "Biot et Savart s'écrit alors $\\mathrm{d}\\vec B=\\dfrac{\\mu_0I}{4\\pi}\\,\\dfrac{\\mathrm{d}\\vec\\ell\\wedge\\vec r}{r^3}=\\dfrac{\\mu_0I}{4\\pi}\\overrightarrow{\\operatorname{rot}}\\,\\dfrac{\\mathrm{d}\\vec\\ell}{r}=\\overrightarrow{\\operatorname{rot}}\\,\\!\\Big(\\dfrac{\\mu_0I}{4\\pi}\\dfrac{\\mathrm{d}\\vec\\ell}{r}\\Big)=\\overrightarrow{\\operatorname{rot}}\\,(\\mathrm{d}\\vec A)$,"
+                },
+                {
+                  "md": "avec $\\mathrm{d}\\vec A=\\dfrac{\\mu_0I}{4\\pi}\\dfrac{\\mathrm{d}\\vec\\ell}{r}+\\overrightarrow{\\operatorname{grad}}\\, f$, car $\\overrightarrow{\\operatorname{rot}}\\,(\\vec A+\\overrightarrow{\\operatorname{grad}}\\, f)=\\overrightarrow{\\operatorname{rot}}\\,\\vec A$ pour toute fonction scalaire $f$."
+                },
+                {
+                  "md": "S'il n'y a pas de courants à l'infini (distribution finie), $\\mathrm{d}\\vec A$ doit être nul à l'infini ($r\\to\\infty$) : on prend $\\overrightarrow{\\operatorname{grad}}\\, f=\\vec 0$."
+                }
+              ],
+              "origin": "source"
+            },
+            {
+              "type": "theorem",
+              "kind": "propriete",
+              "title": "Potentiel vecteur d'un fil",
+              "md": "$$\\boxed{\\vec A(M)=\\frac{\\mu_0I}{4\\pi}\\int_{\\text{fil}}\\frac{\\mathrm{d}\\vec\\ell}{r}}\\qquad\\big(r=PM\\big)$$\n$\\vec A$ est **parallèle aux courants** qui le créent, et décroît en $1/r$ comme le potentiel électrostatique.",
+              "origin": "source"
+            },
+            {
+              "type": "checkpoint",
+              "question": {
+                "kind": "mcq",
+                "prompt": "Pour une petite portion de fil rectiligne selon $\\vec e_z$, le potentiel vecteur élémentaire $\\mathrm{d}\\vec A$ est dirigé selon :",
+                "options": [
+                  {
+                    "id": "a",
+                    "md": "$\\vec e_z$"
+                  },
+                  {
+                    "id": "b",
+                    "md": "$\\vec e_\\varphi$"
+                  },
+                  {
+                    "id": "c",
+                    "md": "$\\vec e_\\rho$"
+                  },
+                  {
+                    "id": "d",
+                    "md": "il est nul"
+                  }
+                ],
+                "answer": "a",
+                "explanation": "$\\mathrm{d}\\vec A=\\dfrac{\\mu_0I}{4\\pi}\\dfrac{\\mathrm{d}\\vec\\ell}{r}$ est parallèle à $\\mathrm{d}\\vec\\ell$, donc à $\\vec e_z$."
+              },
+              "origin": "added"
+            },
+            {
+              "type": "heading",
+              "text": "Liberté de jauge",
+              "origin": "source"
+            },
+            {
+              "type": "text",
+              "md": "Si $\\vec A$ est un potentiel vecteur associé à $\\vec B$, alors tout vecteur $\\vec A'=\\vec A+\\overrightarrow{\\operatorname{grad}}\\, f$ (pour toute fonction $f$) est aussi un potentiel vecteur associé à $\\vec B$, car\n$$\\overrightarrow{\\operatorname{rot}}\\,\\vec A'=\\overrightarrow{\\operatorname{rot}}\\,(\\vec A+\\overrightarrow{\\operatorname{grad}}\\, f)=\\overrightarrow{\\operatorname{rot}}\\,\\vec A=\\vec B.$$\nOn dit que $\\vec A$ est défini **à un gradient près**.",
+              "origin": "source"
+            },
+            {
+              "type": "remark",
+              "md": "**Choix de jauge.** L'unicité du potentiel vecteur n'est assurée que si l'on impose une contrainte supplémentaire : c'est un **choix de jauge**. En magnétostatique, on utilise de préférence la **jauge de Coulomb** :\n$$\\operatorname{div}\\vec A=0.$$",
+              "origin": "source"
+            },
+            {
+              "type": "checkpoint",
+              "question": {
+                "kind": "true_false",
+                "prompt": "Si $\\vec A$ est un potentiel vecteur de $\\vec B$, alors $\\vec A+\\overrightarrow{\\operatorname{grad}}\\, f$ en est un aussi.",
+                "answer": true,
+                "explanation": "Vrai : le rotationnel d'un gradient est nul, donc $\\overrightarrow{\\operatorname{rot}}\\,(\\vec A+\\overrightarrow{\\operatorname{grad}}\\, f)=\\vec B$."
+              },
+              "origin": "added"
+            }
+          ],
+          "quiz": [
+            {
+              "kind": "mcq",
+              "prompt": "Quelle propriété de $\\vec B$ permet d'introduire un potentiel vecteur ?",
+              "options": [
+                {
+                  "id": "a",
+                  "md": "$\\overrightarrow{\\operatorname{rot}}\\,\\vec B=\\mu_0\\vec j$"
+                },
+                {
+                  "id": "b",
+                  "md": "$\\operatorname{div}\\vec B=0$"
+                },
+                {
+                  "id": "c",
+                  "md": "$\\vec B\\perp\\vec E$"
+                },
+                {
+                  "id": "d",
+                  "md": "$B$ décroît en $1/r^2$"
+                }
+              ],
+              "answer": "b",
+              "explanation": "Un champ de divergence nulle est le rotationnel d'un autre champ : $\\vec B=\\overrightarrow{\\operatorname{rot}}\\,\\vec A$."
+            },
+            {
+              "kind": "true_false",
+              "prompt": "Le potentiel vecteur est unique sans condition supplémentaire.",
+              "answer": false,
+              "explanation": "Faux : il est défini à un gradient près ; il faut un choix de jauge pour le rendre unique."
+            },
+            {
+              "kind": "fill_blank",
+              "prompt": "La jauge de Coulomb impose $\\operatorname{div}\\vec A=$ ___.",
+              "answerType": "number",
+              "accepted": [
+                "0"
+              ],
+              "explanation": "Jauge de Coulomb : $\\operatorname{div}\\vec A=0$."
+            },
+            {
+              "kind": "matching",
+              "prompt": "Complétez l'analogie électrostatique / magnétostatique.",
+              "pairs": [
+                {
+                  "left": "$\\overrightarrow{\\operatorname{rot}}\\,\\vec E=\\vec 0$",
+                  "right": "$\\vec E=-\\overrightarrow{\\operatorname{grad}}\\, V$"
+                },
+                {
+                  "left": "$\\operatorname{div}\\vec B=0$",
+                  "right": "$\\vec B=\\overrightarrow{\\operatorname{rot}}\\,\\vec A$"
+                },
+                {
+                  "left": "$V=\\frac{1}{4\\pi\\varepsilon_0}\\int\\frac{\\mathrm{d} q}{r}$",
+                  "right": "$\\vec A=\\frac{\\mu_0}{4\\pi}\\int\\frac{I\\mathrm{d}\\vec\\ell}{r}$"
+                }
+              ],
+              "explanation": "Le potentiel scalaire et le potentiel vecteur se construisent de la même manière, avec $\\mathrm{d} q\\leftrightarrow I\\mathrm{d}\\vec\\ell$ et $\\frac1{\\varepsilon_0}\\leftrightarrow\\mu_0$."
+            }
+          ]
+        },
+        {
+          "slug": "ampere-local-et-relations-de-passage",
+          "title": "Ampère local et relations de passage",
+          "number": "1.4.3",
+          "estimatedMinutes": 9,
+          "summary": "La forme locale $\\overrightarrow{\\operatorname{rot}}\\,\\vec B=\\mu_0\\vec j$, la traversée d'une nappe de courant et le bilan comparatif électrostatique / magnétostatique.",
+          "blocks": [
+            {
+              "type": "heading",
+              "text": "Formulation locale du théorème d'Ampère",
+              "origin": "source"
+            },
+            {
+              "type": "proof",
+              "title": "De la forme intégrale à la forme locale",
+              "steps": [
+                {
+                  "md": "Théorème d'Ampère : $\\displaystyle\\oint_C\\vec B\\cdot\\mathrm{d}\\vec\\ell=\\mu_0I_{\\text{int}}$."
+                },
+                {
+                  "md": "Le contour fermé $C$ délimite une surface $S$ ; le théorème de Stokes donne $\\displaystyle\\oint_C\\vec B\\cdot\\mathrm{d}\\vec\\ell=\\iint_S\\overrightarrow{\\operatorname{rot}}\\,\\vec B\\cdot\\mathrm{d}\\vec S$."
+                },
+                {
+                  "md": "Le courant enlacé est le flux de $\\vec j$ : $\\mu_0I_{\\text{int}}=\\displaystyle\\iint_S\\mu_0\\vec j\\cdot\\mathrm{d}\\vec S$."
+                },
+                {
+                  "md": "Donc $\\displaystyle\\iint_S\\overrightarrow{\\operatorname{rot}}\\,\\vec B\\cdot\\mathrm{d}\\vec S=\\iint_S\\mu_0\\vec j\\cdot\\mathrm{d}\\vec S$ pour toute surface $S$, d'où l'égalité des intégrandes."
+                }
+              ],
+              "origin": "source"
+            },
+            {
+              "type": "theorem",
+              "kind": "theoreme",
+              "title": "Théorème d'Ampère local",
+              "md": "$$\\boxed{\\overrightarrow{\\operatorname{rot}}\\,\\vec B=\\mu_0\\,\\vec j}$$\nC'est la **formulation locale** du théorème d'Ampère.",
+              "origin": "source"
+            },
+            {
+              "type": "checkpoint",
+              "question": {
+                "kind": "mcq",
+                "prompt": "Dans une région de l'espace **sans courant**, on a :",
+                "options": [
+                  {
+                    "id": "a",
+                    "md": "$\\overrightarrow{\\operatorname{rot}}\\,\\vec B=\\vec 0$"
+                  },
+                  {
+                    "id": "b",
+                    "md": "$\\vec B=\\vec 0$"
+                  },
+                  {
+                    "id": "c",
+                    "md": "$\\operatorname{div}\\vec B=\\mu_0$"
+                  },
+                  {
+                    "id": "d",
+                    "md": "$\\vec A=\\vec 0$"
+                  }
+                ],
+                "answer": "a",
+                "explanation": "$\\vec j=\\vec 0$ donne $\\overrightarrow{\\operatorname{rot}}\\,\\vec B=\\vec 0$ ; le champ n'est pas forcément nul (exemple : à l'extérieur d'un fil)."
+              },
+              "origin": "added"
+            },
+            {
+              "type": "heading",
+              "text": "Relations de passage à la traversée d'une nappe de courant",
+              "origin": "source"
+            },
+            {
+              "type": "figure",
+              "src": "/figures/electromagnetique/ch01-relations-passage.svg",
+              "alt": "Plan π séparant les milieux (1) et (2), parcouru par j_s ; n12 va de 1 vers 2 ; champs B1 et B2 décomposés en composantes normales B1N, B2N et tangentielles B1T, B2T.",
+              "caption": "Figure 17 — Traversée d'une nappe de courant : composantes normales et tangentielles du champ",
+              "origin": "source"
+            },
+            {
+              "type": "theorem",
+              "kind": "propriete",
+              "title": "Relations de passage (à retenir)",
+              "md": "À la traversée d'un plan $\\pi$ séparant deux milieux $(1)$ et $(2)$ et parcouru par un courant de densité surfacique $\\vec j_s$ :\n\n- la **composante normale** du champ est **continue** : $B_{1N}=B_{2N}$ ;\n- la **composante tangentielle** est **discontinue** :\n$$\\boxed{\\vec B_2-\\vec B_1=\\mu_0\\,\\vec j_s\\wedge\\vec n_{12}}$$\noù le vecteur unitaire $\\vec n_{12}$, normal au plan, est dirigé du milieu $(1)$ vers le milieu $(2)$.",
+              "origin": "source"
+            },
+            {
+              "type": "remark",
+              "md": "La continuité de $B_N$ vient de $\\operatorname{div}\\vec B=0$ (flux conservatif à travers un petit cylindre aplati), la discontinuité de $\\vec B_T$ du théorème d'Ampère sur un petit rectangle à cheval sur la nappe. Le saut a pour norme $\\mu_0j_s$ et il est **parallèle à la nappe** et perpendiculaire à $\\vec j_s$.",
+              "origin": "added"
+            },
+            {
+              "type": "checkpoint",
+              "question": {
+                "kind": "fill_blank",
+                "prompt": "Une nappe porte $j_s=10^{3}\\ \\text{A}\\cdot\\text{m}^{-1}$. La norme du saut $\\|\\vec B_2-\\vec B_1\\|$ vaut ___ $\\times10^{-4}\\ \\text{T}$ (prendre $\\mu_0=4\\pi\\times10^{-7}$, arrondi à 0,1 près).",
+                "answerType": "number",
+                "accepted": [
+                  "12.6",
+                  "12,6",
+                  "12.57"
+                ],
+                "explanation": "$\\mu_0j_s=4\\pi\\times10^{-7}\\times10^3\\approx1{,}26\\times10^{-3}\\ \\text{T}=12{,}6\\times10^{-4}\\ \\text{T}$."
+              },
+              "origin": "added"
+            },
+            {
+              "type": "heading",
+              "text": "Bilan comparatif électrostatique / magnétostatique",
+              "origin": "source"
+            },
+            {
+              "type": "text",
+              "md": "| | $\\vec E$ | $\\vec B$ |\n|---|---|---|\n| Symétries | vecteur polaire | vecteur axial |\n| Champ élémentaire | $\\mathrm{d}\\vec E(M)=\\dfrac{\\mathrm{d} q}{4\\pi\\varepsilon_0}\\dfrac{\\overrightarrow{PM}}{PM^3}$ | $\\mathrm{d}\\vec B(M)=\\dfrac{\\mu_0}{4\\pi}\\dfrac{\\mathrm{d}\\vec C\\wedge\\overrightarrow{PM}}{PM^3}$ |\n| Divergence | $\\operatorname{div}\\vec E=\\dfrac{\\rho}{\\varepsilon_0}$ | $\\operatorname{div}\\vec B=0$ |\n| Rotationnel | $\\overrightarrow{\\operatorname{rot}}\\,\\vec E=\\vec 0$ | $\\overrightarrow{\\operatorname{rot}}\\,\\vec B=\\mu_0\\vec j$ |\n| Potentiel | $\\vec E=-\\overrightarrow{\\operatorname{grad}}\\, V$ | $\\vec B=\\overrightarrow{\\operatorname{rot}}\\,\\vec A$ |\n| Relation de passage | $\\vec E_2-\\vec E_1=\\dfrac{\\sigma}{\\varepsilon_0}\\vec n_{12}$ | $\\vec B_2-\\vec B_1=\\mu_0\\vec j_s\\wedge\\vec n_{12}$ |",
+              "origin": "source"
+            }
+          ],
+          "quiz": [
+            {
+              "kind": "mcq",
+              "prompt": "La forme locale du théorème d'Ampère est :",
+              "options": [
+                {
+                  "id": "a",
+                  "md": "$\\operatorname{div}\\vec B=\\mu_0\\vec j$"
+                },
+                {
+                  "id": "b",
+                  "md": "$\\overrightarrow{\\operatorname{rot}}\\,\\vec B=\\mu_0\\vec j$"
+                },
+                {
+                  "id": "c",
+                  "md": "$\\overrightarrow{\\operatorname{rot}}\\,\\vec B=\\vec 0$"
+                },
+                {
+                  "id": "d",
+                  "md": "$\\operatorname{div}\\vec B=0$"
+                }
+              ],
+              "answer": "b",
+              "explanation": "Stokes transforme la circulation en flux du rotationnel : $\\overrightarrow{\\operatorname{rot}}\\,\\vec B=\\mu_0\\vec j$."
+            },
+            {
+              "kind": "true_false",
+              "prompt": "À la traversée d'une nappe de courant, la composante normale de $\\vec B$ est discontinue.",
+              "answer": false,
+              "explanation": "Faux : c'est la composante **tangentielle** qui est discontinue ; la composante normale est continue."
+            },
+            {
+              "kind": "matching",
+              "prompt": "Associez chaque propriété de $\\vec B$ à son analogue pour $\\vec E$.",
+              "pairs": [
+                {
+                  "left": "$\\operatorname{div}\\vec B=0$",
+                  "right": "$\\operatorname{div}\\vec E=\\rho/\\varepsilon_0$"
+                },
+                {
+                  "left": "$\\overrightarrow{\\operatorname{rot}}\\,\\vec B=\\mu_0\\vec j$",
+                  "right": "$\\overrightarrow{\\operatorname{rot}}\\,\\vec E=\\vec 0$"
+                },
+                {
+                  "left": "$\\vec B=\\overrightarrow{\\operatorname{rot}}\\,\\vec A$",
+                  "right": "$\\vec E=-\\overrightarrow{\\operatorname{grad}}\\, V$"
+                },
+                {
+                  "left": "Vecteur axial",
+                  "right": "Vecteur polaire"
+                }
+              ],
+              "explanation": "C'est le tableau du bilan comparatif."
+            },
+            {
+              "kind": "ordering",
+              "prompt": "Remettez dans l'ordre le passage du théorème d'Ampère intégral à sa forme locale.",
+              "items": [
+                "$\\oint_C\\vec B\\cdot\\mathrm{d}\\vec\\ell=\\mu_0I_{\\text{int}}$",
+                "Stokes : $\\oint_C\\vec B\\cdot\\mathrm{d}\\vec\\ell=\\iint_S\\overrightarrow{\\operatorname{rot}}\\,\\vec B\\cdot\\mathrm{d}\\vec S$",
+                "$I_{\\text{int}}=\\iint_S\\vec j\\cdot\\mathrm{d}\\vec S$",
+                "$\\overrightarrow{\\operatorname{rot}}\\,\\vec B=\\mu_0\\vec j$"
+              ],
+              "explanation": "On transforme les deux membres en intégrales sur la même surface, puis on identifie."
+            },
+            {
+              "kind": "mcq",
+              "prompt": "Dans $\\vec B_2-\\vec B_1=\\mu_0\\vec j_s\\wedge\\vec n_{12}$, le vecteur $\\vec n_{12}$ est :",
+              "options": [
+                {
+                  "id": "a",
+                  "md": "tangent à la nappe"
+                },
+                {
+                  "id": "b",
+                  "md": "normal à la nappe, du milieu 1 vers le milieu 2"
+                },
+                {
+                  "id": "c",
+                  "md": "normal à la nappe, du milieu 2 vers le milieu 1"
+                },
+                {
+                  "id": "d",
+                  "md": "parallèle à $\\vec j_s$"
+                }
+              ],
+              "answer": "b",
+              "explanation": "Définition du cours : $\\vec n_{12}$ va du milieu (1) vers le milieu (2)."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "dipoles-magnetiques",
+      "title": "Dipôles magnétiques",
+      "number": "1.5",
+      "lessons": [
+        {
+          "slug": "moment-magnetique-et-potentiel-vecteur",
+          "title": "Moment magnétique et potentiel vecteur du dipôle",
+          "number": "1.5.1",
+          "estimatedMinutes": 10,
+          "summary": "Le dipôle magnétique, son moment $\\vec m=IS\\vec n$, et le calcul du potentiel vecteur loin d'une spire : $\\vec A=\\frac{\\mu_0}{4\\pi}\\frac{\\vec m\\wedge\\vec r}{r^3}$.",
+          "blocks": [
+            {
+              "type": "definition",
+              "title": "Dipôle magnétique",
+              "md": "On appelle **dipôle magnétique** tout circuit parcouru par un courant $I$ dont la taille est **très petite devant les distances** considérées.",
+              "origin": "source"
+            },
+            {
+              "type": "definition",
+              "title": "Moment magnétique",
+              "md": "Le **moment magnétique** du dipôle est le vecteur\n$$\\boxed{\\vec m=I\\,S\\,\\vec n}$$\noù $S$ est la surface du circuit et $\\vec n$ le vecteur unitaire normal à $S$, dont le sens est lié à celui du courant par la **règle du tire-bouchon** (ou de la main droite). Unité : $\\text{A}\\cdot\\text{m}^2$.",
+              "origin": "source"
+            },
+            {
+              "type": "example",
+              "title": "Moment d'une petite spire",
+              "md": "Une spire de rayon $R=1\\ \\text{cm}$ est parcourue par $I=1\\ \\text{A}$. Que vaut $m$ ?",
+              "origin": "added",
+              "steps": [
+                {
+                  "md": "$S=\\pi R^2=\\pi\\times10^{-4}\\ \\text{m}^2$."
+                },
+                {
+                  "md": "$m=IS=\\pi\\times10^{-4}\\approx3{,}1\\times10^{-4}\\ \\text{A}\\cdot\\text{m}^2$, perpendiculaire au plan de la spire."
+                }
+              ]
+            },
+            {
+              "type": "checkpoint",
+              "question": {
+                "kind": "fill_blank",
+                "prompt": "Une spire carrée de côté $2\\ \\text{cm}$ est parcourue par $I=5\\ \\text{A}$. Son moment magnétique vaut ___ $\\times10^{-3}\\ \\text{A}\\cdot\\text{m}^2$.",
+                "answerType": "number",
+                "accepted": [
+                  "2"
+                ],
+                "explanation": "$m=IS=5\\times(0{,}02)^2=5\\times4\\times10^{-4}=2\\times10^{-3}\\ \\text{A}\\cdot\\text{m}^2$."
+              },
+              "origin": "added"
+            },
+            {
+              "type": "heading",
+              "text": "Potentiel vecteur créé par un dipôle",
+              "origin": "source"
+            },
+            {
+              "type": "text",
+              "md": "Considérons un dipôle circulaire de rayon $R$, de centre $O$, contenu dans le plan $xOy$, de moment $\\vec m=m\\,\\vec k$. L'élément de longueur centré en $P$ crée en $M$ :\n$$\\mathrm{d}\\vec A=\\frac{\\mu_0I}{4\\pi}\\,\\frac{\\mathrm{d}\\vec\\ell}{PM}=\\frac{\\mu_0I}{4\\pi}\\,\\frac{R\\,\\mathrm{d}\\psi\\,\\vec e_\\psi}{PM}.$$",
+              "origin": "source"
+            },
+            {
+              "type": "figure",
+              "src": "/figures/electromagnetique/ch01-dipole-spire.svg",
+              "alt": "Spire de rayon R dans le plan xOy, point P repéré par l'angle ψ, point M de coordonnées sphériques r, θ, φ avec les vecteurs e_r et e_θ.",
+              "caption": "Figure 18 — Spire circulaire vue de loin : $P$ sur la spire (angle $\\psi$), $M$ repéré par $(r,\\theta,\\varphi)$",
+              "origin": "source"
+            },
+            {
+              "type": "proof",
+              "title": "Calcul du potentiel vecteur à grande distance",
+              "steps": [
+                {
+                  "md": "En coordonnées sphériques, $\\overrightarrow{OM}=r(\\sin\\theta\\cos\\varphi\\,\\vec i+\\sin\\theta\\sin\\varphi\\,\\vec j+\\cos\\theta\\,\\vec k)$ et $\\overrightarrow{OP}=R\\,\\vec e_R=R(\\cos\\psi\\,\\vec i+\\sin\\psi\\,\\vec j)$."
+                },
+                {
+                  "md": "$PM=\\|\\overrightarrow{OM}-\\overrightarrow{OP}\\|=r\\Big[1+\\Big(\\dfrac Rr\\Big)^2-2\\dfrac Rr\\sin\\theta(\\cos\\varphi\\cos\\psi+\\sin\\varphi\\sin\\psi)\\Big]^{1/2}$."
+                },
+                {
+                  "md": "Le terme $(R/r)^2$ est un infiniment petit d'ordre 2, car $R/r\\ll1$ par définition du dipôle. Un développement limité à l'ordre 1 en $R/r$ donne $\\dfrac1{PM}\\approx\\dfrac1r\\Big[1+\\dfrac Rr\\sin\\theta(\\cos\\varphi\\cos\\psi+\\sin\\varphi\\sin\\psi)\\Big]$."
+                },
+                {
+                  "md": "Or $\\mathrm{d}\\vec\\ell=R\\,\\mathrm{d}\\psi\\,\\vec e_\\psi=R(-\\sin\\psi\\,\\vec i+\\cos\\psi\\,\\vec j)\\,\\mathrm{d}\\psi$. Donc $\\vec A=\\dfrac{\\mu_0IR}{4\\pi r}\\displaystyle\\int_0^{2\\pi}\\Big(1+\\dfrac Rr\\sin\\theta(\\cos\\varphi\\cos\\psi+\\sin\\varphi\\sin\\psi)\\Big)(-\\sin\\psi\\,\\vec i+\\cos\\psi\\,\\vec j)\\,\\mathrm{d}\\psi$."
+                },
+                {
+                  "md": "Les termes en $\\sin\\psi$, $\\cos\\psi$ et $\\sin\\psi\\cos\\psi$ ont une intégrale nulle ; $\\int_0^{2\\pi}\\cos^2\\psi\\,\\mathrm{d}\\psi=\\int_0^{2\\pi}\\sin^2\\psi\\,\\mathrm{d}\\psi=\\pi$. Il reste $\\vec A=\\dfrac{\\mu_0IR^2}{4\\pi r^2}\\,\\pi\\sin\\theta\\,(\\cos\\varphi\\,\\vec j-\\sin\\varphi\\,\\vec i)$."
+                },
+                {
+                  "md": "Avec $\\cos\\varphi\\,\\vec j-\\sin\\varphi\\,\\vec i=\\vec e_\\varphi$ et $m=I\\pi R^2$ : $\\vec A=\\dfrac{\\mu_0I\\pi R^2}{4\\pi r^2}\\sin\\theta\\,\\vec e_\\varphi=\\dfrac{\\mu_0m}{4\\pi r^2}\\sin\\theta\\,\\vec e_\\varphi$."
+                }
+              ],
+              "origin": "source"
+            },
+            {
+              "type": "theorem",
+              "kind": "propriete",
+              "title": "Potentiel vecteur d'un dipôle magnétique",
+              "md": "$$\\boxed{\\vec A=\\frac{\\mu_0}{4\\pi}\\,\\frac{\\vec m\\wedge\\vec r}{r^3}=\\frac{\\mu_0m\\sin\\theta}{4\\pi r^2}\\,\\vec e_\\varphi}$$\nCe résultat, obtenu pour une spire circulaire, est valable pour un dipôle de **forme quelconque**.",
+              "origin": "source"
+            },
+            {
+              "type": "checkpoint",
+              "question": {
+                "kind": "true_false",
+                "prompt": "Le potentiel vecteur d'un dipôle magnétique décroît en $1/r^2$.",
+                "answer": true,
+                "explanation": "Vrai : $A_\\varphi=\\dfrac{\\mu_0m\\sin\\theta}{4\\pi r^2}$ (le terme d'ordre 0, en $1/r$, a une intégrale nulle sur la spire fermée)."
+              },
+              "origin": "added"
+            }
+          ],
+          "quiz": [
+            {
+              "kind": "mcq",
+              "prompt": "Le moment magnétique d'un circuit plan de surface $S$ parcouru par $I$ est :",
+              "options": [
+                {
+                  "id": "a",
+                  "md": "$\\vec m=I\\vec n/S$"
+                },
+                {
+                  "id": "b",
+                  "md": "$\\vec m=IS\\vec n$"
+                },
+                {
+                  "id": "c",
+                  "md": "$\\vec m=I^2S\\vec n$"
+                },
+                {
+                  "id": "d",
+                  "md": "$\\vec m=S\\vec n/I$"
+                }
+              ],
+              "answer": "b",
+              "explanation": "Définition : $\\vec m=IS\\vec n$, avec $\\vec n$ orienté par la règle du tire-bouchon."
+            },
+            {
+              "kind": "true_false",
+              "prompt": "Un circuit peut être traité comme un dipôle magnétique seulement si on l'observe à des distances grandes devant sa taille.",
+              "answer": true,
+              "explanation": "Vrai : c'est la définition du dipôle ; elle justifie le développement limité en $R/r$."
+            },
+            {
+              "kind": "fill_blank",
+              "prompt": "Pour un dipôle de moment $\\vec m=m\\vec k$, $\\vec A$ est dirigé selon $\\vec e_{\\square}$ : l'indice manquant est ___ (une lettre grecque, écrire phi).",
+              "answerType": "text",
+              "accepted": [
+                "phi",
+                "φ",
+                "varphi"
+              ],
+              "explanation": "$\\vec m\\wedge\\vec r=mr\\sin\\theta\\,\\vec e_\\varphi$ : le potentiel vecteur est orthoradial, comme les courants de la spire."
+            },
+            {
+              "kind": "mcq",
+              "prompt": "Dans le calcul, pourquoi néglige-t-on le terme $(R/r)^2$ ?",
+              "options": [
+                {
+                  "id": "a",
+                  "md": "Parce que $R=r$"
+                },
+                {
+                  "id": "b",
+                  "md": "Parce que $R/r\\ll1$ (dipôle)"
+                },
+                {
+                  "id": "c",
+                  "md": "Parce qu'il est négatif"
+                },
+                {
+                  "id": "d",
+                  "md": "Parce que $\\theta$ est petit"
+                }
+              ],
+              "answer": "b",
+              "explanation": "Le dipôle est petit devant la distance d'observation : $(R/r)^2$ est un infiniment petit d'ordre 2."
+            }
+          ]
+        },
+        {
+          "slug": "champ-d-un-dipole-magnetique",
+          "title": "Champ d'un dipôle magnétique",
+          "number": "1.5.2",
+          "estimatedMinutes": 7,
+          "summary": "Le champ $\\vec B=\\overrightarrow{\\operatorname{rot}}\\,\\vec A$ d'un dipôle en coordonnées sphériques : $B_r=\\frac{\\mu_0m\\cos\\theta}{2\\pi r^3}$, $B_\\theta=\\frac{\\mu_0m\\sin\\theta}{4\\pi r^3}$.",
+          "blocks": [
+            {
+              "type": "text",
+              "md": "En coordonnées sphériques, $\\vec B=\\overrightarrow{\\operatorname{rot}}\\,\\vec A=\\overrightarrow{\\operatorname{rot}}\\,(A_r\\vec e_r+A_\\theta\\vec e_\\theta+A_\\varphi\\vec e_\\varphi)$, avec, pour le dipôle,\n$$A_r=0,\\qquad A_\\theta=0,\\qquad A_\\varphi=\\frac{\\mu_0m}{4\\pi r^2}\\sin\\theta.$$\nLe rotationnel en coordonnées sphériques s'écrit\n$$\\overrightarrow{\\operatorname{rot}}\\,\\vec A=\\frac{1}{r\\sin\\theta}\\Big(\\frac{\\partial(A_\\varphi\\sin\\theta)}{\\partial\\theta}-\\frac{\\partial A_\\theta}{\\partial\\varphi}\\Big)\\vec e_r+\\frac1r\\Big(\\frac{1}{\\sin\\theta}\\frac{\\partial A_r}{\\partial\\varphi}-\\frac{\\partial(rA_\\varphi)}{\\partial r}\\Big)\\vec e_\\theta+\\frac1r\\Big(\\frac{\\partial(rA_\\theta)}{\\partial r}-\\frac{\\partial A_r}{\\partial\\theta}\\Big)\\vec e_\\varphi.$$",
+              "origin": "source"
+            },
+            {
+              "type": "proof",
+              "title": "Calcul des composantes",
+              "steps": [
+                {
+                  "md": "$B_r=\\dfrac{1}{r\\sin\\theta}\\,\\dfrac{\\partial}{\\partial\\theta}\\Big(\\dfrac{\\mu_0m\\sin^2\\theta}{4\\pi r^2}\\Big)=\\dfrac{1}{r\\sin\\theta}\\,\\dfrac{\\mu_0m\\,2\\sin\\theta\\cos\\theta}{4\\pi r^2}=\\dfrac{\\mu_0m\\cos\\theta}{2\\pi r^3}$."
+                },
+                {
+                  "md": "$B_\\theta=-\\dfrac1r\\,\\dfrac{\\partial}{\\partial r}\\Big(\\dfrac{\\mu_0m\\sin\\theta}{4\\pi r}\\Big)=\\dfrac{\\mu_0m\\sin\\theta}{4\\pi r^3}$."
+                },
+                {
+                  "md": "$B_\\varphi=0$ car $A_r=A_\\theta=0$."
+                }
+              ],
+              "origin": "source"
+            },
+            {
+              "type": "theorem",
+              "kind": "propriete",
+              "title": "Champ d'un dipôle magnétique",
+              "md": "$$\\boxed{\\vec B=\\frac{\\mu_0m\\cos\\theta}{2\\pi r^3}\\,\\vec e_r+\\frac{\\mu_0m\\sin\\theta}{4\\pi r^3}\\,\\vec e_\\theta}$$",
+              "origin": "source"
+            },
+            {
+              "type": "figure",
+              "src": "/figures/electromagnetique/ch01-dipole-lignes.svg",
+              "alt": "Lignes de champ d'un dipôle magnétique de moment m vertical : elles sortent par le haut de la petite spire et se referment par le bas.",
+              "caption": "Figure 19 — Lignes de champ d'un dipôle magnétique",
+              "origin": "added"
+            },
+            {
+              "type": "remark",
+              "md": "**Même allure que le dipôle électrique.** Le dipôle électrostatique donne $E_r=\\dfrac{2p\\cos\\theta}{4\\pi\\varepsilon_0r^3}$ et $E_\\theta=\\dfrac{p\\sin\\theta}{4\\pi\\varepsilon_0r^3}$ : on passe de l'un à l'autre en remplaçant $\\dfrac{p}{\\varepsilon_0}$ par $\\mu_0m$. Loin de la source, une petite spire et un petit aimant ont donc des lignes de champ de même forme. Le champ décroît en $1/r^3$.",
+              "origin": "added"
+            },
+            {
+              "type": "checkpoint",
+              "question": {
+                "kind": "mcq",
+                "prompt": "Sur l'axe du dipôle ($\\theta=0$), le champ vaut :",
+                "options": [
+                  {
+                    "id": "a",
+                    "md": "$\\dfrac{\\mu_0m}{2\\pi r^3}\\vec e_r$"
+                  },
+                  {
+                    "id": "b",
+                    "md": "$\\dfrac{\\mu_0m}{4\\pi r^3}\\vec e_\\theta$"
+                  },
+                  {
+                    "id": "c",
+                    "md": "$\\vec 0$"
+                  },
+                  {
+                    "id": "d",
+                    "md": "$\\dfrac{\\mu_0m}{4\\pi r^2}\\vec e_r$"
+                  }
+                ],
+                "answer": "a",
+                "explanation": "$\\cos0=1$ et $\\sin0=0$ : seule reste $B_r=\\dfrac{\\mu_0m}{2\\pi r^3}$."
+              },
+              "origin": "added"
+            },
+            {
+              "type": "checkpoint",
+              "question": {
+                "kind": "fill_blank",
+                "prompt": "Si l'on triple la distance $r$ au dipôle, la norme de $\\vec B$ est divisée par ___.",
+                "answerType": "number",
+                "accepted": [
+                  "27"
+                ],
+                "explanation": "$B\\propto1/r^3$ : $3^3=27$."
+              },
+              "origin": "added"
+            }
+          ],
+          "quiz": [
+            {
+              "kind": "true_false",
+              "prompt": "Le champ d'un dipôle magnétique a une composante selon $\\vec e_\\varphi$.",
+              "answer": false,
+              "explanation": "Faux : $B_\\varphi=0$ ; le champ est dans le plan méridien $(\\vec e_r,\\vec e_\\theta)$."
+            },
+            {
+              "kind": "mcq",
+              "prompt": "Dans le plan équatorial ($\\theta=\\pi/2$), le champ du dipôle vaut :",
+              "options": [
+                {
+                  "id": "a",
+                  "md": "$\\dfrac{\\mu_0m}{2\\pi r^3}\\vec e_r$"
+                },
+                {
+                  "id": "b",
+                  "md": "$\\dfrac{\\mu_0m}{4\\pi r^3}\\vec e_\\theta$"
+                },
+                {
+                  "id": "c",
+                  "md": "$\\vec 0$"
+                },
+                {
+                  "id": "d",
+                  "md": "$-\\dfrac{\\mu_0m}{4\\pi r^3}\\vec e_r$"
+                }
+              ],
+              "answer": "b",
+              "explanation": "$\\cos(\\pi/2)=0$ et $\\sin(\\pi/2)=1$ : $\\vec B=\\dfrac{\\mu_0m}{4\\pi r^3}\\vec e_\\theta$."
+            },
+            {
+              "kind": "matching",
+              "prompt": "Associez chaque grandeur du dipôle à sa loi de décroissance.",
+              "pairs": [
+                {
+                  "left": "Potentiel vecteur $A$",
+                  "right": "$1/r^2$"
+                },
+                {
+                  "left": "Champ $B$",
+                  "right": "$1/r^3$"
+                },
+                {
+                  "left": "Champ d'un fil infini",
+                  "right": "$1/\\rho$"
+                }
+              ],
+              "explanation": "$A_\\varphi\\propto1/r^2$ et $B=\\overrightarrow{\\operatorname{rot}}\\,\\vec A$ ajoute une dérivation, d'où $1/r^3$ ; le fil infini donne $1/\\rho$."
+            },
+            {
+              "kind": "fill_blank",
+              "prompt": "Sur l'axe d'un dipôle, le rapport $B(\\theta=0)/B(\\theta=\\pi/2)$ à même distance vaut ___.",
+              "answerType": "number",
+              "accepted": [
+                "2"
+              ],
+              "explanation": "$\\dfrac{\\mu_0m/(2\\pi r^3)}{\\mu_0m/(4\\pi r^3)}=2$."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "slug": "force-et-energie-magnetique",
+      "title": "Force et énergie magnétique",
+      "number": "1.6",
+      "lessons": [
+        {
+          "slug": "force-de-laplace",
+          "title": "Force de Laplace",
+          "number": "1.6.1",
+          "estimatedMinutes": 7,
+          "summary": "Force subie par un élément de circuit placé dans un champ extérieur : de $\\mathrm{d} q\\,\\vec v\\wedge\\vec B$ à $\\mathrm{d}\\vec F=I\\,\\mathrm{d}\\vec\\ell\\wedge\\vec B$.",
+          "blocks": [
+            {
+              "type": "text",
+              "md": "Soit un élément de longueur $\\mathrm{d}\\ell$ parcouru par un courant d'intensité $I$ et placé dans un champ magnétique $\\vec B$ **créé par une source extérieure**.",
+              "origin": "source"
+            },
+            {
+              "type": "figure",
+              "src": "/figures/electromagnetique/ch01-force-laplace.svg",
+              "alt": "Tronçon de conducteur avec un élément dℓ, dans un champ B sortant de la page ; les porteurs ont une vitesse v le long du conducteur et la force dF = I dℓ ∧ B est perpendiculaire au conducteur.",
+              "caption": "Figure 20 — Élément de conducteur $\\mathrm{d}\\vec\\ell$ placé dans un champ extérieur $\\vec B$",
+              "origin": "source"
+            },
+            {
+              "type": "proof",
+              "title": "Expression de la force",
+              "steps": [
+                {
+                  "md": "Les porteurs de l'élément, de charge totale $\\mathrm{d} q$ et de vitesse $\\vec v$, subissent la force magnétique $\\mathrm{d}\\vec F=\\mathrm{d} q\\,\\vec v\\wedge\\vec B$."
+                },
+                {
+                  "md": "Avec $n$ porteurs de charge $e$ par unité de volume : $\\mathrm{d} q=ne\\,\\mathrm{d}\\tau=ne\\,S\\,\\mathrm{d}\\ell$."
+                },
+                {
+                  "md": "Donc $\\mathrm{d}\\vec F=neS\\,\\mathrm{d}\\ell\\,\\vec v\\wedge\\vec B=ne\\vec v\\,S\\,\\mathrm{d}\\ell\\wedge\\vec B=\\vec j\\,S\\,\\mathrm{d}\\ell\\wedge\\vec B$.",
+                  "why": "$\\vec v$ est parallèle à $\\mathrm{d}\\vec\\ell$ : $\\vec v\\,\\mathrm{d}\\ell=v\\,\\mathrm{d}\\vec\\ell$."
+                },
+                {
+                  "md": "Et puisque $jS=I$ : $\\mathrm{d}\\vec F=I\\,\\mathrm{d}\\vec\\ell\\wedge\\vec B$."
+                }
+              ],
+              "origin": "source"
+            },
+            {
+              "type": "theorem",
+              "kind": "theoreme",
+              "title": "Force de Laplace",
+              "md": "$$\\boxed{\\mathrm{d}\\vec F=I\\,\\mathrm{d}\\vec\\ell\\wedge\\vec B}$$\n$\\mathrm{d}\\vec F$ est perpendiculaire à la fois au conducteur et au champ.",
+              "origin": "source"
+            },
+            {
+              "type": "intuition",
+              "md": "La force de Laplace est la somme des forces magnétiques sur tous les porteurs du conducteur. Les porteurs, retenus dans le métal, transmettent cette force au conducteur lui-même : c'est le principe du moteur électrique.",
+              "origin": "added"
+            },
+            {
+              "type": "checkpoint",
+              "question": {
+                "kind": "true_false",
+                "prompt": "Un fil rectiligne parcouru par un courant et placé **parallèlement** à un champ uniforme ne subit aucune force de Laplace.",
+                "answer": true,
+                "explanation": "Vrai : $\\mathrm{d}\\vec\\ell\\parallel\\vec B$ donne $\\mathrm{d}\\vec\\ell\\wedge\\vec B=\\vec 0$."
+              },
+              "origin": "added"
+            },
+            {
+              "type": "example",
+              "title": "Barre dans un champ uniforme",
+              "md": "Une barre rectiligne de longueur $\\ell=10\\ \\text{cm}$, parcourue par $I=5\\ \\text{A}$, est placée perpendiculairement à un champ uniforme $B=0{,}2\\ \\text{T}$. Calculer la force.",
+              "origin": "added",
+              "steps": [
+                {
+                  "md": "Le champ est uniforme et perpendiculaire à la barre : $F=I\\ell B$."
+                },
+                {
+                  "md": "$F=5\\times0{,}1\\times0{,}2=0{,}1\\ \\text{N}$, perpendiculaire à la barre et au champ."
+                }
+              ]
+            },
+            {
+              "type": "checkpoint",
+              "question": {
+                "kind": "fill_blank",
+                "prompt": "Un fil de $50\\ \\text{cm}$ parcouru par $2\\ \\text{A}$ est perpendiculaire à un champ uniforme de $0{,}1\\ \\text{T}$. $F=$ ___ N.",
+                "answerType": "number",
+                "accepted": [
+                  "0.1",
+                  "0,1"
+                ],
+                "explanation": "$F=I\\ell B=2\\times0{,}5\\times0{,}1=0{,}1\\ \\text{N}$."
+              },
+              "origin": "added"
+            }
+          ],
+          "quiz": [
+            {
+              "kind": "mcq",
+              "prompt": "La force de Laplace sur un élément de courant s'écrit :",
+              "options": [
+                {
+                  "id": "a",
+                  "md": "$\\mathrm{d}\\vec F=I\\,\\vec B\\wedge\\mathrm{d}\\vec\\ell$"
+                },
+                {
+                  "id": "b",
+                  "md": "$\\mathrm{d}\\vec F=I\\,\\mathrm{d}\\vec\\ell\\wedge\\vec B$"
+                },
+                {
+                  "id": "c",
+                  "md": "$\\mathrm{d}\\vec F=I\\,\\mathrm{d}\\vec\\ell\\cdot\\vec B$"
+                },
+                {
+                  "id": "d",
+                  "md": "$\\mathrm{d}\\vec F=\\vec B/(I\\mathrm{d}\\ell)$"
+                }
+              ],
+              "answer": "b",
+              "explanation": "$\\mathrm{d}\\vec F=I\\,\\mathrm{d}\\vec\\ell\\wedge\\vec B$ ; l'ordre compte, $\\vec B\\wedge\\mathrm{d}\\vec\\ell$ donnerait la force opposée."
+            },
+            {
+              "kind": "ordering",
+              "prompt": "Remettez dans l'ordre les étapes qui mènent à la force de Laplace.",
+              "items": [
+                "$\\mathrm{d}\\vec F=\\mathrm{d} q\\,\\vec v\\wedge\\vec B$",
+                "$\\mathrm{d} q=neS\\,\\mathrm{d}\\ell$",
+                "$\\mathrm{d}\\vec F=\\vec jS\\,\\mathrm{d}\\ell\\wedge\\vec B$",
+                "$\\mathrm{d}\\vec F=I\\,\\mathrm{d}\\vec\\ell\\wedge\\vec B$"
+              ],
+              "explanation": "Force sur les porteurs, charge de l'élément, densité de courant, puis $jS=I$."
+            },
+            {
+              "kind": "true_false",
+              "prompt": "Dans la force de Laplace, $\\vec B$ inclut le champ créé par le conducteur lui-même.",
+              "answer": false,
+              "explanation": "Faux : le cours précise que $\\vec B$ est créé par une **source extérieure**."
+            },
+            {
+              "kind": "fill_blank",
+              "prompt": "Une barre de $20\\ \\text{cm}$ parcourue par $3\\ \\text{A}$, perpendiculaire à $B=0{,}5\\ \\text{T}$, subit $F=$ ___ N.",
+              "answerType": "number",
+              "accepted": [
+                "0.3",
+                "0,3"
+              ],
+              "explanation": "$F=I\\ell B=3\\times0{,}2\\times0{,}5=0{,}3\\ \\text{N}$."
+            }
+          ]
+        },
+        {
+          "slug": "travail-et-theoreme-de-maxwell",
+          "title": "Travail de la force de Laplace : théorème de Maxwell",
+          "number": "1.6.2",
+          "estimatedMinutes": 9,
+          "summary": "Le travail de la force de Laplace est égal à $I$ fois le flux coupé, $\\mathrm{d} W=I\\,\\mathrm{d}\\phi_C$, puis à $I$ fois la variation de flux : $W=I\\,\\Delta\\phi$.",
+          "blocks": [
+            {
+              "type": "heading",
+              "text": "Premier énoncé du théorème de Maxwell",
+              "origin": "source"
+            },
+            {
+              "type": "text",
+              "md": "Considérons une barre conductrice mobile posée sur deux rails, l'ensemble formant un circuit électrique (générateur $E$, résistance $R$) parcouru par un courant $I$ et placé dans un champ magnétique $\\vec B$.",
+              "origin": "source"
+            },
+            {
+              "type": "figure",
+              "src": "/figures/electromagnetique/ch01-rails-laplace.svg",
+              "alt": "Deux rails horizontaux reliés à un générateur E et une résistance R ; une barre mobile verticale parcourue par I se déplace de dx sous l'action de la force F ; B entre dans la page.",
+              "caption": "Figure 21 — Rails de Laplace : la barre se déplace de $\\mathrm{d} x$ sous l'action de la force $\\vec F$",
+              "origin": "source"
+            },
+            {
+              "type": "proof",
+              "title": "Travail élémentaire",
+              "steps": [
+                {
+                  "md": "Le travail élémentaire de la force de Laplace est $\\mathrm{d} W=\\mathrm{d}\\vec F\\cdot\\mathrm{d}\\vec x=I(\\mathrm{d}\\vec\\ell\\wedge\\vec B)\\cdot\\mathrm{d}\\vec x$.",
+                  "why": "Le cours écrit $\\mathrm{d}\\vec F\\wedge\\mathrm{d}\\vec x$ : il s'agit bien d'un produit scalaire."
+                },
+                {
+                  "md": "Par permutation circulaire du produit mixte : $(\\mathrm{d}\\vec\\ell\\wedge\\vec B)\\cdot\\mathrm{d}\\vec x=(\\mathrm{d}\\vec x\\wedge\\mathrm{d}\\vec\\ell)\\cdot\\vec B$."
+                },
+                {
+                  "md": "$\\mathrm{d}\\vec x\\wedge\\mathrm{d}\\vec\\ell=\\mathrm{d}\\vec S$ est la surface balayée par la barre, d'où $\\mathrm{d} W=I\\,\\vec B\\cdot\\mathrm{d}\\vec S=I\\,\\mathrm{d}\\phi_C$."
+                }
+              ],
+              "origin": "source"
+            },
+            {
+              "type": "theorem",
+              "kind": "theoreme",
+              "title": "Théorème de Maxwell (1er énoncé)",
+              "md": "Le travail des forces magnétiques agissant sur une portion de circuit parcourue par un courant $I$ et placée dans un champ $\\vec B$ est égal au produit de $I$ par le **flux coupé** par cette portion :\n$$\\boxed{\\mathrm{d} W=I\\,\\mathrm{d}\\phi_C}$$\noù $\\mathrm{d}\\phi_C$ est le flux de $\\vec B$ à travers la surface balayée.",
+              "origin": "source"
+            },
+            {
+              "type": "checkpoint",
+              "question": {
+                "kind": "fill_blank",
+                "prompt": "Une barre de $20\\ \\text{cm}$ se déplace de $10\\ \\text{cm}$ perpendiculairement à un champ uniforme $B=0{,}5\\ \\text{T}$. Le flux coupé vaut ___ Wb.",
+                "answerType": "number",
+                "accepted": [
+                  "0.01",
+                  "0,01"
+                ],
+                "explanation": "Surface balayée : $0{,}2\\times0{,}1=0{,}02\\ \\text{m}^2$ ; $\\phi_C=0{,}5\\times0{,}02=0{,}01\\ \\text{Wb}$."
+              },
+              "origin": "added"
+            },
+            {
+              "type": "heading",
+              "text": "Deuxième forme du théorème de Maxwell",
+              "origin": "source"
+            },
+            {
+              "type": "figure",
+              "src": "/figures/electromagnetique/ch01-maxwell-flux.svg",
+              "alt": "Circuit mobile passant de la position 1 (surface S1) à la position 2 (surface S2) ; la surface latérale Sb est balayée par le circuit ; B sort de la page.",
+              "caption": "Figure 22 — Un circuit mobile passe de $S_1$ à $S_2$ en balayant la surface latérale $S_b$",
+              "origin": "source"
+            },
+            {
+              "type": "proof",
+              "title": "Du flux coupé à la variation de flux",
+              "steps": [
+                {
+                  "md": "La surface formée de $S_1$, $S_b$ et $S_2$ est **fermée** : le flux de $\\vec B$ à travers elle est nul."
+                },
+                {
+                  "md": "En orientant $S_1$ et $S_2$ selon le sens du courant : $\\phi_1-\\phi_2+\\phi_{S_b}=0$, donc $\\phi_{S_b}=\\phi_2-\\phi_1=\\Delta\\phi$."
+                },
+                {
+                  "md": "Or $\\phi_{S_b}$ est exactement le flux coupé $\\phi_C$ : $\\phi_C=\\Delta\\phi$."
+                },
+                {
+                  "md": "Comme $W(\\vec F)=I\\,\\phi_C$ (à courant constant), on en déduit $W(\\vec F)=I\\,\\Delta\\phi$."
+                }
+              ],
+              "origin": "source"
+            },
+            {
+              "type": "theorem",
+              "kind": "theoreme",
+              "title": "Théorème de Maxwell (2e énoncé)",
+              "md": "Le travail des forces magnétiques agissant sur un circuit parcouru par un courant constant $I$ et placé dans un champ $\\vec B$ est égal au produit de $I$ par la **variation du flux** de $\\vec B$ à travers le circuit entre l'état initial et l'état final :\n$$\\boxed{W=I\\,\\Delta\\phi}$$",
+              "origin": "source"
+            },
+            {
+              "type": "checkpoint",
+              "question": {
+                "kind": "mcq",
+                "prompt": "Un circuit parcouru par $I=2\\ \\text{A}$ voit le flux qui le traverse passer de $0{,}01\\ \\text{Wb}$ à $0{,}04\\ \\text{Wb}$. Le travail des forces de Laplace vaut :",
+                "options": [
+                  {
+                    "id": "a",
+                    "md": "$0{,}06\\ \\text{J}$"
+                  },
+                  {
+                    "id": "b",
+                    "md": "$0{,}08\\ \\text{J}$"
+                  },
+                  {
+                    "id": "c",
+                    "md": "$0{,}03\\ \\text{J}$"
+                  },
+                  {
+                    "id": "d",
+                    "md": "$0{,}1\\ \\text{J}$"
+                  }
+                ],
+                "answer": "a",
+                "explanation": "$W=I\\Delta\\phi=2\\times(0{,}04-0{,}01)=0{,}06\\ \\text{J}$."
+              },
+              "origin": "added"
+            }
+          ],
+          "quiz": [
+            {
+              "kind": "true_false",
+              "prompt": "Le premier énoncé du théorème de Maxwell relie le travail au flux à travers la surface balayée par le conducteur.",
+              "answer": true,
+              "explanation": "Vrai : $\\mathrm{d} W=I\\,\\mathrm{d}\\phi_C$, avec $\\phi_C$ le flux coupé."
+            },
+            {
+              "kind": "mcq",
+              "prompt": "Le flux coupé $\\phi_C$ est :",
+              "options": [
+                {
+                  "id": "a",
+                  "md": "le flux de $\\vec B$ à travers le circuit dans sa position finale"
+                },
+                {
+                  "id": "b",
+                  "md": "le flux de $\\vec B$ à travers la surface balayée par la portion mobile"
+                },
+                {
+                  "id": "c",
+                  "md": "le flux de $\\vec j$"
+                },
+                {
+                  "id": "d",
+                  "md": "toujours nul"
+                }
+              ],
+              "answer": "b",
+              "explanation": "C'est la définition du cours ; il est égal à la variation du flux à travers le circuit."
+            },
+            {
+              "kind": "fill_blank",
+              "prompt": "Un circuit parcouru par $I=4\\ \\text{A}$ passe d'un flux de $0{,}05\\ \\text{Wb}$ à un flux nul. Le travail des forces magnétiques vaut ___ J.",
+              "answerType": "number",
+              "accepted": [
+                "-0.2",
+                "-0,2"
+              ],
+              "explanation": "$W=I\\Delta\\phi=4\\times(0-0{,}05)=-0{,}2\\ \\text{J}$ (travail résistant)."
+            },
+            {
+              "kind": "ordering",
+              "prompt": "Remettez dans l'ordre le raisonnement du deuxième énoncé.",
+              "items": [
+                "La surface $S_1\\cup S_b\\cup S_2$ est fermée",
+                "Son flux est nul",
+                "$\\phi_{S_b}=\\phi_2-\\phi_1$",
+                "$W=I\\,\\Delta\\phi$"
+              ],
+              "explanation": "Conservation du flux sur une surface fermée, puis identification du flux coupé."
+            }
+          ]
+        },
+        {
+          "slug": "coefficients-d-induction-et-induction",
+          "title": "Coefficients d'induction et phénomène d'induction",
+          "number": "1.6.3",
+          "estimatedMinutes": 9,
+          "summary": "Flux propre et flux mutuel, inductances $L_{ij}$, puis les observations de l'induction, la loi de Lenz et la loi de Faraday $e=-\\frac{\\mathrm{d}\\phi}{\\mathrm{d} t}$.",
+          "blocks": [
+            {
+              "type": "heading",
+              "text": "Coefficients d'induction magnétique",
+              "origin": "source"
+            },
+            {
+              "type": "text",
+              "md": "Considérons deux circuits $C_1$ et $C_2$ parcourus respectivement par des courants $I_1$ et $I_2$. Chaque circuit crée un champ $\\vec B_i$ **proportionnel** à $I_i$ (Biot et Savart), et le flux est proportionnel au champ. On peut donc écrire\n$$\\begin{cases}\\phi_1=\\phi_{11}+\\phi_{21}=L_{11}I_1+L_{21}I_2\\\\[2pt]\\phi_2=\\phi_{12}+\\phi_{22}=L_{12}I_1+L_{22}I_2\\end{cases}$$\noù\n- $\\phi_{11}$ : flux du champ créé par $C_1$ à travers $C_1$ (**flux propre** de $C_1$) ;\n- $\\phi_{21}$ : flux du champ créé par $C_2$ à travers $C_1$ (**flux d'induction mutuelle**) ;\n- $\\phi_{12}$ : flux du champ créé par $C_1$ à travers $C_2$ (**flux d'induction mutuelle**) ;\n- $\\phi_{22}$ : flux du champ créé par $C_2$ à travers $C_2$ (**flux propre** de $C_2$).",
+              "origin": "source"
+            },
+            {
+              "type": "text",
+              "md": "Pour $n$ circuits :\n$$\\phi_j=\\phi_{jj}+\\sum_{\\substack{i=1\\\\i\\neq j}}^{n}\\phi_{ij}\\qquad\\text{soit}\\qquad\\boxed{\\phi_j=L_{jj}I_j+\\sum_{\\substack{i=1\\\\i\\neq j}}^{n}L_{ij}I_i.}$$\nCe paragraphe définit les **coefficients d'induction magnétique** $L_{ij}$ (en henrys, H).",
+              "origin": "source"
+            },
+            {
+              "type": "remark",
+              "md": "**Vocabulaire.** $L_{jj}$ est l'**inductance propre** (ou auto-inductance) du circuit $j$, toujours positive. Pour deux circuits, on montre (formule de Neumann) que $L_{12}=L_{21}=M$, l'**inductance mutuelle**.",
+              "origin": "added"
+            },
+            {
+              "type": "checkpoint",
+              "question": {
+                "kind": "mcq",
+                "prompt": "Le flux $\\phi_{21}$ est :",
+                "options": [
+                  {
+                    "id": "a",
+                    "md": "le flux propre de $C_2$"
+                  },
+                  {
+                    "id": "b",
+                    "md": "le flux du champ créé par $C_2$ à travers $C_1$"
+                  },
+                  {
+                    "id": "c",
+                    "md": "le flux du champ créé par $C_1$ à travers $C_2$"
+                  },
+                  {
+                    "id": "d",
+                    "md": "le flux propre de $C_1$"
+                  }
+                ],
+                "answer": "b",
+                "explanation": "Notation du cours : $\\phi_{21}$ = flux du champ créé par $C_2$ à travers $C_1$ (flux mutuel)."
+              },
+              "origin": "added"
+            },
+            {
+              "type": "heading",
+              "text": "Phénomène d'induction magnétique",
+              "origin": "source"
+            },
+            {
+              "type": "text",
+              "md": "Considérons deux circuits $C_1$ et $C_2$, le second étant relié à un galvanomètre.\n\n- Si l'on **approche** $C_1$ de $C_2$, un courant apparaît dans le galvanomètre ; il s'annule lorsque $C_1$ devient immobile.\n- Si l'on **éloigne** $C_1$, un courant circule encore dans $C_2$, mais **en sens inverse**.\n- On observe la même chose si la surface de $C_2$ augmente (ou diminue).\n\nInterprétation : la **variation du flux magnétique** à travers la surface de $C_2$ produit un courant électrique, appelé **courant induit**.",
+              "origin": "source"
+            },
+            {
+              "type": "theorem",
+              "kind": "theoreme",
+              "title": "Loi de Lenz",
+              "md": "Le sens du courant induit est tel qu'il **s'oppose à la cause** qui lui a donné naissance.",
+              "origin": "source"
+            },
+            {
+              "type": "theorem",
+              "kind": "theoreme",
+              "title": "Loi de Faraday",
+              "md": "La force électromotrice induite dans un circuit fermé est\n$$\\boxed{e=-\\frac{\\mathrm{d}\\phi}{\\mathrm{d} t}}$$\noù $\\phi$ est le flux du champ magnétique à travers la surface du circuit. Le signe $(-)$ traduit la loi de Lenz.",
+              "origin": "source"
+            },
+            {
+              "type": "checkpoint",
+              "question": {
+                "kind": "fill_blank",
+                "prompt": "Le flux à travers un circuit passe uniformément de $0{,}02\\ \\text{Wb}$ à $0$ en $0{,}1\\ \\text{s}$. La f.é.m. induite vaut ___ V.",
+                "answerType": "number",
+                "accepted": [
+                  "0.2",
+                  "0,2"
+                ],
+                "explanation": "$e=-\\dfrac{\\Delta\\phi}{\\Delta t}=-\\dfrac{0-0{,}02}{0{,}1}=0{,}2\\ \\text{V}$."
+              },
+              "origin": "added"
+            }
+          ],
+          "quiz": [
+            {
+              "kind": "true_false",
+              "prompt": "Un courant induit apparaît dans un circuit dès qu'un aimant immobile se trouve à proximité.",
+              "answer": false,
+              "explanation": "Faux : il faut une **variation** du flux ; le courant s'annule quand tout est immobile."
+            },
+            {
+              "kind": "matching",
+              "prompt": "Associez chaque flux à sa nature.",
+              "pairs": [
+                {
+                  "left": "$\\phi_{11}$",
+                  "right": "Flux propre de $C_1$"
+                },
+                {
+                  "left": "$\\phi_{21}$",
+                  "right": "Flux de $C_2$ à travers $C_1$"
+                },
+                {
+                  "left": "$\\phi_{12}$",
+                  "right": "Flux de $C_1$ à travers $C_2$"
+                },
+                {
+                  "left": "$\\phi_{22}$",
+                  "right": "Flux propre de $C_2$"
+                }
+              ],
+              "explanation": "Premier indice : circuit qui crée le champ ; second indice : circuit traversé."
+            },
+            {
+              "kind": "mcq",
+              "prompt": "Le signe moins dans $e=-\\mathrm{d}\\phi/\\mathrm{d} t$ traduit :",
+              "options": [
+                {
+                  "id": "a",
+                  "md": "la loi de Lenz"
+                },
+                {
+                  "id": "b",
+                  "md": "la conservation de la charge"
+                },
+                {
+                  "id": "c",
+                  "md": "le théorème d'Ampère"
+                },
+                {
+                  "id": "d",
+                  "md": "la jauge de Coulomb"
+                }
+              ],
+              "answer": "a",
+              "explanation": "Le courant induit s'oppose à la variation de flux qui le crée : c'est la loi de Lenz."
+            },
+            {
+              "kind": "fill_blank",
+              "prompt": "Un circuit d'inductance propre $L=0{,}5\\ \\text{H}$, seul, est parcouru par $I=4\\ \\text{A}$. Son flux propre vaut ___ Wb.",
+              "answerType": "number",
+              "accepted": [
+                "2"
+              ],
+              "explanation": "$\\phi=LI=0{,}5\\times4=2\\ \\text{Wb}$."
+            },
+            {
+              "kind": "mcq",
+              "prompt": "On éloigne $C_1$ de $C_2$ au lieu de l'approcher. Le courant induit dans $C_2$ :",
+              "options": [
+                {
+                  "id": "a",
+                  "md": "est nul"
+                },
+                {
+                  "id": "b",
+                  "md": "circule en sens inverse"
+                },
+                {
+                  "id": "c",
+                  "md": "circule dans le même sens"
+                },
+                {
+                  "id": "d",
+                  "md": "devient continu"
+                }
+              ],
+              "answer": "b",
+              "explanation": "Observation du cours : en éloignant $C_1$, le courant induit change de sens."
+            }
+          ]
+        },
+        {
+          "slug": "energie-magnetique",
+          "title": "Énergie magnétique",
+          "number": "1.6.4",
+          "estimatedMinutes": 10,
+          "summary": "L'énergie d'un circuit $W=\\frac12LI^2=\\frac12I\\phi$, son expression $\\frac12\\iiint\\vec j\\cdot\\vec A\\,\\mathrm{d} v$, puis la densité d'énergie $w=\\frac{B^2}{2\\mu_0}$.",
+          "blocks": [
+            {
+              "type": "text",
+              "md": "Considérons un circuit filiforme, limitant une surface $S$, parcouru par un courant $I$ ; à l'intérieur, on considère un circuit non filiforme de section $s$, découpé en tubes élémentaires de section $\\mathrm{d} s$.",
+              "origin": "source"
+            },
+            {
+              "type": "figure",
+              "src": "/figures/electromagnetique/ch01-energie-circuit.svg",
+              "alt": "Circuit épais en forme d'anneau, de section S, découpé en tubes de courant élémentaires de section ds ; un élément dℓ.",
+              "caption": "Figure 23 — Circuit de section $S$ découpé en tubes de courant élémentaires $\\mathrm{d} s$",
+              "origin": "source"
+            },
+            {
+              "type": "proof",
+              "title": "Énergie d'un circuit",
+              "steps": [
+                {
+                  "md": "On établit le courant de $0$ à $I$ : $W=\\displaystyle\\int\\mathrm{d} W=\\int i(t)\\,\\mathrm{d}\\phi(t)=\\int_0^I L\\,i\\,\\mathrm{d} i=\\frac12LI^2$.",
+                  "why": "$\\phi=Li$, donc $\\mathrm{d}\\phi=L\\,\\mathrm{d}i$."
+                },
+                {
+                  "md": "Comme $\\phi=LI$ : $W=\\dfrac12I\\phi=\\dfrac12I\\displaystyle\\iint_S\\vec B\\cdot\\mathrm{d}\\vec S$."
+                },
+                {
+                  "md": "Avec $\\vec B=\\overrightarrow{\\operatorname{rot}}\\,\\vec A$ et le théorème de Stokes : $\\displaystyle\\iint_S\\vec B\\cdot\\mathrm{d}\\vec S=\\iint_S\\overrightarrow{\\operatorname{rot}}\\,\\vec A\\cdot\\mathrm{d}\\vec S=\\oint_C\\vec A\\cdot\\mathrm{d}\\vec\\ell$, donc $W=\\dfrac12I\\displaystyle\\oint_C\\vec A\\cdot\\mathrm{d}\\vec\\ell$."
+                },
+                {
+                  "md": "Pour un circuit épais, $I=\\displaystyle\\iint_s\\vec j\\cdot\\mathrm{d}\\vec s$ et chaque tube apporte sa contribution : $W=\\dfrac12\\displaystyle\\iint_s\\vec j\\cdot\\mathrm{d}\\vec s\\Big(\\oint_C\\vec A\\cdot\\mathrm{d}\\vec\\ell\\Big)=\\frac12\\iiint_V\\vec j\\cdot\\vec A\\,\\mathrm{d} v$."
+                }
+              ],
+              "origin": "source"
+            },
+            {
+              "type": "theorem",
+              "kind": "propriete",
+              "title": "Énergie magnétique d'une distribution de courants",
+              "md": "$$\\boxed{W=\\frac12LI^2=\\frac12I\\phi=\\frac12\\iiint_{\\text{espace}}\\vec j\\cdot\\vec A\\,\\mathrm{d} v}$$\nLa dernière expression est valable aussi pour un ensemble de circuits non filiformes.",
+              "origin": "source"
+            },
+            {
+              "type": "checkpoint",
+              "question": {
+                "kind": "fill_blank",
+                "prompt": "Une bobine d'inductance $L=10\\ \\text{mH}$ est parcourue par $I=2\\ \\text{A}$. Son énergie magnétique vaut ___ J.",
+                "answerType": "number",
+                "accepted": [
+                  "0.02",
+                  "0,02"
+                ],
+                "explanation": "$W=\\tfrac12LI^2=\\tfrac12\\times0{,}01\\times4=0{,}02\\ \\text{J}$."
+              },
+              "origin": "added"
+            },
+            {
+              "type": "heading",
+              "text": "Densité volumique d'énergie magnétique",
+              "origin": "source"
+            },
+            {
+              "type": "proof",
+              "title": "De j·A à B²",
+              "steps": [
+                {
+                  "md": "Théorème d'Ampère et de Stokes : $\\displaystyle\\oint_\\Gamma\\vec B\\cdot\\mathrm{d}\\vec\\ell=\\mu_0I$ donne $\\displaystyle\\iint_\\Sigma\\overrightarrow{\\operatorname{rot}}\\,\\vec B\\cdot\\mathrm{d}\\vec s=\\mu_0\\iint_\\Sigma\\vec j\\cdot\\mathrm{d}\\vec s$, soit $\\overrightarrow{\\operatorname{rot}}\\,\\vec B=\\mu_0\\vec j$.",
+                  "why": "$\\Gamma$ est un contour fermé qui enlace $I$ et $\\Sigma$ une surface qui s'appuie sur $\\Gamma$."
+                },
+                {
+                  "md": "Donc $W=\\dfrac{1}{2\\mu_0}\\displaystyle\\iiint_{\\text{espace}}\\overrightarrow{\\operatorname{rot}}\\,\\vec B\\cdot\\vec A\\,\\mathrm{d} v$."
+                },
+                {
+                  "md": "Identité : $\\operatorname{div}(\\vec A\\wedge\\vec B)=\\vec B\\cdot\\overrightarrow{\\operatorname{rot}}\\,\\vec A-\\vec A\\cdot\\overrightarrow{\\operatorname{rot}}\\,\\vec B$, d'où $W=\\dfrac{1}{2\\mu_0}\\displaystyle\\iiint\\vec B\\cdot\\overrightarrow{\\operatorname{rot}}\\,\\vec A\\,\\mathrm{d} v-\\frac{1}{2\\mu_0}\\iiint\\operatorname{div}(\\vec A\\wedge\\vec B)\\,\\mathrm{d} v$."
+                },
+                {
+                  "md": "Le dernier terme vaut $\\displaystyle\\oint\\!\\!\\oint_S(\\vec A\\wedge\\vec B)\\cdot\\mathrm{d}\\vec s$ sur une sphère de rayon $R\\to\\infty$. Loin du circuit (vu comme un dipôle), $A$ est en $1/R^2$ et $B$ en $1/R^3$, donc $\\vec A\\wedge\\vec B$ en $1/R^5$, alors que la surface vaut $4\\pi R^2$ : l'intégrale est en $c/R^3\\to0$."
+                },
+                {
+                  "md": "Il reste, avec $\\overrightarrow{\\operatorname{rot}}\\,\\vec A=\\vec B$ : $W=\\dfrac{1}{2\\mu_0}\\displaystyle\\iiint_{\\text{espace}}B^2\\,\\mathrm{d} v$, soit $\\mathrm{d} W=\\dfrac{1}{2\\mu_0}B^2\\,\\mathrm{d} v$."
+                }
+              ],
+              "origin": "source"
+            },
+            {
+              "type": "theorem",
+              "kind": "propriete",
+              "title": "Densité volumique d'énergie magnétique",
+              "md": "$$\\boxed{w=\\frac{B^2}{2\\mu_0}}\\qquad(\\text{J}\\cdot\\text{m}^{-3})$$\nCette expression est analogue à celle de la densité volumique d'énergie électrostatique, $w_e=\\dfrac12\\varepsilon_0E^2$.",
+              "origin": "source"
+            },
+            {
+              "type": "intuition",
+              "md": "L'énergie n'est pas « dans les fils » : elle est stockée **dans le champ**, partout où $\\vec B\\neq\\vec 0$. Pour un solénoïde, presque toute l'énergie est à l'intérieur, là où le champ est intense et uniforme.",
+              "origin": "added"
+            },
+            {
+              "type": "example",
+              "title": "Ordre de grandeur",
+              "md": "Que vaut la densité d'énergie magnétique dans un champ de $1\\ \\text{T}$ ?",
+              "origin": "added",
+              "steps": [
+                {
+                  "md": "$w=\\dfrac{B^2}{2\\mu_0}=\\dfrac{1}{2\\times4\\pi\\times10^{-7}}$."
+                },
+                {
+                  "md": "$w\\approx4\\times10^{5}\\ \\text{J}\\cdot\\text{m}^{-3}$ : un litre de champ à $1\\ \\text{T}$ stocke environ $400\\ \\text{J}$."
+                }
+              ]
+            },
+            {
+              "type": "checkpoint",
+              "question": {
+                "kind": "mcq",
+                "prompt": "Si le champ magnétique double, la densité d'énergie magnétique est :",
+                "options": [
+                  {
+                    "id": "a",
+                    "md": "inchangée"
+                  },
+                  {
+                    "id": "b",
+                    "md": "multipliée par 2"
+                  },
+                  {
+                    "id": "c",
+                    "md": "multipliée par 4"
+                  },
+                  {
+                    "id": "d",
+                    "md": "divisée par 2"
+                  }
+                ],
+                "answer": "c",
+                "explanation": "$w=B^2/(2\\mu_0)$ est proportionnelle à $B^2$."
+              },
+              "origin": "added"
+            }
+          ],
+          "quiz": [
+            {
+              "kind": "mcq",
+              "prompt": "L'énergie magnétique d'un circuit d'inductance $L$ parcouru par $I$ vaut :",
+              "options": [
+                {
+                  "id": "a",
+                  "md": "$LI^2$"
+                },
+                {
+                  "id": "b",
+                  "md": "$\\frac12LI^2$"
+                },
+                {
+                  "id": "c",
+                  "md": "$\\frac12LI$"
+                },
+                {
+                  "id": "d",
+                  "md": "$\\frac12L^2I$"
+                }
+              ],
+              "answer": "b",
+              "explanation": "$W=\\int_0^I Li\\,\\mathrm{d} i=\\frac12LI^2$."
+            },
+            {
+              "kind": "matching",
+              "prompt": "Associez chaque expression de l'énergie magnétique à sa forme.",
+              "pairs": [
+                {
+                  "left": "Circuit (inductance)",
+                  "right": "$\\frac12LI^2$"
+                },
+                {
+                  "left": "Circuit (flux)",
+                  "right": "$\\frac12I\\phi$"
+                },
+                {
+                  "left": "Distribution volumique",
+                  "right": "$\\frac12\\iiint\\vec j\\cdot\\vec A\\,\\mathrm{d} v$"
+                },
+                {
+                  "left": "Champ",
+                  "right": "$\\frac{1}{2\\mu_0}\\iiint B^2\\mathrm{d} v$"
+                }
+              ],
+              "explanation": "Ce sont les étapes successives du cours."
+            },
+            {
+              "kind": "true_false",
+              "prompt": "Dans le calcul de $W$, l'intégrale de surface de $\\vec A\\wedge\\vec B$ à l'infini tend vers zéro.",
+              "answer": true,
+              "explanation": "Vrai : $\\vec A\\wedge\\vec B$ décroît en $1/R^5$ et la surface ne croît qu'en $R^2$."
+            },
+            {
+              "kind": "fill_blank",
+              "prompt": "Densité d'énergie électrostatique : $w_e=\\frac12\\varepsilon_0E^2$. Densité d'énergie magnétique : $w=\\dfrac{B^2}{2\\,\\square}$ avec $\\square=$ ___ (écrire mu0).",
+              "answerType": "text",
+              "accepted": [
+                "mu0",
+                "μ0",
+                "mu_0",
+                "µ0"
+              ],
+              "explanation": "$w=\\dfrac{B^2}{2\\mu_0}$."
+            },
+            {
+              "kind": "fill_blank",
+              "prompt": "Dans un champ uniforme $B=0{,}1\\ \\text{T}$, l'énergie contenue dans $1\\ \\text{m}^3$ vaut environ ___ $\\times10^{3}\\ \\text{J}$ (arrondi à l'unité).",
+              "answerType": "number",
+              "accepted": [
+                "4"
+              ],
+              "explanation": "$w=\\dfrac{0{,}01}{2\\times4\\pi\\times10^{-7}}\\approx3{,}98\\times10^{3}\\ \\text{J}\\cdot\\text{m}^{-3}\\approx4\\times10^3\\ \\text{J}$."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "reviewNotes": [
+    "Source : Cours de magnétostatique, Pr. A. Narjis (27 p.). Les 6 « chapitres » du polycopié sont les sections 1.1 à 1.6 de ce chapitre unique.",
+    "p. 4 : la phrase sur la distribution linéique était incomplète ; reformulée (modèle du fil, j dτ = I dℓ).",
+    "p. 14 : « ∂B_y/∂x » corrigé en ∂(dB_y)/∂y ; dénominateur « 4π^5 » corrigé en 4π r^5.",
+    "p. 15 : facteur 1/ρ ajouté devant ∂B_φ/∂φ dans la divergence cylindrique (signalé dans une remarque).",
+    "p. 21 : après intégration, « μ0 I R²/(4π r) » corrigé en μ0 I R²/(4π r²) et dA noté A (résultat final inchangé).",
+    "p. 23 : « dW = dF ∧ dx » corrigé en produit scalaire dF·dx.",
+    "p. 24 : « φ1 = L11 I1 + L21 I1 » et « φ2 = L12 I2 + L22 I2 » corrigés en L21 I2 et L12 I1 ; somme pour n circuits corrigée (L_ij I_i).",
+    "p. 27 : densité d'énergie électrostatique notée w_e (et non ρ).",
+    "Ajouts pédagogiques (origin added) : exemples numériques, fil infini par Ampère, remarque sur le régime stationnaire div j = 0, remarque Neumann L12 = L21, analogie dipôle électrique, figure des lignes de champ du dipôle."
+  ]
+}
